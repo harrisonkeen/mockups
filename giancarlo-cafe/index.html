@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Website concept for Giancarlo's Italian Cafe. Not their official site.">
-<meta name="mockup-build" content="giancarlo-cafe-20261216194031">
+<meta name="mockup-build" content="giancarlo-cafe-20261216195852">
 <title>Giancarlo's Italian Cafe · website concept</title>
 <script>
   (() => { if (!matchMedia('(pointer: coarse)').matches) return;
@@ -67,27 +67,25 @@ h2{font-size:clamp(2.2rem,6vw,3.6rem);letter-spacing:-.01em}
 .menu::before{content:"";position:absolute;width:900px;height:900px;left:-300px;top:-200px;border-radius:50%;background:radial-gradient(closest-side,rgba(216,164,102,.16),transparent)}
 .menu .wrap{position:relative}
 .menu h2{margin-bottom:34px}
-.board-wrap{position:relative;display:grid;grid-template-columns:1fr 380px;gap:0;align-items:start}
-.board{position:relative;background:var(--blue);color:#fff;border-radius:6px;padding:46px 54px 40px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.18),0 40px 70px -40px rgba(0,0,0,.9);z-index:1}
+.board-wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:0;align-items:start}
+.board{position:relative;background:var(--blue);color:#fff;border-radius:6px;padding:46px 130px 40px 54px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.18),0 40px 70px -40px rgba(0,0,0,.9);z-index:1}
 .board::before{content:"";position:absolute;inset:12px;border:1.5px solid rgba(255,255,255,.35);border-radius:3px;pointer-events:none}
 .board h3{font-size:1rem;font-family:var(--body);font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--sky);margin:0 0 6px}
 .board ul{list-style:none;margin:0 0 30px;padding:0}
 .board li{display:flex;align-items:baseline;gap:14px;padding:14px 0;border-bottom:1.5px solid rgba(255,255,255,.28)}
 .board li b{font-family:var(--display);font-weight:800;font-size:clamp(1.45rem,3vw,2.1rem);line-height:1.1}
-.board li span{margin-left:auto;text-align:right;font-size:1rem;color:rgba(255,255,255,.85)}
 .board .soon{margin:6px 0 0;font-size:1rem;color:rgba(255,255,255,.8)}
 .dish{margin:0;position:relative}
 .dish img{border-radius:6px;box-shadow:0 30px 50px -24px rgba(0,0,0,.9);object-fit:cover;width:100%}
 .dish figcaption{font-size:.95rem;margin-top:10px;color:rgba(248,241,228,.8)}
-.side{display:grid;gap:34px;margin-left:-60px;padding-top:70px;position:relative;z-index:2}
-.side .dish:first-child img{aspect-ratio:3/2}
-.side .dish:nth-child(2){margin-left:90px}
-.side .dish:nth-child(2) img{aspect-ratio:1}
-.below{display:grid;grid-template-columns:1.1fr .9fr 1fr;gap:28px;margin-top:-50px;padding:0 40px;position:relative;z-index:2;align-items:start}
-.below .dish:nth-child(1){margin-top:90px}
-.below .dish:nth-child(3){margin-top:40px}
-.below .dish img{aspect-ratio:3/2}
-.below .dish:nth-child(2) img{aspect-ratio:1}
+.side{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-left:-90px;padding-top:56px;position:relative;z-index:2;align-items:start}
+.side .dish img{aspect-ratio:4/5}
+.side .dish:nth-child(1) img{aspect-ratio:3/2}
+.side .dish:nth-child(1){grid-column:span 2;width:86%}
+.side .dish:nth-child(2){margin-top:0}
+.side .dish:nth-child(3){margin-top:60px}
+.side .dish:nth-child(4){grid-column:span 2;width:72%;margin:-40px 0 0 auto}
+.side .dish:nth-child(4) img{aspect-ratio:3/2}
 
 /* Reviews over the sidewalk */
 .reviews{position:relative;color:#fff;padding:130px 0;overflow:hidden;isolation:isolate}
@@ -131,11 +129,9 @@ footer a{color:var(--sky)}
   .about .grid{grid-template-columns:1fr;gap:40px}
   .about figure{max-width:300px;margin:0 0 -170px auto}
   .board-wrap{grid-template-columns:1fr}
-  .side{margin-left:0;padding-top:0;margin-top:-30px;grid-template-columns:1.2fr 1fr;gap:18px;padding-inline:16px}
-  .side .dish:nth-child(2){margin-left:0;margin-top:50px}
-  .below{grid-template-columns:1fr 1fr;padding:0 16px;margin-top:24px}
-  .below .dish:nth-child(1),.below .dish:nth-child(3){margin-top:0}
-  .below .dish:nth-child(3){grid-column:span 2}
+  .board{padding-right:54px}
+  .side{margin-left:0;padding:0 16px;margin-top:-34px;gap:18px}
+  .side .dish:nth-child(3){margin-top:40px}
   .quotes{grid-template-columns:1fr}
   .q1{grid-row:auto}
   .hours .grid{grid-template-columns:1fr;align-items:start}
@@ -154,11 +150,10 @@ footer a{color:var(--sky)}
   .menu{padding:150px 0 80px}
   .board{padding:34px 24px 28px}
   .board::before{inset:8px}
-  .board li{flex-wrap:wrap;gap:2px 12px}
-  .board li span{margin-left:0;text-align:left;width:100%}
-  .side,.below{padding-inline:0}
-  .side{gap:14px}
-  .below{gap:14px}
+  .board{padding-right:24px}
+  .side{padding-inline:0;gap:14px}
+  .side .dish:nth-child(1),.side .dish:nth-child(4){width:100%;margin-left:0}
+  .side .dish:nth-child(4){margin-top:0}
   .reviews,.hours{padding:80px 0}
   .contact{padding:72px 0}
 }
@@ -207,35 +202,33 @@ footer a{color:var(--sky)}
       <div class="board">
         <h3>Coffee</h3>
         <ul>
-          <li><b>Espresso</b><span>Strong, the Italian way</span></li>
-          <li><b>Cappuccino</b><span>At the bar or at a table</span></li>
+          <li><b>Espresso</b></li>
+          <li><b>Cappuccino</b></li>
         </ul>
         <h3>Breakfast</h3>
         <ul>
-          <li><b>Breakfast sandwich</b><span>To stay, or to go</span></li>
-          <li><b>Everything bagel with egg</b><span>A regulars' order</span></li>
+          <li><b>Breakfast sandwich</b></li>
+          <li><b>Everything bagel with egg</b></li>
         </ul>
         <h3>Lunch</h3>
         <ul>
-          <li><b>Homemade soup</b><span>Made here</span></li>
-          <li><b>Sandwiches</b><span>Eat in or take away</span></li>
+          <li><b>Homemade soup</b></li>
+          <li><b>Sandwiches</b></li>
         </ul>
         <p class="soon">Menu highlights. Full menu coming soon.</p>
       </div>
       <div class="side">
         <figure class="dish"><img src="assets/gen-breakfast-sandwich.webp" alt="A breakfast sandwich with egg and bacon in brown paper" loading="lazy"><figcaption>Breakfast sandwich</figcaption></figure>
         <figure class="dish"><img src="assets/gen-bagel.webp" alt="An everything bagel with a fried egg" loading="lazy"><figcaption>Everything bagel with egg</figcaption></figure>
+        <figure class="dish"><img src="assets/gen-soup.webp" alt="A bowl of homemade soup with bread" loading="lazy"><figcaption>Homemade soup</figcaption></figure>
+        <figure class="dish"><img src="assets/gen-sandwich.webp" alt="An Italian sandwich on a sesame roll" loading="lazy"><figcaption>Sandwiches</figcaption></figure>
       </div>
-    </div>
-    <div class="below">
-      <figure class="dish"><img src="assets/gen-soup.webp" alt="A bowl of homemade soup with bread" loading="lazy"><figcaption>Homemade soup</figcaption></figure>
-      <figure class="dish"><img src="assets/gen-sandwich.webp" alt="An Italian sandwich on a sesame roll" loading="lazy"><figcaption>Sandwiches</figcaption></figure>
     </div>
   </div>
 </section>
 
 <section class="reviews" id="reviews">
-  <img src="assets/gen-patio.webp" alt="" loading="lazy">
+  <img src="assets/gen-patio.webp" alt="">
   <div class="wrap">
     <h2>What customers say</h2>
     <p class="rating"><b>4.7</b> on Google, from 124 reviews (December 2026)</p>

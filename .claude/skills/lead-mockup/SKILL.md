@@ -17,8 +17,9 @@ sends the first message himself.**
 - **Public info only, nothing invented.** No prices, awards, staff or owner names, "since 19xx",
   certifications, menu items, service areas or guarantees unless a public source shows them. If
   something is unconfirmed, leave it out or use a marked placeholder. Never estimate a price.
-- **No copied images.** No photos, logos or artwork from the business or anyone else, not even
-  hotlinked. Use generated art (see **Art**), CSS shapes, gradients, type and marked photo placeholders.
+- **Images: theirs first, then generated, never hotlinked** (see **Images**). Their own photos
+  and logo are fine; photos posted by customers or anyone else are not. Never draw art yourself in
+  CSS/SVG: it looks cheap.
 - **Push only your own working branch** (`claude/...`). Never push to `main`, never force-push,
   never edit or delete another slug's folder.
 - **The repo is public.** Nothing goes in it except the mockup folders. Research notes, sources
@@ -75,6 +76,7 @@ Record, each with the source URL:
 | Brand colours | From signage, logo, old site CSS or a consistent social look. Give hex values and where you saw them. None visible → say so; the direction picks the palette. |
 | Review themes | 2 or 3 things customers repeatedly mention (e.g. "fast call-outs", "the sourdough", "kind with nervous kids"). Note rating + review count + date only if you saw them. |
 | Review quotes | For each theme, one short review that says it well: the **exact** words as shown on the full review, the reviewer's name exactly as displayed, the platform, the review URL. Search snippets don't count (they're cut off and sometimes mixed up between reviews). |
+| Their photos | Best 8–15 images the business posted itself (site, own socials, owner listing photos), with URLs. Food: which dishes they show. |
 | Gaps | Everything you looked for and couldn't confirm. |
 
 ## 3. Pick one design direction
@@ -114,8 +116,8 @@ the recognisable part (colour, name style) and improve everything else.
 
 ## 5. Build
 
-One page: `<slug>/index.html`, inline CSS and a little inline JS, plus generated art (if any) in
-`<slug>/assets/`. No build step, no npm packages in the page. The only external resource allowed is
+One page: `<slug>/index.html`, inline CSS and a little inline JS, plus images in `<slug>/assets/`
+(see **Images**). No build step, no npm packages in the page. The only external resource allowed is
 Google Fonts, over `https://`.
 
 **`<head>` must contain:**
@@ -162,18 +164,37 @@ Update `mockup-build` on every push: step 7 uses it to prove the new version is 
    ```html
    <p class="concept">Concept mockup by <a href="https://harrisonkeen.tech/websites/" rel="noopener">HK websites</a> · not the official site of <Business></p>
    ```
+   Plus the AI-samples line from **Images** when any generated image is used.
 
-**Art.** At the start of each run, check what you can use to make images: an image-generation
-connector or plugin, or a `GEMINI_API_KEY` in the environment (Gemini API, image model). If you have
-one, use it for the art HK websites sites normally get from Gemini: hero atmosphere, section
-backgrounds, textures, abstract or illustrated scenery in the direction's style. Rules:
-- Never photoreal images that could pass as **their** shop, food, products, work, staff or customers,
-  and no text, logos or signage in the image. Real photos of the business come later, from the owner.
-- Save as WebP under `<slug>/assets/` (≤ 1600px wide, ≤ 300 KB each, metadata stripped:
-  re-save with Pillow), referenced with relative paths. 6 images at most per mockup.
-- Phone backgrounds get their own tall (9:16) version, never a crop of a wide one.
-- Say in the report which images are generated and with what tool.
-No image tool available → CSS art (below) and placeholders, and say so in the report.
+**Images.** Visuals sell the site: aim for a real photo or a generated image in the hero and in most
+sections. Work in this order:
+
+1. **Their own images.** Download the best photos the business itself has posted: its old website,
+   its own social posts, owner-uploaded photos on its listing, and its logo. Not customer review
+   photos (those belong to the customers). Pick sharp, well-lit shots, ideally 1000px+ wide; skip
+   blurry ones, screenshots, images with text overlays and near-duplicates. Instagram and Google Maps
+   often block downloads: try, and note in the report what you couldn't get.
+2. **Generated images for the gaps.** At the start of each run, check which image-generation
+   connector or plugin you have (e.g. Hugging Face with FLUX, OpenRouter, Higgsfield). Prefer, in
+   order: Nano Banana Pro / Nano Banana (Gemini's image models) → GPT Image → FLUX Krea → anything else.
+   - **Food businesses: show the food.** Generate their actual menu items by name (e.g. "lamb
+     shawarma plate with garlic sauce and pickled turnips"), matching their cuisine and the plating,
+     crockery and setting you saw in their own posts. Photoreal food photography: natural light, shallow
+     depth of field, tabletop or 45° angle. The hero gets their signature dish.
+   - **Other businesses:** their kind of work and setting (a finished bathroom for a plumber, a
+     styled chair and mirror for a salon, a planted garden bed for a landscaper), plus atmosphere,
+     textures and backgrounds in the direction's style.
+   - Never: their storefront or signage presented as real, faces posing as their staff or customers,
+     text, logos or watermarks inside an image.
+   - Wide images for desktop; phone backgrounds get their own tall (9:16) generation, never a crop.
+3. **No image tool and no photos of theirs:** CSS shapes and gradients (abstract only) plus marked
+   placeholders, and say so in the report.
+
+All images: saved under `<slug>/assets/` as WebP (≤ 1600px wide, ≤ 400 KB each, metadata stripped:
+re-save with Pillow), referenced by relative path, 12 at most. Name files by where they came from:
+`own-*.webp` (theirs) and `gen-*.webp` (generated). If any generated image is on the page, the footer
+gets a second line: `Some photos are AI-generated samples, to be replaced with your own.`
+The report lists every image with its source URL or the tool and prompt used.
 
 **Placeholders.** Where a photo would go, use a styled block (gradient or pattern in the palette)
 with a small visible label: `Photo placeholder: storefront`. Text you couldn't confirm (e.g. hours)
@@ -183,7 +204,7 @@ gets a dashed-outline note: `Hours to confirm`. Keep placeholders few and delibe
 
 - Depth on every screen: back, middle, front layers. One element breaks an edge. Backgrounds change
   every section or two; no two same-colour sections touching.
-- CSS art stays abstract: shapes, gradients, patterns, type. Don't try to draw illustrations,
+- Any CSS art stays abstract: shapes, gradients, patterns, type. Never draw illustrations,
   scenery or objects in CSS/SVG (it reads as cheap). Small inline SVG icons (phone, pin, clock) are fine.
 - Readable type: body ≥ 16px at weight ≥ 400; no hairline or skinny condensed fonts for small text;
   pick a display face with enough weight. Two font families at most.
@@ -266,7 +287,9 @@ Every box must pass before you report a mockup as done:
 - [ ] `grep -c 'Concept mockup by' <slug>/index.html` ≥ 1, and `<title>` ends `· website concept`
 - [ ] `grep -nE '<iframe|<form|http://' <slug>/index.html` prints nothing
 - [ ] `grep -nE '(src=|url\().?https?:' <slug>/index.html` prints nothing (every image is local, in `assets/`)
-- [ ] `ls <slug>/assets/` holds only `.webp` files you generated, each ≤ 300 KB
+- [ ] `ls <slug>/assets/` holds only `own-*.webp` / `gen-*.webp`, each ≤ 400 KB; no customer photos
+- [ ] Hero and most sections carry a real or generated image (food business: real dishes from their menu)
+- [ ] Generated images present → the "AI-generated samples" footer line is present
 - [ ] `grep -oE 'https://[^"<> )]+' <slug>/index.html | sort -u` lists only Google Fonts, the
       Google Maps directions link, harrisonkeen.tech and the business's own public pages
 - [ ] `mockup-build` stamp updated for this push
@@ -284,7 +307,7 @@ One block per lead, in this order:
 Priority: 1 (no website) | 2 (weak site: <why weak>)
 Direction: <name>. <Sentence one.> <Sentence two.>
 Phone check: visual at 390px ✓ | code-only (why)
-Art: generated with <tool> (<n> images) | CSS only (no image tool available)
+Images: <n> theirs (sources) · <n> generated with <tool/model> | CSS only (no photos, no image tool)
 Prices: shown, from <source, date seen> | none published
 Built from: <source URLs, one per line>
 Couldn't confirm: <hours / services / colours / anything left as a placeholder or left out>
@@ -330,7 +353,8 @@ those. Once no branch has it, the next deploy removes the page.
 |---|---|
 | Hours or prices "filled in" to look complete | Only what they publish, copied exactly |
 | A quote reworded, or taken from a search snippet | Exact words from the full review, or an unquoted summary |
-| Their logo or Instagram photo hotlinked | Name set in type; photo placeholders |
+| Their photo hotlinked, or a customer's photo used | Download their own posts into assets/; generate the rest |
+| Generic stock-looking food | Generate their actual dishes by name, styled like their own posts |
 | Same template look for every lead | Re-read step 3; one committed direction per business |
 | Reporting "live" from the push alone | Wait for the build stamp, then the phone check |
 | Notes or sources committed to the public repo | Report only |

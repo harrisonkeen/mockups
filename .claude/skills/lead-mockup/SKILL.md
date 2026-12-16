@@ -27,7 +27,8 @@ mockup). Where it and this file disagree, it wins, and its checklist items join 
   CSS/SVG: it looks cheap.
 - **Push only your own working branch** (`claude/...`). Never push to `main`, never force-push,
   never edit or delete another slug's folder.
-- **The repo is public.** Nothing goes in it except the mockup folders. Research notes, sources
+- **The repo is public.** Nothing goes in it except the mockup folders and image request files
+  (`.image-requests/<slug>.json`, see `images.md`). Research notes, sources
   and the draft message go in the report, never in a file.
 
 ## Repo and publishing
@@ -183,7 +184,7 @@ sections. Work in this order:
    photos other accounts posted or tagged). Instagram and Google Maps often block downloads: try,
    and note in the report what you couldn't get.
 2. **Generated images for the gaps.** Use the **HK image service** first (`images.md` in this
-   folder; key in `$HK_IMAGE_KEY`). Only if it answers 429 or is unreachable, check which other
+   folder; no key needed). Only if it answers 429 or is unreachable, check which other
    image connector you have (Hugging Face, Canva, OpenRouter, Higgsfield).
    - **Food businesses: show the food.** Generate their actual menu items by name (e.g. "lamb
      shawarma plate with garlic sauce and pickled turnips"), matching their cuisine and the plating,
@@ -304,7 +305,7 @@ Every box must pass before you report a mockup as done:
 - [ ] Live URL serves the new stamp; phone check done (visual, or reported as code-only)
 - [ ] No sideways scroll at 390px (`scrollWidth` = `innerWidth` in check.mjs output); no console errors
 - [ ] Reduced motion shows finished states (`prefers-reduced-motion` block present)
-- [ ] Only files inside `<slug>/` changed in your commit (`git show --stat HEAD`)
+- [ ] Only files inside `<slug>/` and `.image-requests/<slug>.json` changed in your commit (`git show --stat HEAD`)
 
 ## 8. Report
 
@@ -350,7 +351,7 @@ Example (priority 1):
 
 ## Retiring a mockup
 
-When Harrison says a lead passed or said no: delete `<slug>/` on your branch, commit
+When Harrison says a lead passed or said no: delete `<slug>/` and `.image-requests/<slug>.json` on your branch, commit
 `Retire mockup: <slug>`, push. Any other branch still holding that slug will keep it live, so check
 every branch (step 4's loop) and tell him which branches still carry it, since you can't push to
 those. Once no branch has it, the next deploy removes the page.

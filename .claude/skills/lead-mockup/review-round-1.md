@@ -102,8 +102,8 @@ You cannot use Gemini in a browser, and Claude-drawn art is banned. In order:
    and the report has to say why.
 2. **The HK image service**: Harrison's Cloudflare Worker, running FLUX.2 on his free daily
    allowance (about 5 mockups' worth a day). **Read `images.md` in this folder for how to call it,
-   the budget, and the image checks.** The key is in `$HK_IMAGE_KEY`. Never write it into the
-   repo or the report; the repo is public.
+   the budget, and the image checks.** It needs no key: you commit your prompts and it reads them
+   from your branch.
 3. **Any image connector you have** (Hugging Face, Canva once `media.canva.com` is allowed). Check
    the remaining quota first, and spend it on the hero and the tier A/B dishes only.
 4. **Nothing left:** don't fill the page with a weak lookalike set. Build a design that works on

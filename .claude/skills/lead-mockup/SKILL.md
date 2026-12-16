@@ -16,9 +16,9 @@ sends the first message himself.**
   or comments. No signing in anywhere. Reading public pages is the whole interaction.
 - **Public info only, nothing invented.** No prices, awards, staff or owner names, "since 19xx",
   certifications, menu items, service areas or guarantees unless a public source shows them. If
-  something is unconfirmed, leave it out or use a marked placeholder.
+  something is unconfirmed, leave it out or use a marked placeholder. Never estimate a price.
 - **No copied images.** No photos, logos or artwork from the business or anyone else, not even
-  hotlinked. Use CSS shapes, gradients, type and marked photo placeholders.
+  hotlinked. Use generated art (see **Art**), CSS shapes, gradients, type and marked photo placeholders.
 - **Push only your own working branch** (`claude/...`). Never push to `main`, never force-push,
   never edit or delete another slug's folder.
 - **The repo is public.** Nothing goes in it except the mockup folders. Research notes, sources
@@ -66,13 +66,15 @@ Record, each with the source URL:
 
 | Field | Notes |
 |---|---|
-| Services / menu highlights | 4–8 items, in their own words where possible. No prices. |
+| Services / menu highlights | 4–8 items, in their own words where possible. |
+| Prices | Only where they publish them (menu, price list, listing, old site, a pinned post). Copy exactly, with the source and the date you saw it. Never estimate, average or round. |
 | Hours | Only from a listing or their own page. Conflicting sources → note both, show neither as fact. |
 | Address or service area | Exactly as listed. Mobile/trade businesses: service area only. |
 | Phone, public email, socials | Business contact only, as publicly listed. Never a staff member's personal number. |
 | Tone | How they talk: casual, family, premium, technical, playful. Quote 2–3 of their own phrases. |
 | Brand colours | From signage, logo, old site CSS or a consistent social look. Give hex values and where you saw them. None visible → say so; the direction picks the palette. |
 | Review themes | 2 or 3 things customers repeatedly mention (e.g. "fast call-outs", "the sourdough", "kind with nervous kids"). Note rating + review count + date only if you saw them. |
+| Review quotes | For each theme, one short review that says it well: the **exact** words as shown on the full review, the reviewer's name exactly as displayed, the platform, the review URL. Search snippets don't count (they're cut off and sometimes mixed up between reviews). |
 | Gaps | Everything you looked for and couldn't confirm. |
 
 ## 3. Pick one design direction
@@ -112,8 +114,9 @@ the recognisable part (colour, name style) and improve everything else.
 
 ## 5. Build
 
-One file: `<slug>/index.html`, inline CSS and a little inline JS. No build step, no npm packages in
-the page, no images. The only external resource allowed is Google Fonts, over `https://`.
+One page: `<slug>/index.html`, inline CSS and a little inline JS, plus generated art (if any) in
+`<slug>/assets/`. No build step, no npm packages in the page. The only external resource allowed is
+Google Fonts, over `https://`.
 
 **`<head>` must contain:**
 
@@ -143,10 +146,14 @@ Update `mockup-build` on every push: step 7 uses it to prove the new version is 
    min-height ≤ 520px. The wow lands on load: one foreground thing moves (a shape assembling, light
    sweeping, a pattern drawing in). Never `vh`/`svh` elsewhere in or around the hero.
 2. **About**: 2–4 sentences from what they say about themselves and what reviews confirm. No invented history.
-3. **Services or menu highlights**: 4–8 items as cards or a menu board, depth not a flat grid.
-4. **What customers say**: the 2–3 review themes, paraphrased in your own words, presented as themes
-   ("Customers keep mentioning…"), **never** as fake quotes in quotation marks and never with
-   reviewer names. Rating + count + "as of <month year>" only if you saw it.
+3. **Services or menu highlights**: 4–8 items as cards or a menu board, depth not a flat grid. Show
+   their published prices where they have them (exactly as published, with a small "Prices as listed
+   <Month YYYY>" line). Where they publish none, show none: never "from $X" or a guess.
+4. **What customers say**: 2–3 real review quotes, one per theme. In quotation marks only when the
+   words are **exactly** the reviewer's: trim with "…" but never reword, merge two reviews or fix
+   spelling. Credit them as displayed ("Priya S., Google review"). If you couldn't read a full review
+   for a theme, write that theme as a plain summary with no quotation marks or name ("Customers keep
+   mentioning how fast they turn up"). Rating + count + "as of <Month YYYY>" only if you saw it.
 5. **Hours & location**: confirmed hours as a table (today's row highlighted with a few lines of
    JS); address; a *Get directions* link to
    `https://www.google.com/maps/search/?api=1&query=<url-encoded name + address>`. No map iframe.
@@ -155,6 +162,18 @@ Update `mockup-build` on every push: step 7 uses it to prove the new version is 
    ```html
    <p class="concept">Concept mockup by <a href="https://harrisonkeen.tech/websites/" rel="noopener">HK websites</a> · not the official site of <Business></p>
    ```
+
+**Art.** At the start of each run, check what you can use to make images: an image-generation
+connector or plugin, or a `GEMINI_API_KEY` in the environment (Gemini API, image model). If you have
+one, use it for the art HK websites sites normally get from Gemini: hero atmosphere, section
+backgrounds, textures, abstract or illustrated scenery in the direction's style. Rules:
+- Never photoreal images that could pass as **their** shop, food, products, work, staff or customers,
+  and no text, logos or signage in the image. Real photos of the business come later, from the owner.
+- Save as WebP under `<slug>/assets/` (≤ 1600px wide, ≤ 300 KB each, metadata stripped:
+  re-save with Pillow), referenced with relative paths. 6 images at most per mockup.
+- Phone backgrounds get their own tall (9:16) version, never a crop of a wide one.
+- Say in the report which images are generated and with what tool.
+No image tool available → CSS art (below) and placeholders, and say so in the report.
 
 **Placeholders.** Where a photo would go, use a styled block (gradient or pattern in the palette)
 with a small visible label: `Photo placeholder: storefront`. Text you couldn't confirm (e.g. hours)
@@ -188,7 +207,7 @@ node .claude/skills/lead-mockup/check.mjs "http://localhost:8123/" /tmp/<slug>-l
 Look at the screenshot, fix what's wrong, then `kill $SERVER`. Run the **Done checklist** below. Then:
 
 ```bash
-git add <slug>/index.html
+git add <slug>/
 git -c user.name="Harrison Keen" -c user.email="62984420+Sylennce@users.noreply.github.com" \
   commit -m "Mockup: <Business> (<slug>)"
 git push -u origin HEAD
@@ -237,21 +256,24 @@ Every box must pass before you report a mockup as done:
 
 - [ ] Lead not skipped for a reason in step 1; slug passes step 4's check.
 - [ ] Every fact on the page traces to a source in your notes. No prices, awards, staff names or
-      dates you didn't see. Review themes paraphrased, no quotes, no reviewer names.
+      dates you didn't see; prices match the source exactly.
+- [ ] Every quoted review matches the full review word for word (re-open it and compare) and is
+      credited as displayed; anything you couldn't verify is an unquoted summary instead.
 - [ ] One direction, carried through every section; reason written in two sentences.
 - [ ] All six sections present in order, plain headings, hero call to action uses their real
       phone/booking/ordering route.
 - [ ] `grep -c 'content="noindex, nofollow"' <slug>/index.html` ≥ 1
 - [ ] `grep -c 'Concept mockup by' <slug>/index.html` ≥ 1, and `<title>` ends `· website concept`
-- [ ] `grep -nE '<img|<iframe|<form|http://' <slug>/index.html` prints nothing
-- [ ] `grep -nE 'url\(.?https?:' <slug>/index.html` prints nothing (no remote images in CSS)
+- [ ] `grep -nE '<iframe|<form|http://' <slug>/index.html` prints nothing
+- [ ] `grep -nE '(src=|url\().?https?:' <slug>/index.html` prints nothing (every image is local, in `assets/`)
+- [ ] `ls <slug>/assets/` holds only `.webp` files you generated, each ≤ 300 KB
 - [ ] `grep -oE 'https://[^"<> )]+' <slug>/index.html | sort -u` lists only Google Fonts, the
       Google Maps directions link, harrisonkeen.tech and the business's own public pages
 - [ ] `mockup-build` stamp updated for this push
 - [ ] Live URL serves the new stamp; phone check done (visual, or reported as code-only)
 - [ ] No sideways scroll at 390px (`scrollWidth` = `innerWidth` in check.mjs output); no console errors
 - [ ] Reduced motion shows finished states (`prefers-reduced-motion` block present)
-- [ ] Only `<slug>/index.html` changed in your commit (`git show --stat HEAD`)
+- [ ] Only files inside `<slug>/` changed in your commit (`git show --stat HEAD`)
 
 ## 8. Report
 
@@ -262,6 +284,8 @@ One block per lead, in this order:
 Priority: 1 (no website) | 2 (weak site: <why weak>)
 Direction: <name>. <Sentence one.> <Sentence two.>
 Phone check: visual at 390px ✓ | code-only (why)
+Art: generated with <tool> (<n> images) | CSS only (no image tool available)
+Prices: shown, from <source, date seen> | none published
 Built from: <source URLs, one per line>
 Couldn't confirm: <hours / services / colours / anything left as a placeholder or left out>
 Send via: <the business's own public channel: IG DM @handle / listed email / Facebook page>
@@ -304,8 +328,8 @@ those. Once no branch has it, the next deploy removes the page.
 
 | Mistake | Fix |
 |---|---|
-| Hours or prices "filled in" to look complete | Leave out, or a marked placeholder |
-| Reviews written as quotes with names | Paraphrased themes only |
+| Hours or prices "filled in" to look complete | Only what they publish, copied exactly |
+| A quote reworded, or taken from a search snippet | Exact words from the full review, or an unquoted summary |
 | Their logo or Instagram photo hotlinked | Name set in type; photo placeholders |
 | Same template look for every lead | Re-read step 3; one committed direction per business |
 | Reporting "live" from the push alone | Wait for the build stamp, then the phone check |

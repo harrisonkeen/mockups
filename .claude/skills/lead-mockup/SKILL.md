@@ -10,6 +10,9 @@ concept site, publish it at `https://harrisonkeen.github.io/mockups/<slug>/`, ch
 phone width, and report the link plus a draft first message. **Harrison reviews everything and
 sends the first message himself.**
 
+**Before every build, read `review-round-1.md` in this folder** (Harrison's review of the first
+mockup). Where it and this file disagree, it wins, and its checklist items join the Done checklist.
+
 ## Hard rules
 
 - **Never contact the business.** No messages, emails, calls, form submissions, reviews, follows, likes

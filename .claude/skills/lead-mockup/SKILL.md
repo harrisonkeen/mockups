@@ -13,7 +13,9 @@ sends the first message himself.**
 ## Hard rules
 
 - **Never contact the business.** No messages, emails, calls, form submissions, reviews, follows, likes
-  or comments. No signing in anywhere. Reading public pages is the whole interaction.
+  or comments. No signing in anywhere, except Instagram: with Harrison's own account, signed in only
+  through the app's secure sign-in form (never type or see his password), and only to read. Never
+  like, follow, comment, DM or save while signed in. Reading is the whole interaction.
 - **Public info only, nothing invented.** No prices, awards, staff or owner names, "since 19xx",
   certifications, menu items, service areas or guarantees unless a public source shows them. If
   something is unconfirmed, leave it out or use a marked placeholder. Never estimate a price.
@@ -61,7 +63,8 @@ template, or clearly years out of date.
 Work through, as available: the Google Maps listing, a web search for `"<Business>" <area>`,
 review sites (Google, Yelp, TripAdvisor, Facebook), their socials, their old site, local
 directories. Google Maps and Instagram often don't load for a fetch: use search-result snippets
-and other directories, and say in the report what you couldn't open.
+and other directories, and say in the report what you couldn't open. Instagram can be read signed
+in as Harrison (see **Hard rules**): the business's own posts, captions and photos are fair to read.
 
 Record, each with the source URL:
 
@@ -172,8 +175,10 @@ sections. Work in this order:
 1. **Their own images.** Download the best photos the business itself has posted: its old website,
    its own social posts, owner-uploaded photos on its listing, and its logo. Not customer review
    photos (those belong to the customers). Pick sharp, well-lit shots, ideally 1000px+ wide; skip
-   blurry ones, screenshots, images with text overlays and near-duplicates. Instagram and Google Maps
-   often block downloads: try, and note in the report what you couldn't get.
+   blurry ones, screenshots, images with text overlays and near-duplicates. Photos the business
+   posted itself on Instagram can be downloaded when signed in as **Hard rules** allows (never
+   photos other accounts posted or tagged). Instagram and Google Maps often block downloads: try,
+   and note in the report what you couldn't get.
 2. **Generated images for the gaps.** At the start of each run, check which image-generation
    connector or plugin you have (e.g. Hugging Face with FLUX, OpenRouter, Higgsfield). Prefer, in
    order: Nano Banana Pro / Nano Banana (Gemini's image models) → GPT Image → FLUX Krea → anything else.

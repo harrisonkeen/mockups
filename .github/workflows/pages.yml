@@ -1,0 +1,59 @@
+# Deploys every mockup folder from every branch to GitHub Pages:
+# https://harrisonkeen.github.io/mockups/<slug>/
+# Runs on pushes to main and to the agent's claude/** branches, so a mockup goes live
+# straight from the agent's branch. Each run rebuilds the whole site from all branches
+# (newest commit wins for a slug), so one branch's deploy never wipes another's mockups.
+name: Deploy mockups
+
+on:
+  push:
+    branches: [main, 'claude/**']
+  delete:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Collect mockup folders from every branch
+        run: |
+          set -euo pipefail
+          git fetch --prune origin '+refs/heads/*:refs/remotes/origin/*'
+          mkdir -p _site
+          # Oldest branch tip first, so the newest copy of a slug overwrites older ones.
+          for ref in $(git for-each-ref --sort=committerdate --format='%(refname)' refs/remotes/origin/ | grep -v '/HEAD$'); do
+            for dir in $(git ls-tree -d --name-only "$ref"); do
+              [[ "$dir" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || continue
+              git cat-file -e "$ref:$dir/index.html" 2>/dev/null || continue
+              rm -rf "_site/$dir"
+              git archive "$ref" "$dir" | tar -x -C _site
+              echo "$dir <- ${ref#refs/remotes/origin/}"
+            done
+          done
+          printf '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>HK websites</title><p><a href="https://harrisonkeen.tech/websites/">HK websites</a></p>\n' > _site/index.html
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

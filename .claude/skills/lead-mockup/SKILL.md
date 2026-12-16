@@ -182,9 +182,9 @@ sections. Work in this order:
    posted itself on Instagram can be downloaded when signed in as **Hard rules** allows (never
    photos other accounts posted or tagged). Instagram and Google Maps often block downloads: try,
    and note in the report what you couldn't get.
-2. **Generated images for the gaps.** At the start of each run, check which image-generation
-   connector or plugin you have (e.g. Hugging Face with FLUX, OpenRouter, Higgsfield). Prefer, in
-   order: Nano Banana Pro / Nano Banana (Gemini's image models) → GPT Image → FLUX Krea → anything else.
+2. **Generated images for the gaps.** Use the **HK image service** first (`images.md` in this
+   folder; key in `$HK_IMAGE_KEY`). Only if it answers 429 or is unreachable, check which other
+   image connector you have (Hugging Face, Canva, OpenRouter, Higgsfield).
    - **Food businesses: show the food.** Generate their actual menu items by name (e.g. "lamb
      shawarma plate with garlic sauce and pickled turnips"), matching their cuisine and the plating,
      crockery and setting you saw in their own posts. Photoreal food photography: natural light, shallow

@@ -100,9 +100,10 @@ You cannot use Gemini in a browser, and Claude-drawn art is banned. In order:
    business itself (Yelp shows "From the business"). In the report, list every route you tried
    and what blocked it. Giancarlo's has @giancarloscafe, yet zero of their own photos were used,
    and the report has to say why.
-2. **The HK image service**, once Harrison sets it up (a Cloudflare Worker running Workers AI
-   FLUX models on his free daily allowance). Call it with curl as its README will describe. The
-   key is in an environment variable. Never write the key into the repo or the report; the repo is public.
+2. **The HK image service**: Harrison's Cloudflare Worker, running FLUX.2 on his free daily
+   allowance (about 5 mockups' worth a day). **Read `images.md` in this folder for how to call it,
+   the budget, and the image checks.** The key is in `$HK_IMAGE_KEY`. Never write it into the
+   repo or the report; the repo is public.
 3. **Any image connector you have** (Hugging Face, Canva once `media.canva.com` is allowed). Check
    the remaining quota first, and spend it on the hero and the tier A/B dishes only.
 4. **Nothing left:** don't fill the page with a weak lookalike set. Build a design that works on

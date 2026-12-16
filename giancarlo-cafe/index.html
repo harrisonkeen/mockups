@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Website concept for Giancarlo's Italian Cafe. Not their official site.">
-<meta name="mockup-build" content="giancarlo-cafe-20261216200136">
+<meta name="mockup-build" content="giancarlo-cafe-20261216212720">
 <title>Giancarlo's Italian Cafe · website concept</title>
 <script>
   (() => { if (!matchMedia('(pointer: coarse)').matches) return;
@@ -72,7 +72,8 @@ h2{font-size:clamp(2.2rem,6vw,3.6rem);letter-spacing:-.01em}
 .board::before{content:"";position:absolute;inset:12px;border:1.5px solid rgba(255,255,255,.35);border-radius:3px;pointer-events:none}
 .board h3{font-size:1rem;font-family:var(--body);font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--sky);margin:0 0 6px}
 .board ul{list-style:none;margin:0 0 30px;padding:0}
-.board li{display:flex;align-items:baseline;gap:14px;padding:14px 0;border-bottom:1.5px solid rgba(255,255,255,.28)}
+.board li{display:flex;flex-direction:column;gap:4px;padding:13px 0;border-bottom:1.5px solid rgba(255,255,255,.28)}
+.board li span{font-size:1rem;line-height:1.35;color:rgba(255,255,255,.8)}
 .board li b{font-family:var(--display);font-weight:800;font-size:clamp(1.45rem,3vw,2.1rem);line-height:1.1}
 .board .soon{margin:6px 0 0;font-size:1rem;color:rgba(255,255,255,.8)}
 .dish{margin:0;position:relative}
@@ -80,12 +81,12 @@ h2{font-size:clamp(2.2rem,6vw,3.6rem);letter-spacing:-.01em}
 .dish figcaption{font-size:.95rem;margin-top:10px;color:rgba(248,241,228,.8)}
 .side{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-left:-90px;padding-top:56px;position:relative;z-index:2;align-items:start}
 .side .dish img{aspect-ratio:4/5}
-.side .dish:nth-child(1) img{aspect-ratio:3/2}
+.side .dish:nth-child(1) img{aspect-ratio:3/2;object-position:50% 62%}
 .side .dish:nth-child(1){grid-column:span 2;width:86%}
 .side .dish:nth-child(2){margin-top:0}
 .side .dish:nth-child(3){margin-top:60px}
 .side .dish:nth-child(4){grid-column:span 2;width:72%;margin:-40px 0 0 auto}
-.side .dish:nth-child(4) img{aspect-ratio:3/2}
+.side .dish:nth-child(4) img{aspect-ratio:3/2;object-position:50% 68%}
 
 /* Reviews over the sidewalk */
 .reviews{position:relative;color:#fff;padding:130px 0;overflow:hidden;isolation:isolate}
@@ -188,11 +189,12 @@ footer a{color:var(--sky)}
   <div class="wrap grid">
     <div>
       <h2>About</h2>
-      <p>A laid-back café on the Drive, run by a brother and sister who know their regulars by name.</p>
+      <p>A laid-back café on the Drive since 2007, run by a brother and sister who know their regulars by name.</p>
+      <p>Not fancy, just really good at basics: fresh coffee, homemade soups, simple sandwiches and a breakfast that fills you up.</p>
       <p>Come by for coffee, breakfast or lunch with friends. Grab a chair out front to watch the street go by, or sit inside by the big screens when the game is on. Stop in for a quick espresso, or call ahead and have your order ready.</p>
     </div>
     <figure>
-      <img src="assets/gen-cappuccino.webp" alt="A cappuccino in a brown-rimmed cup" loading="lazy">
+      <img src="assets/own-cappuccino.webp" alt="A cappuccino and biscotti beside a vase of flowers and the café menu on a marble table" loading="lazy">
       <figcaption>Cappuccino</figcaption>
     </figure>
   </div>
@@ -207,24 +209,27 @@ footer a{color:var(--sky)}
         <ul>
           <li><b>Espresso</b></li>
           <li><b>Cappuccino</b></li>
+          <li><b>Cannoli</b><span>Filled to order</span></li>
         </ul>
         <h3>Breakfast</h3>
         <ul>
-          <li><b>Breakfast sandwich</b></li>
-          <li><b>Everything bagel with egg</b></li>
+          <li><b>Traditional</b><span>Two eggs, bacon, hashbrowns and toast</span></li>
+          <li><b>Waffles</b><span>With berries or Nutella</span></li>
+          <li><b>Breakfast sandwich</b><span>Egg, bacon and mozzarella on ciabatta</span></li>
         </ul>
         <h3>Lunch</h3>
         <ul>
-          <li><b>Homemade soup</b></li>
-          <li><b>Sandwiches</b></li>
+          <li><b>Grilled cheese</b><span>Parmesan crusted, with mozzarella and sharp cheddar</span></li>
+          <li><b>Homemade soup</b><span>With toasted ciabatta, or to go</span></li>
+          <li><b>Sandwiches</b><span>Served with chips and olives</span></li>
         </ul>
         <p class="soon">Menu highlights. Full menu coming soon.</p>
       </div>
       <div class="side">
-        <figure class="dish"><img src="assets/gen-breakfast-sandwich.webp" alt="A breakfast sandwich with egg and bacon in brown paper" loading="lazy"><figcaption>Breakfast sandwich</figcaption></figure>
-        <figure class="dish"><img src="assets/gen-bagel.webp" alt="An everything bagel with a fried egg" loading="lazy"><figcaption>Everything bagel with egg</figcaption></figure>
-        <figure class="dish"><img src="assets/gen-soup.webp" alt="A bowl of homemade soup with bread" loading="lazy"><figcaption>Homemade soup</figcaption></figure>
-        <figure class="dish"><img src="assets/gen-sandwich.webp" alt="An Italian sandwich on a sesame roll" loading="lazy"><figcaption>Sandwiches</figcaption></figure>
+        <figure class="dish"><img src="assets/own-breakfast.webp" alt="Scrambled eggs, bacon, potatoes and toast with a cup of tea" loading="lazy"><figcaption>Traditional breakfast</figcaption></figure>
+        <figure class="dish"><img src="assets/own-waffles.webp" alt="Waffles with strawberries, whipped cream and syrup" loading="lazy"><figcaption>Waffles with berries</figcaption></figure>
+        <figure class="dish"><img src="assets/own-soup.webp" alt="A bowl of homemade vegetable soup" loading="lazy"><figcaption>Homemade soup</figcaption></figure>
+        <figure class="dish"><img src="assets/own-grilled-cheese.webp" alt="Parmesan crusted grilled cheese with chips" loading="lazy"><figcaption>Grilled cheese</figcaption></figure>
       </div>
     </div>
   </div>
@@ -274,7 +279,7 @@ footer a{color:var(--sky)}
 <footer>
   <div class="wrap">
     <p class="concept">Concept mockup by <a href="https://harrisonkeen.tech/websites/" rel="noopener">HK websites</a> · not the official site of Giancarlo's Italian Cafe</p>
-    <p>Some photos are AI-generated samples, to be replaced with your own.</p>
+    <p>Food photos are from your Instagram. The top and street photos are AI-generated samples, to be replaced with your own.</p>
   </div>
 </footer>
 

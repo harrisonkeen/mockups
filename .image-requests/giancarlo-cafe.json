@@ -1,21 +1,63 @@
 {
   "images": [
-    { "name": "gen-hero", "width": 2048, "height": 1152, "seed": 11,
-      "prompt": "Photograph of a double espresso pouring from the twin spouts of a chrome commercial espresso machine into a small thick brown espresso cup at an old-school Italian neighbourhood cafe on Commercial Drive, Vancouver, on a dark wood counter. Close-up 100mm macro from the side, warm tungsten light, dark moody background, glints on the chrome. Natural, unstyled, real cafe photography, shallow depth of field. No people, no text, no logos, no signage, not an illustration." },
-    { "name": "gen-hero-tall", "width": 1152, "height": 2048, "seed": 12,
-      "prompt": "Vertical photograph of a small thick brown espresso cup with golden crema on its saucer at the edge of a dark wood counter of an old-school Italian neighbourhood cafe in Vancouver, chrome espresso machine softly out of focus behind it, wisps of steam. 50mm from slightly above, warm tungsten light, deep shadows, generous dark space at the top of the frame. Natural, unstyled, real cafe photography, shallow depth of field. No people, no text, no logos, no signage, not an illustration." },
-    { "name": "gen-cappuccino", "width": 1024, "height": 1024, "seed": 21,
-      "prompt": "Photograph of a cappuccino in a thick cream ceramic cup with a brown rim and matching saucer, a small spoon beside it, at an Italian neighbourhood cafe in Vancouver, on a red-painted cafe table. Overhead shot straight down, soft overcast daylight, foam with a simple heart. Natural, unstyled, real cafe photography. No people, no text, no logos, not an illustration." },
-    { "name": "gen-breakfast-sandwich", "width": 1536, "height": 1024, "seed": 31,
-      "prompt": "Photograph of a breakfast sandwich, fried egg, bacon and melted cheese in a soft toasted bun, half unwrapped from brown paper, at an old-school Italian cafe on Commercial Drive, Vancouver, on a worn dark walnut counter with a takeaway coffee cup behind. 45 degree angle, 50mm, low early-morning sun raking from the side. Natural, unstyled, real cafe photography, shallow depth of field. No people, no text, no logos, not an illustration." },
-    { "name": "gen-bagel", "width": 1024, "height": 1024, "seed": 41,
-      "prompt": "Photograph of an everything bagel with a fried egg, cut in half on a small plain white side plate at a neighbourhood Italian cafe in Vancouver, on a grey stone ledge by a window seat. Close-up 100mm macro showing the sesame, poppy seeds and runny yolk, cool overcast window light. Natural, unstyled, real cafe photography, shallow depth of field. No people, no text, no logos, not an illustration." },
-    { "name": "gen-soup", "width": 1536, "height": 1024, "seed": 51,
-      "prompt": "Photograph of a bowl of hearty homemade soup in a deep handmade terracotta bowl with a thick slice of crusty bread on the side, at an old-school Italian cafe in Vancouver, on a rustic scrubbed pine table with a folded linen napkin. Overhead shot straight down, soft warm lamp light from one side on a rainy day. Natural, unstyled, real cafe photography. No people, no text, no logos, not an illustration." },
-    { "name": "gen-sandwich", "width": 1536, "height": 1024, "seed": 61,
-      "prompt": "Photograph of an Italian deli sandwich on a crusty sesame roll, cut in half to show mortadella, provolone and roasted peppers, wrapped in white butcher paper, at an Italian cafe on Commercial Drive, Vancouver, on a stainless steel deli counter. Low side angle, 35mm, bright cool daylight from the shop window. Natural, unstyled, real cafe photography, shallow depth of field. No people, no text, no logos, not an illustration." },
-    { "name": "gen-patio", "width": 1536, "height": 1024, "seed": 71,
-      "prompt": "Wide photograph of two black metal cafe chairs and a small round table on a city sidewalk outside an old-school Italian cafe on Commercial Drive, Vancouver, an espresso cup and folded newspaper on the table, street trees and parked cars softly blurred. Wide 28mm at eye level, golden late-afternoon sun, long shadows. Natural, unstyled, real street photography. No people, no text, no logos, no signage, not an illustration." }
+    {
+      "name": "gen-hero",
+      "width": 2048,
+      "height": 1152,
+      "seed": 11,
+      "prompt": "Photograph of a double espresso pouring from the twin spouts of a chrome commercial espresso machine into a small thick brown espresso cup at an old-school Italian neighbourhood cafe on Commercial Drive, Vancouver, on a dark wood counter. Close-up 100mm macro from the side, warm tungsten light, dark moody background, glints on the chrome. Natural, unstyled, real cafe photography, shallow depth of field. No people, no text, no logos, no signage, not an illustration."
+    },
+    {
+      "name": "gen-hero-tall",
+      "width": 1152,
+      "height": 2048,
+      "seed": 12,
+      "prompt": "Vertical photograph of a small thick brown espresso cup with golden crema on its saucer at the edge of a dark wood counter of an old-school Italian neighbourhood cafe in Vancouver, chrome espresso machine softly out of focus behind it, wisps of steam. 50mm from slightly above, warm tungsten light, deep shadows, generous dark space at the top of the frame. Natural, unstyled, real cafe photography, shallow depth of field. No people, no text, no logos, no signage, not an illustration."
+    },
+    {
+      "name": "gen-cappuccino",
+      "width": 1024,
+      "height": 1024,
+      "seed": 21,
+      "prompt": "Photograph of a cappuccino in a thick cream ceramic cup with a brown rim and matching saucer, a small spoon beside it, at an Italian neighbourhood cafe in Vancouver, on a red-painted cafe table. Overhead shot straight down, soft overcast daylight, foam with a simple heart. Natural, unstyled, real cafe photography. No people, no text, no logos, not an illustration."
+    },
+    {
+      "name": "gen-breakfast-sandwich",
+      "width": 1536,
+      "height": 1024,
+      "seed": 31,
+      "prompt": "Photograph of a breakfast sandwich, fried egg, bacon and melted cheese in a soft toasted bun, half unwrapped from brown paper, at an old-school Italian cafe on Commercial Drive, Vancouver, on a worn dark walnut counter with a takeaway coffee cup behind. 45 degree angle, 50mm, low early-morning sun raking from the side. Natural, unstyled, real cafe photography, shallow depth of field. No people, no text, no logos, not an illustration."
+    },
+    {
+      "name": "gen-bagel",
+      "width": 1024,
+      "height": 1024,
+      "seed": 42,
+      "prompt": "Photograph of an everything bagel breakfast sandwich: a toasted everything bagel sliced in half with a fried egg and melted cheese between the two halves, on a small plain white side plate at a neighbourhood Italian cafe in Vancouver, on a grey stone window ledge. Close-up 100mm macro showing the sesame and poppy seeds and the yolk, cool overcast window light. Natural, unstyled, real cafe photography, shallow depth of field. No people, no text, no logos, not an illustration."
+    },
+    {
+      "name": "gen-soup",
+      "width": 1536,
+      "height": 1024,
+      "seed": 51,
+      "prompt": "Photograph of a bowl of hearty homemade soup in a deep handmade terracotta bowl with a thick slice of crusty bread on the side, at an old-school Italian cafe in Vancouver, on a rustic scrubbed pine table with a folded linen napkin. Overhead shot straight down, soft warm lamp light from one side on a rainy day. Natural, unstyled, real cafe photography. No people, no text, no logos, not an illustration."
+    },
+    {
+      "name": "gen-sandwich",
+      "width": 1536,
+      "height": 1024,
+      "seed": 61,
+      "prompt": "Photograph of an Italian deli sandwich on a crusty sesame roll, cut in half to show mortadella, provolone and roasted peppers, wrapped in white butcher paper, at an Italian cafe on Commercial Drive, Vancouver, on a stainless steel deli counter. Low side angle, 35mm, bright cool daylight from the shop window. Natural, unstyled, real cafe photography, shallow depth of field. No people, no text, no logos, not an illustration."
+    },
+    {
+      "name": "gen-patio",
+      "width": 1536,
+      "height": 1024,
+      "seed": 71,
+      "prompt": "Wide photograph of two black metal cafe chairs and a small round table on a city sidewalk outside an old-school Italian cafe on Commercial Drive, Vancouver, an espresso cup and folded newspaper on the table, street trees and parked cars softly blurred. Wide 28mm at eye level, golden late-afternoon sun, long shadows. Natural, unstyled, real street photography. No people, no text, no logos, no signage, not an illustration."
+    }
   ],
-  "places": ["Giancarlo Cafe 1865 Commercial Dr Vancouver"]
+  "places": [
+    "Giancarlo Cafe 1865 Commercial Dr Vancouver"
+  ]
 }

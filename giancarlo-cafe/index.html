@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Website concept for Giancarlo's Italian Cafe. Not their official site.">
-<meta name="mockup-build" content="giancarlo-cafe-20261216023728">
+<meta name="mockup-build" content="giancarlo-cafe-20261216194031">
 <title>Giancarlo's Italian Cafe · website concept</title>
 <script>
   (() => { if (!matchMedia('(pointer: coarse)').matches) return;
@@ -18,8 +18,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --cream:#fbf5ea; --cream-2:#f2e7d4; --blue:#24448f; --blue-deep:#152b61; --sky:#cadee5;
-  --espresso:#2a1a12; --crema:#c88a4a; --red:#c8312b; --red-dark:#a3241f; --ink:#24170f;
+  --cream:#f8f1e4; --paper:#efe3cd; --blue:#24448f; --blue-deep:#16306b; --sky:#cfe0ea;
+  --espresso:#1f140e; --crema:#d8a466; --red:#c8312b; --red-dark:#a3241f; --ink:#24170f;
   --display:"Fraunces", Georgia, serif; --body:"Karla", system-ui, sans-serif;
 }
 *{box-sizing:border-box}
@@ -27,130 +27,143 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.6 var(--body);overflow-x:hidden}
 img{display:block;max-width:100%}
 a{color:inherit}
-h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.05;margin:0}
-h2{font-size:clamp(2.1rem,6vw,3.4rem);letter-spacing:-.01em}
-.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
-.btn{display:inline-flex;align-items:center;gap:.55em;min-height:48px;padding:.75em 1.35em;border-radius:999px;font:700 1.02rem/1 var(--body);text-decoration:none;transition:transform .2s ease}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.02;margin:0}
+h2{font-size:clamp(2.2rem,6vw,3.6rem);letter-spacing:-.01em}
+.wrap{width:min(1160px,100% - 48px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.8em 1.4em;border-radius:999px;font:700 1.03rem/1 var(--body);text-decoration:none;transition:transform .2s ease,background-color .2s ease}
 .btn:hover{transform:translateY(-2px)}
 .btn svg{width:1.1em;height:1.1em;flex:none}
-.btn-red{background:var(--red);color:#fff;box-shadow:0 10px 24px -10px rgba(200,49,43,.7)}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 12px 26px -12px rgba(200,49,43,.8)}
 .btn-red:hover{background:var(--red-dark)}
-.btn-line{border:2px solid currentColor;color:inherit;background:transparent}
-.note{display:inline-block;border:1.5px dashed currentColor;border-radius:8px;padding:.3em .7em;font-size:.9rem;opacity:.85}
+.btn-line{border:2px solid currentColor;background:transparent}
 
-/* Hero */
-.hero{position:relative;height:var(--screen,100svh);min-height:560px;max-height:1000px;color:#fff;overflow:hidden;isolation:isolate;display:flex;align-items:flex-end}
-.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
-.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:
-  linear-gradient(180deg,rgba(21,43,97,.55) 0%,rgba(21,43,97,0) 32%),
-  linear-gradient(0deg,rgba(26,14,8,.92) 0%,rgba(26,14,8,.55) 45%,rgba(26,14,8,0) 75%)}
-.awning{position:absolute;top:0;left:0;right:0;height:64px;z-index:-1;display:flex;filter:drop-shadow(0 8px 10px rgba(0,0,0,.25))}
-.awning span{flex:1;background:var(--blue);transform-origin:top;animation:drop .7s cubic-bezier(.2,.8,.2,1.2) both;clip-path:polygon(0 0,100% 0,100% 78%,50% 100%,0 78%)}
-.awning span:nth-child(even){background:var(--cream)}
-@keyframes drop{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-.sweep{position:absolute;inset:-20% -60%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(255,226,170,.35),rgba(255,226,170,0));width:60%;animation:sweep 2.6s .5s ease-out both}
-@keyframes sweep{from{transform:translateX(-40%);opacity:0}40%{opacity:1}to{transform:translateX(190%);opacity:0}}
-.hero-inner{padding-bottom:64px}
-.eyebrow{display:inline-block;font:700 .82rem/1 var(--body);letter-spacing:.18em;text-transform:uppercase;background:var(--blue);padding:.6em .9em;border-radius:4px;margin-bottom:18px;animation:rise .7s .25s both}
-.hero h1{font-size:clamp(3.4rem,13vw,8rem);letter-spacing:-.02em;animation:rise .8s .35s both}
-.hero h1 em{font-style:normal;color:var(--crema)}
-.hero p.lede{font-size:clamp(1.08rem,2.6vw,1.35rem);max-width:30ch;margin:14px 0 26px;animation:rise .8s .5s both}
-.hero .actions{display:flex;flex-wrap:wrap;gap:12px;animation:rise .8s .65s both}
+/* Hero: their espresso, a slow push-in, the name settling */
+.hero{position:relative;height:var(--screen,100svh);min-height:560px;max-height:1050px;color:#fff;overflow:hidden;isolation:isolate;display:flex;align-items:flex-end;background:var(--espresso)}
+.hero picture{position:absolute;inset:0;z-index:-2;animation:push 3.2s cubic-bezier(.2,.7,.2,1) both}
+.hero picture img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+@keyframes push{from{transform:scale(1.09)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(90deg,rgba(20,12,8,.82) 0%,rgba(20,12,8,.35) 48%,rgba(20,12,8,0) 70%),
+  linear-gradient(0deg,rgba(20,12,8,.7) 0%,rgba(20,12,8,0) 45%)}
+.hero-inner{padding-bottom:72px}
+.hero h1{font-size:clamp(3.6rem,12vw,8.4rem);letter-spacing:-.025em;animation:settle 1.2s .3s cubic-bezier(.2,.8,.2,1) both}
+.hero .lede{font-size:clamp(1.1rem,2.4vw,1.4rem);max-width:28ch;margin:16px 0 28px;animation:fade .9s .8s both}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;animation:fade .9s 1s both}
 .hero .btn-line{color:#fff}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes settle{from{opacity:0;transform:translateY(28px) scale(1.04)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
 /* About */
-.about{position:relative;padding:96px 0 120px;background:
-  radial-gradient(600px 400px at 90% 10%,rgba(200,138,74,.18),transparent 70%),var(--cream)}
-.about .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-.about p{font-size:1.15rem;max-width:44ch}
-.about .stamp{display:inline-flex;gap:10px;align-items:center;margin-top:18px;font-weight:700;color:var(--blue)}
-.about .stamp b{font-family:var(--display);font-size:2rem;color:var(--ink)}
-.about figure{margin:0;position:relative}
-.about figure img{border-radius:18px;aspect-ratio:4/3;object-fit:cover;box-shadow:0 30px 60px -30px rgba(42,26,18,.6)}
-.about figure::before{content:"";position:absolute;inset:-18px 24px 30px -18px;border-radius:22px;z-index:-1;background:repeating-linear-gradient(90deg,var(--blue) 0 22px,var(--sky) 22px 44px);opacity:.9}
-.about figure{z-index:1}
-.about .float{position:absolute;right:-14px;bottom:-60px;width:42%;border-radius:14px;border:6px solid var(--cream);box-shadow:0 20px 40px -20px rgba(0,0,0,.5);z-index:2}
+.about{position:relative;padding:110px 0 120px;z-index:2}
+.about .grid{display:grid;grid-template-columns:1.25fr .75fr;gap:64px;align-items:start}
+.about p{font-family:var(--display);font-weight:600;font-size:clamp(1.35rem,2.6vw,1.85rem);line-height:1.35;margin:22px 0 0;max-width:30ch}
+.about p+p{font-family:var(--body);font-weight:400;font-size:1.1rem;line-height:1.6;max-width:44ch;color:#4a3a2e}
+.about figure{margin:0 0 -220px;transform:rotate(3deg);position:relative}
+.about figure img{border-radius:6px;border:10px solid #fff;box-shadow:0 34px 60px -26px rgba(31,20,14,.65);aspect-ratio:1;object-fit:cover}
+.about figcaption{position:absolute;left:-26px;bottom:34px;background:var(--blue);color:#fff;font:700 .95rem/1 var(--body);padding:.7em 1em;border-radius:4px;transform:rotate(-5deg)}
 
-/* Menu */
-.menu{position:relative;background:var(--blue);color:#fff;padding:100px 0 110px;overflow:hidden}
-.menu::before{content:"";position:absolute;inset:0;background:
-  radial-gradient(500px 300px at 10% 0%,rgba(202,222,229,.18),transparent 70%),
-  repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 18px)}
+/* Menu board, in the colours of their sign */
+.menu{position:relative;background:var(--espresso);color:var(--cream);padding:170px 0 130px;overflow:hidden}
+.menu::before{content:"";position:absolute;width:900px;height:900px;left:-300px;top:-200px;border-radius:50%;background:radial-gradient(closest-side,rgba(216,164,102,.16),transparent)}
 .menu .wrap{position:relative}
-.menu h2{margin-bottom:12px}
-.menu .sub{margin:0 0 40px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.card{background:var(--cream);color:var(--ink);border-radius:16px;overflow:hidden;box-shadow:0 24px 40px -24px rgba(0,0,0,.6);display:flex;flex-direction:column}
-.card:nth-child(3n+2){transform:translateY(26px)}
-.card img{aspect-ratio:4/3;object-fit:cover;width:100%}
-.card .body{padding:18px 20px 22px}
-.card h3{font-size:1.45rem;margin-bottom:6px}
-.card p{margin:0;font-size:1rem}
-.card.text-only{background:var(--blue-deep);color:#fff;justify-content:flex-end;min-height:220px;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 22px,transparent 22px 44px)}
-.menu .foot{margin-top:56px}
+.menu h2{margin-bottom:34px}
+.board-wrap{position:relative;display:grid;grid-template-columns:1fr 380px;gap:0;align-items:start}
+.board{position:relative;background:var(--blue);color:#fff;border-radius:6px;padding:46px 54px 40px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.18),0 40px 70px -40px rgba(0,0,0,.9);z-index:1}
+.board::before{content:"";position:absolute;inset:12px;border:1.5px solid rgba(255,255,255,.35);border-radius:3px;pointer-events:none}
+.board h3{font-size:1rem;font-family:var(--body);font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--sky);margin:0 0 6px}
+.board ul{list-style:none;margin:0 0 30px;padding:0}
+.board li{display:flex;align-items:baseline;gap:14px;padding:14px 0;border-bottom:1.5px solid rgba(255,255,255,.28)}
+.board li b{font-family:var(--display);font-weight:800;font-size:clamp(1.45rem,3vw,2.1rem);line-height:1.1}
+.board li span{margin-left:auto;text-align:right;font-size:1rem;color:rgba(255,255,255,.85)}
+.board .soon{margin:6px 0 0;font-size:1rem;color:rgba(255,255,255,.8)}
+.dish{margin:0;position:relative}
+.dish img{border-radius:6px;box-shadow:0 30px 50px -24px rgba(0,0,0,.9);object-fit:cover;width:100%}
+.dish figcaption{font-size:.95rem;margin-top:10px;color:rgba(248,241,228,.8)}
+.side{display:grid;gap:34px;margin-left:-60px;padding-top:70px;position:relative;z-index:2}
+.side .dish:first-child img{aspect-ratio:3/2}
+.side .dish:nth-child(2){margin-left:90px}
+.side .dish:nth-child(2) img{aspect-ratio:1}
+.below{display:grid;grid-template-columns:1.1fr .9fr 1fr;gap:28px;margin-top:-50px;padding:0 40px;position:relative;z-index:2;align-items:start}
+.below .dish:nth-child(1){margin-top:90px}
+.below .dish:nth-child(3){margin-top:40px}
+.below .dish img{aspect-ratio:3/2}
+.below .dish:nth-child(2) img{aspect-ratio:1}
 
-/* Reviews */
-.reviews{background:var(--espresso);color:var(--cream);padding:100px 0;position:relative;overflow:hidden}
-.reviews::before{content:"";position:absolute;width:700px;height:700px;right:-240px;top:-260px;border-radius:50%;background:radial-gradient(closest-side,rgba(200,138,74,.28),transparent)}
-.reviews .wrap{position:relative}
-.rating{display:flex;align-items:baseline;gap:14px;margin:10px 0 40px;flex-wrap:wrap}
-.rating b{font-family:var(--display);font-size:3.2rem;color:var(--crema)}
-.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-blockquote{margin:0;background:rgba(251,245,234,.06);border:1px solid rgba(251,245,234,.14);border-radius:16px;padding:26px 24px;position:relative}
-blockquote::before{content:"\201C";position:absolute;top:-30px;left:16px;font:800 5rem/1 var(--display);color:var(--crema)}
-blockquote p{margin:0 0 16px;font-size:1.08rem}
-blockquote cite{font-style:normal;font-weight:700;color:var(--sky)}
+/* Reviews over the sidewalk */
+.reviews{position:relative;color:#fff;padding:130px 0;overflow:hidden;isolation:isolate}
+.reviews > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.reviews::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(22,48,107,.92) 0%,rgba(22,48,107,.75) 55%,rgba(22,48,107,.35) 100%)}
+.reviews h2{margin-bottom:10px}
+.rating{margin:0 0 46px;font-size:1.1rem;color:var(--sky)}
+.rating b{font-family:var(--display);font-size:1.6rem;color:#fff}
+.quotes{display:grid;grid-template-columns:1.3fr 1fr;gap:28px 40px;align-items:start;max-width:980px}
+blockquote{margin:0}
+blockquote p{margin:0 0 12px;font-family:var(--display);font-weight:600;line-height:1.3}
+blockquote cite{font-style:normal;font-weight:700;color:var(--crema)}
+.q1{grid-row:span 2}
+.q1 p{font-size:clamp(1.7rem,3.4vw,2.6rem)}
+.q2 p,.q3 p{font-size:1.3rem}
+.q2,.q3{background:rgba(248,241,228,.1);border-left:4px solid var(--crema);padding:20px 22px;border-radius:0 6px 6px 0}
 
-/* Hours */
-.hours{padding:100px 0;background:linear-gradient(180deg,var(--cream-2),var(--cream))}
-.hours .grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
-table{width:100%;border-collapse:collapse;font-size:1.08rem;margin:24px 0 14px}
-td{padding:12px 14px;border-bottom:1px solid rgba(42,26,18,.14)}
-td:last-child{text-align:right;font-weight:600}
-tr.today td{background:var(--blue);color:#fff;font-weight:700}
-tr.today td:first-child{border-radius:10px 0 0 10px}tr.today td:last-child{border-radius:0 10px 10px 0}
-.addr{font-size:1.15rem;margin:20px 0}
-.hours figure{margin:0;position:relative}
-.hours figure img{border-radius:18px;aspect-ratio:4/5;max-height:560px;width:100%;object-fit:cover;box-shadow:0 30px 60px -30px rgba(42,26,18,.6)}
-.hours figure::after{content:"";position:absolute;left:-16px;top:-16px;width:90px;height:90px;border-radius:50%;background:var(--crema);z-index:-1}
-.hours figure{z-index:0}
+/* Hours as a statement */
+.hours{padding:120px 0;background:var(--cream)}
+.hours .grid{display:grid;grid-template-columns:1.3fr .7fr;gap:48px;align-items:end}
+.hours .big{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,7.5vw,5.6rem);line-height:1;margin:18px 0 0;letter-spacing:-.02em}
+.hours .big span{display:block;color:var(--blue)}
+.status{display:inline-block;margin-top:18px;font-weight:700;font-size:1.05rem}
+.status::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#8a7a6c;margin-right:8px;transform:translateY(-1px)}
+.status.open::before{background:#2f8f4e}
+.addr{font-size:1.25rem;margin:0 0 20px;line-height:1.45}
 
 /* Contact */
-.contact{background:var(--blue-deep);color:#fff;padding:96px 0;position:relative;overflow:hidden}
-.contact::before{content:"";position:absolute;inset:auto -10% -60% -10%;height:120%;background:radial-gradient(closest-side,rgba(36,68,143,.9),transparent)}
+.contact{background:var(--blue);color:#fff;padding:90px 0;position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;width:700px;height:700px;right:-200px;top:-300px;border-radius:50%;background:radial-gradient(closest-side,rgba(207,224,234,.22),transparent)}
 .contact .wrap{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px;align-items:center}
-.contact p{margin:12px 0 0;font-size:1.12rem;max-width:36ch}
+.contact p{margin:12px 0 0;font-size:1.15rem;max-width:36ch}
 .contact .actions{display:flex;flex-wrap:wrap;gap:12px}
 .contact .btn-line{color:#fff}
 
-footer{background:var(--espresso);color:rgba(251,245,234,.82);padding:34px 0 calc(34px + env(safe-area-inset-bottom));font-size:.95rem}
+footer{background:var(--espresso);color:rgba(248,241,228,.82);padding:34px 0 calc(34px + env(safe-area-inset-bottom));font-size:.95rem}
 footer p{margin:4px 0}
 footer a{color:var(--sky)}
 
-@media (max-width:860px){
-  .about .grid,.hours .grid{grid-template-columns:1fr}
-  .cards,.quotes{grid-template-columns:1fr 1fr}
-  .card:nth-child(3n+2){transform:none}
-  .card:nth-child(even){transform:translateY(20px)}
-  .about .float{bottom:-40px}
+@media (max-width:900px){
+  .about .grid{grid-template-columns:1fr;gap:40px}
+  .about figure{max-width:300px;margin:0 0 -170px auto}
+  .board-wrap{grid-template-columns:1fr}
+  .side{margin-left:0;padding-top:0;margin-top:-30px;grid-template-columns:1.2fr 1fr;gap:18px;padding-inline:16px}
+  .side .dish:nth-child(2){margin-left:0;margin-top:50px}
+  .below{grid-template-columns:1fr 1fr;padding:0 16px;margin-top:24px}
+  .below .dish:nth-child(1),.below .dish:nth-child(3){margin-top:0}
+  .below .dish:nth-child(3){grid-column:span 2}
+  .quotes{grid-template-columns:1fr}
+  .q1{grid-row:auto}
+  .hours .grid{grid-template-columns:1fr;align-items:start}
 }
 @media (max-width:560px){
   body{font-size:16.5px}
   .wrap{width:calc(100% - 32px)}
   .hero{min-height:520px}
-  .awning{height:46px}
-  .cards,.quotes{grid-template-columns:1fr}
-  .card:nth-child(even){transform:none}
-  .about,.menu,.reviews,.hours,.contact{padding:72px 0}
-  .about{padding-bottom:96px}
-  .about .float{width:46%;right:-6px}
-  .about figure::before{inset:-12px 14px 24px -10px}
-  .hero .actions .btn{flex:1 1 auto;justify-content:center}
+  .hero picture img{object-position:50% 50%}
+  .hero::after{background:linear-gradient(0deg,rgba(20,12,8,.9) 0%,rgba(20,12,8,.55) 42%,rgba(20,12,8,0) 70%)}
+  .hero-inner{padding-bottom:44px}
+  .hero .actions .btn{flex:1 1 auto}
+  .about{padding:72px 0 80px}
+  .about figure{max-width:220px;margin-bottom:-130px}
+  .about figcaption{left:-14px}
+  .menu{padding:150px 0 80px}
+  .board{padding:34px 24px 28px}
+  .board::before{inset:8px}
+  .board li{flex-wrap:wrap;gap:2px 12px}
+  .board li span{margin-left:0;text-align:left;width:100%}
+  .side,.below{padding-inline:0}
+  .side{gap:14px}
+  .below{gap:14px}
+  .reviews,.hours{padding:80px 0}
+  .contact{padding:72px 0}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .sweep{display:none}
   html{scroll-behavior:auto}
 }
 </style>
@@ -159,15 +172,12 @@ footer a{color:var(--sky)}
 
 <header class="hero">
   <picture>
-    <source media="(max-width:640px)" srcset="assets/gen-hero-coffee-tall.webp">
-    <img src="assets/gen-hero-coffee.webp" alt="An espresso drink and a cappuccino on a marble café table" fetchpriority="high">
+    <source media="(max-width:640px)" srcset="assets/gen-hero-tall.webp">
+    <img src="assets/gen-hero.webp" alt="Espresso pouring from a chrome espresso machine into a small brown cup" fetchpriority="high">
   </picture>
-  <div class="awning" aria-hidden="true"><span></span><span style="animation-delay:.04s"></span><span style="animation-delay:.08s"></span><span style="animation-delay:.12s"></span><span style="animation-delay:.16s"></span><span style="animation-delay:.2s"></span><span style="animation-delay:.24s"></span><span style="animation-delay:.28s"></span><span style="animation-delay:.32s"></span><span style="animation-delay:.36s"></span><span style="animation-delay:.4s"></span><span style="animation-delay:.44s"></span></div>
-  <div class="sweep" aria-hidden="true"></div>
   <div class="wrap hero-inner">
-    <span class="eyebrow">Italian café · Commercial Drive</span>
-    <h1>Giancarlo<em>’</em>s</h1>
-    <p class="lede">Espresso, breakfast, homemade soups and sandwiches at 1865 Commercial Drive.</p>
+    <h1>Giancarlo's</h1>
+    <p class="lede">Espresso, breakfast, homemade soup and sandwiches at 1865 Commercial Drive.</p>
     <div class="actions">
       <a class="btn btn-red" href="tel:+16045688299"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call ahead</a>
       <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Giancarlo%20Cafe%201865%20Commercial%20Dr%20Vancouver%20BC%20V5N%204A3" rel="noopener">Get directions</a>
@@ -180,12 +190,12 @@ footer a{color:var(--sky)}
   <div class="wrap grid">
     <div>
       <h2>About</h2>
-      <p>A laid-back café on the Drive for coffee, breakfast or lunch with friends. Giancarlo’s is run by a brother and sister who know their regulars by name. Grab a chair out front to watch the street go by, or sit inside by the big screens when the game is on. Stop in for a quick espresso, or call ahead and have your order ready.</p>
-      <div class="stamp"><b>4.7</b> from 124 Google reviews, as of December 2026</div>
+      <p>A laid-back café on the Drive, run by a brother and sister who know their regulars by name.</p>
+      <p>Come by for coffee, breakfast or lunch with friends. Grab a chair out front to watch the street go by, or sit inside by the big screens when the game is on. Stop in for a quick espresso, or call ahead and have your order ready.</p>
     </div>
     <figure>
-      <img src="assets/gen-breakfast-sandwich.webp" alt="An egg and bacon breakfast sandwich" loading="lazy">
-      <img class="float" src="assets/gen-soup.webp" alt="" loading="lazy">
+      <img src="assets/gen-cappuccino.webp" alt="A cappuccino in a brown-rimmed cup" loading="lazy">
+      <figcaption>Cappuccino</figcaption>
     </figure>
   </div>
 </section>
@@ -193,27 +203,46 @@ footer a{color:var(--sky)}
 <section class="menu" id="menu">
   <div class="wrap">
     <h2>Menu</h2>
-    <p class="sub">Breakfast and lunch, all day until close.</p>
-    <div class="cards">
-      <article class="card"><img src="assets/gen-hero-coffee.webp" alt="Espresso and cappuccino" loading="lazy"><div class="body"><h3>Espresso &amp; cappuccino</h3><p>Strong Italian coffee, made at the bar.</p></div></article>
-      <article class="card"><img src="assets/gen-breakfast-sandwich.webp" alt="Egg and bacon breakfast sandwich" loading="lazy"><div class="body"><h3>Breakfast sandwich</h3><p>Grab one to go on the way to work.</p></div></article>
-      <article class="card"><img src="assets/gen-eggs-bacon.webp" alt="Eggs, bacon and toast" loading="lazy"><div class="body"><h3>Eggs &amp; bacon</h3><p>A proper sit-down breakfast.</p></div></article>
-      <article class="card"><img src="assets/gen-soup.webp" alt="A bowl of homemade soup" loading="lazy"><div class="body"><h3>Homemade soups</h3><p>Made in house, with bread on the side.</p></div></article>
-      <article class="card text-only"><div class="body"><h3>Sandwiches</h3><p>Lunch to eat in or take away.</p></div></article>
-      <article class="card text-only"><div class="body"><h3>Iced coffee</h3><p>For warm days on the patio chairs.</p></div></article>
+    <div class="board-wrap">
+      <div class="board">
+        <h3>Coffee</h3>
+        <ul>
+          <li><b>Espresso</b><span>Strong, the Italian way</span></li>
+          <li><b>Cappuccino</b><span>At the bar or at a table</span></li>
+        </ul>
+        <h3>Breakfast</h3>
+        <ul>
+          <li><b>Breakfast sandwich</b><span>To stay, or to go</span></li>
+          <li><b>Everything bagel with egg</b><span>A regulars' order</span></li>
+        </ul>
+        <h3>Lunch</h3>
+        <ul>
+          <li><b>Homemade soup</b><span>Made here</span></li>
+          <li><b>Sandwiches</b><span>Eat in or take away</span></li>
+        </ul>
+        <p class="soon">Menu highlights. Full menu coming soon.</p>
+      </div>
+      <div class="side">
+        <figure class="dish"><img src="assets/gen-breakfast-sandwich.webp" alt="A breakfast sandwich with egg and bacon in brown paper" loading="lazy"><figcaption>Breakfast sandwich</figcaption></figure>
+        <figure class="dish"><img src="assets/gen-bagel.webp" alt="An everything bagel with a fried egg" loading="lazy"><figcaption>Everything bagel with egg</figcaption></figure>
+      </div>
     </div>
-    <p class="foot"><span class="note">Full menu and prices to confirm</span></p>
+    <div class="below">
+      <figure class="dish"><img src="assets/gen-soup.webp" alt="A bowl of homemade soup with bread" loading="lazy"><figcaption>Homemade soup</figcaption></figure>
+      <figure class="dish"><img src="assets/gen-sandwich.webp" alt="An Italian sandwich on a sesame roll" loading="lazy"><figcaption>Sandwiches</figcaption></figure>
+    </div>
   </div>
 </section>
 
 <section class="reviews" id="reviews">
+  <img src="assets/gen-patio.webp" alt="" loading="lazy">
   <div class="wrap">
     <h2>What customers say</h2>
-    <div class="rating"><b>4.7</b><span>from 124 Google reviews, as of December 2026</span></div>
+    <p class="rating"><b>4.7</b> on Google, from 124 reviews (December 2026)</p>
     <div class="quotes">
-      <blockquote><p>“Great coffee on the Drive right here. They brew a nice espresso. Good breakfast sandwich, too.”</p><cite>John Pozer, Google review</cite></blockquote>
-      <blockquote><p>“The brother and sister who own the place are genuinely amazing, friendly people who go above and beyond for everyone. They actually know their regulars by name…”</p><cite>Phat Boy, Google review</cite></blockquote>
-      <blockquote><p>“One of those old-school neighbourhood cafés. Friendly service, strong coffee, hearty breakfasts, and a welcoming atmosphere.”</p><cite>Mohammad M. Amiri, Google review</cite></blockquote>
+      <blockquote class="q1"><p>“One of those old-school neighbourhood cafés. Friendly service, strong coffee, hearty breakfasts, and a welcoming atmosphere.”</p><cite>Mohammad M. Amiri, Google review</cite></blockquote>
+      <blockquote class="q2"><p>“Great coffee on the Drive right here. They brew a nice espresso. Good breakfast sandwich, too.”</p><cite>John Pozer, Google review</cite></blockquote>
+      <blockquote class="q3"><p>“A great place for a coffee and comfort food. Regular local hang out and the staff are friendly!”</p><cite>Jennifer Ng, Google review</cite></blockquote>
     </div>
   </div>
 </section>
@@ -222,22 +251,13 @@ footer a{color:var(--sky)}
   <div class="wrap grid">
     <div>
       <h2>Hours &amp; location</h2>
-      <table aria-label="Opening hours">
-        <tbody>
-          <tr data-day="1"><td>Monday</td><td>7:30 AM – 3 PM</td></tr>
-          <tr data-day="2"><td>Tuesday</td><td>7:30 AM – 3 PM</td></tr>
-          <tr data-day="3"><td>Wednesday</td><td>7:30 AM – 3 PM</td></tr>
-          <tr data-day="4"><td>Thursday</td><td>7:30 AM – 3 PM</td></tr>
-          <tr data-day="5"><td>Friday</td><td>7:30 AM – 3 PM</td></tr>
-          <tr data-day="6"><td>Saturday</td><td>7:30 AM – 3 PM</td></tr>
-          <tr data-day="0"><td>Sunday</td><td>7:30 AM – 3 PM</td></tr>
-        </tbody>
-      </table>
-      <span class="note">Hours as listed on Google, December 2026 · to confirm</span>
+      <p class="big">Open every day,<span>7:30 AM – 3 PM</span></p>
+      <span class="status" id="status" hidden></span>
+    </div>
+    <div>
       <p class="addr">1865 Commercial Dr<br>Vancouver, BC V5N 4A3</p>
       <a class="btn btn-red" href="https://www.google.com/maps/search/?api=1&amp;query=Giancarlo%20Cafe%201865%20Commercial%20Dr%20Vancouver%20BC%20V5N%204A3" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Get directions</a>
     </div>
-    <figure><img src="assets/gen-hero-coffee-tall.webp" alt="A cappuccino on a marble café table" loading="lazy"></figure>
   </div>
 </section>
 
@@ -263,9 +283,16 @@ footer a{color:var(--sky)}
 </footer>
 
 <script>
-  const d = new Date().getDay();
-  const row = document.querySelector('tr[data-day="' + d + '"]');
-  if (row) row.classList.add('today');
+  (() => {
+    const el = document.getElementById('status'); if (!el) return;
+    try {
+      const p = new Intl.DateTimeFormat('en-CA', {timeZone:'America/Vancouver', hour:'numeric', minute:'numeric', hourCycle:'h23'}).formatToParts(new Date());
+      const h = +p.find(x => x.type === 'hour').value, m = +p.find(x => x.type === 'minute').value, t = h * 60 + m;
+      const open = t >= 450 && t < 900;
+      el.textContent = open ? 'Open now, until 3 PM' : 'Closed now, opens at 7:30 AM';
+      el.classList.toggle('open', open); el.hidden = false;
+    } catch (e) {}
+  })();
 </script>
 </body>
 </html>

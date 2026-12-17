@@ -25,8 +25,8 @@
       "name": "gen-cannoli",
       "width": 1536,
       "height": 1024,
-      "seed": 82,
-      "prompt": "Photograph of three Sicilian cannoli with crisp blistered shells filled with sweet ricotta cream, ends dipped in chopped pistachio and chocolate chips, dusted with icing sugar, lined up on a small paper doily on a silver tray inside a glass pastry display case of an Italian coffee bar in Vancouver. Straight-on eye-level view through the case, 100mm, cool white case lighting with warm reflections. Natural, unstyled, real bakery photography, shallow depth of field. No people, no text, no logos, not an illustration."
+      "seed": 91,
+      "prompt": "Photograph of three Sicilian cannoli lying side by side on a silver tray: each cannolo is a long thin crisp golden fried pastry tube, open at both ends, piped full of white sweet ricotta cream that shows at each open end, the cream ends dipped in chopped green pistachio, light dusting of icing sugar, on a paper doily inside the glass pastry case of an Italian coffee bar in Vancouver. Three-quarter view, 85mm, cool white case lighting with warm reflections. Natural, unstyled, real bakery photography, shallow depth of field. No people, no text, no logos, not an illustration, not buns, not rolls."
     },
     {
       "name": "gen-affogato",
@@ -36,5 +36,7 @@
       "prompt": "Photograph of a gelato con espresso: a scoop of vanilla gelato in a small clear glass with hot espresso just poured over it, melting at the edges, a long silver spoon beside it, on a small round chrome bistro table at an Italian coffee bar in Vancouver. Overhead three-quarter view, 50mm, bright late-afternoon sun with strong shadows. Natural, unstyled, real cafe photography, shallow depth of field. No people, no text, no logos, not an illustration."
     }
   ],
-  "places": ["Cafe Calabria 1745 Commercial Drive Vancouver"]
+  "places": [
+    "Cafe Calabria 1745 Commercial Drive Vancouver"
+  ]
 }

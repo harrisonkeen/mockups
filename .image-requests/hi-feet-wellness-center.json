@@ -1,0 +1,40 @@
+{
+  "images": [
+    {
+      "name": "gen-hero",
+      "width": 2048,
+      "height": 1152,
+      "seed": 41,
+      "prompt": "Photograph of a person's bare feet resting on a black leather footrest, wrapped in a rust-orange terracotta towel, while a therapist's hands press the sole with their thumbs, at a small foot reflexology clinic on Commercial Drive, Vancouver. Clean white walls, a lime green potted plant softly out of focus behind. Side view, 85mm, warm soft daylight from a window, calm and clean. Natural, unstyled, real wellness photography, shallow depth of field. No faces, no text, no logos, no signage, not an illustration."
+    },
+    {
+      "name": "gen-hero-tall",
+      "width": 1152,
+      "height": 2048,
+      "seed": 42,
+      "prompt": "Vertical photograph of a neatly folded rust-orange terracotta towel and a small white ceramic bowl of smooth river stones resting on the arm of a black leather reclining chair at a calm foot reflexology clinic in Vancouver, white wall behind, a lime green leafy plant at the top edge of the frame. 50mm from slightly above, soft window daylight, generous plain white space at the top of the frame. Natural, unstyled, real wellness photography, shallow depth of field. No people, no text, no logos, no signage, not an illustration."
+    },
+    {
+      "name": "gen-hot-stone",
+      "width": 1536,
+      "height": 1024,
+      "seed": 51,
+      "prompt": "Photograph of a row of smooth dark basalt hot stones placed along a person's bare upper back, a navy blue sheet folded at the waist, on a massage table at a small wellness clinic in Vancouver. Overhead three-quarter angle, 35mm, warm amber lamp light, dim cosy room. Natural, unstyled, real massage photography, shallow depth of field. No faces, no text, no logos, not an illustration."
+    },
+    {
+      "name": "gen-cupping",
+      "width": 1536,
+      "height": 1024,
+      "seed": 61,
+      "prompt": "Photograph of a therapist's hands lifting a clear glass cupping cup from a person's shoulder, two more glass cups resting on the back, white towel draped below, at a small wellness clinic in Vancouver. Close-up 100mm from the side, cool clean daylight, white and pale grey tones. Natural, unstyled, real massage photography, shallow depth of field. No faces, no text, no logos, not an illustration."
+    },
+    {
+      "name": "gen-deep-tissue",
+      "width": 1536,
+      "height": 1024,
+      "seed": 71,
+      "prompt": "Photograph of a therapist's forearm working slowly along a person's shoulder blade during a deep tissue massage, teal massage table cover, white towel, at a small wellness clinic on Commercial Drive, Vancouver. 45 degree angle, 50mm, soft late afternoon window light from the left, muted warm tones. Natural, unstyled, real massage photography, shallow depth of field. No faces, no text, no logos, not an illustration."
+    }
+  ],
+  "places": ["Hi Feet Wellness Center 2058 Commercial Dr Vancouver"]
+}

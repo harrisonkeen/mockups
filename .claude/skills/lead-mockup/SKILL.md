@@ -149,9 +149,21 @@ Update `mockup-build` on every push: step 7 uses it to prove the new version is 
 **Sections, in this order, with plain headings** (say what the section is: "Services", "Menu",
 "Hours & location". No wordplay headings, no subtitles under headings):
 
+0. **Sticky top menu** (every mockup, Harrison's rule): a `<nav class="nav" aria-label="Main">`
+   before the hero, `position:sticky; top:0`, solid or near-solid background in the direction's
+   colours, height in a `--nav-h` variable (about 64px desktop, 56–60px phone). Business name on the
+   left, one link per section (`#about`, `#menu` or `#services`, `#reviews`, `#hours`, `#contact`)
+   and the main call to action as a small button on the right (a `tel:` call button for most
+   leads). Plain links, no hamburger, no JS. On phones hide the name, keep the links on one
+   horizontally scrollable row and make the call button a 44px round icon with an `aria-label`.
+   Give `[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}` so anchors land below the bar, use
+   `overflow-x:clip` (not `hidden`) on `body` so sticky keeps working, and offset any other sticky
+   element by `--nav-h`. Check it at phone width: tap two links and confirm the bar stays pinned
+   and the section heading isn't hidden under it.
 1. **Hero**: business name readable within a second, one line on what they do and where, and a clear
    call to action that matches how they actually take customers: *Call now* (`tel:`), *Book*,
-   *Order*, *Get directions*. One secondary link at most. Height `var(--screen, 100svh)`, phone
+   *Order*, *Get directions*. One secondary link at most. Height
+   `calc(var(--screen, 100svh) - var(--nav-h))` so hero plus menu bar fill the first screen, phone
    min-height ≤ 520px. The wow lands on load: one foreground thing moves (a shape assembling, light
    sweeping, a pattern drawing in). Never `vh`/`svh` elsewhere in or around the hero.
 2. **About**: 2–4 sentences from what they say about themselves and what reviews confirm. No invented history.
@@ -292,6 +304,8 @@ Every box must pass before you report a mockup as done:
 - [ ] One direction, carried through every section; reason written in two sentences.
 - [ ] All six sections present in order, plain headings, hero call to action uses their real
       phone/booking/ordering route.
+- [ ] Sticky top menu present (`grep -c 'class="nav"' <slug>/index.html` ≥ 1), links reach every
+      section, stays pinned and clears headings at phone width.
 - [ ] `grep -c 'content="noindex, nofollow"' <slug>/index.html` ≥ 1
 - [ ] `grep -c 'Concept mockup by' <slug>/index.html` ≥ 1, and `<title>` ends `· website concept`
 - [ ] `grep -nE '<iframe|<form|http://' <slug>/index.html` prints nothing

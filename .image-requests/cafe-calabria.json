@@ -1,4 +1,40 @@
 {
-  "images": [],
+  "images": [
+    {
+      "name": "gen-hero",
+      "width": 2048,
+      "height": 1152,
+      "seed": 76,
+      "prompt": "Photograph of a single espresso in a small white porcelain cup with golden crema on its saucer, a few Italian almond cookies on a small plate beside it, resting on the edge of a glossy red lacquered coffee bar with a polished chrome rail, in an old-world Italian coffee bar in Vancouver. Low side angle at counter height, 85mm, warm glow from crystal chandeliers overhead, soft out-of-focus brass and cream plaster columns in the background. Natural, unstyled, real cafe photography, shallow depth of field. No people, no text, no logos, no signage, not an illustration."
+    },
+    {
+      "name": "gen-hero-tall",
+      "width": 1152,
+      "height": 2048,
+      "seed": 77,
+      "prompt": "Vertical photograph of a single espresso in a small white porcelain cup with golden crema on its saucer, resting on a glossy red lacquered coffee bar with a polished chrome rail, in an old-world Italian coffee bar in Vancouver, warm crystal chandelier glowing softly out of focus high in the frame. 50mm from slightly above, warm amber light, deep shadows, generous dark space at the top of the frame. Natural, unstyled, real cafe photography, shallow depth of field. No people, no text, no logos, no signage, not an illustration."
+    },
+    {
+      "name": "gen-franks-special",
+      "width": 1536,
+      "height": 1024,
+      "seed": 81,
+      "prompt": "Photograph of a pressed Italian panini cut in half and stacked, filled with thin folds of capicollo and mortadella, melted mozzarella, grilled eggplant, lettuce and tomato, golden grill marks on the bread, on a plain white plate on a black and white speckled granite cafe table in an Italian coffee bar in Vancouver. 45 degree angle, 50mm, soft afternoon daylight from a doorway on the left. Natural, unstyled, real cafe photography, shallow depth of field. No people, no text, no logos, not an illustration."
+    },
+    {
+      "name": "gen-cannoli",
+      "width": 1536,
+      "height": 1024,
+      "seed": 82,
+      "prompt": "Photograph of three Sicilian cannoli with crisp blistered shells filled with sweet ricotta cream, ends dipped in chopped pistachio and chocolate chips, dusted with icing sugar, lined up on a small paper doily on a silver tray inside a glass pastry display case of an Italian coffee bar in Vancouver. Straight-on eye-level view through the case, 100mm, cool white case lighting with warm reflections. Natural, unstyled, real bakery photography, shallow depth of field. No people, no text, no logos, not an illustration."
+    },
+    {
+      "name": "gen-affogato",
+      "width": 1536,
+      "height": 1024,
+      "seed": 83,
+      "prompt": "Photograph of a gelato con espresso: a scoop of vanilla gelato in a small clear glass with hot espresso just poured over it, melting at the edges, a long silver spoon beside it, on a small round chrome bistro table at an Italian coffee bar in Vancouver. Overhead three-quarter view, 50mm, bright late-afternoon sun with strong shadows. Natural, unstyled, real cafe photography, shallow depth of field. No people, no text, no logos, not an illustration."
+    }
+  ],
   "places": ["Cafe Calabria 1745 Commercial Drive Vancouver"]
 }

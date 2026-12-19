@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Website concept for Caffé Calabria. Not their official site.">
-<meta name="mockup-build" content="cafe-calabria-20261219024416">
+<meta name="mockup-build" content="cafe-calabria-20261219024543">
 <title>Caffé Calabria · website concept</title>
 <script>
   (() => { if (!matchMedia('(pointer: coarse)').matches) return;
@@ -134,7 +134,7 @@ cite{font-style:normal;color:var(--gold)}
 /* Hours as one statement */
 .hours{background:var(--paper);padding:140px 0 130px;border-top:1px solid var(--gold-soft);text-align:center}
 .hours .big{font:italic 400 clamp(2.8rem,7.4vw,6.4rem)/1 var(--serif);margin:46px 0 0;letter-spacing:-.01em}
-.hours .big span{color:var(--red)}
+.hours .big span{color:var(--red);white-space:nowrap}
 .status{display:inline-flex;align-items:center;gap:10px;margin-top:26px;color:var(--muted)}
 .status::before{content:"";width:8px;height:8px;border-radius:50%;background:#9a8f84}
 .status.open::before{background:#3f7a4f}
@@ -225,6 +225,7 @@ footer a{color:var(--gold)}
   .carta::after{inset:14px}
   .menu-stage{grid-template-columns:1fr;gap:26px}
   .hero .actions .btn{flex:1 1 auto}
+  .hours .big span{display:block}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}

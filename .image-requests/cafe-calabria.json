@@ -34,6 +34,20 @@
       "height": 1024,
       "seed": 83,
       "prompt": "Photograph of a gelato con espresso: a scoop of vanilla gelato in a small clear glass with hot espresso just poured over it, melting at the edges, a long silver spoon beside it, on a small round chrome bistro table at an Italian coffee bar in Vancouver. Overhead three-quarter view, 50mm, bright late-afternoon sun with strong shadows. Natural, unstyled, real cafe photography, shallow depth of field. No people, no text, no logos, not an illustration."
+    },
+    {
+      "name": "gen-hero-arch",
+      "width": 2048,
+      "height": 2048,
+      "seed": 121,
+      "prompt": "Photograph of a single espresso in a thick white porcelain cup with golden crema, on its saucer with two Italian almond biscotti, on a speckled black and white granite cafe table at an old Italian coffee bar on Commercial Drive in Vancouver. Behind it, softly out of focus, a white plaster classical statue and a white fluted column, a chrome bistro chair back at the edge of frame. Eye level close-up, 85mm, warm late-afternoon light from the front window, rich deep shadows, calm and elegant. Natural, unstyled, real cafe photography, shallow depth of field. No people, no text, no logos, no signage, not an illustration."
+    },
+    {
+      "name": "gen-cannoli-macro",
+      "width": 1536,
+      "height": 1024,
+      "seed": 131,
+      "prompt": "Photograph of two Sicilian cannoli on a white paper doily on a glossy deep red lacquered coffee bar counter at an old Italian coffee bar in Vancouver. Each cannolo is a long thin crisp golden fried pastry tube with blistered shell, open at both ends, filled with white sweet ricotta cream, the cream ends dipped in chopped green pistachio, light dusting of icing sugar. Close-up 100mm macro, low angle, warm tungsten light, dark background. Natural, unstyled, real bakery photography, shallow depth of field. No people, no text, no logos, not an illustration, not buns, not rolls, not bread."
     }
   ],
   "places": [

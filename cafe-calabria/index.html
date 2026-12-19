@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Website concept for Caffé Calabria. Not their official site.">
-<meta name="mockup-build" content="cafe-calabria-20261219020513">
+<meta name="mockup-build" content="cafe-calabria-20261219024416">
 <title>Caffé Calabria · website concept</title>
 <script>
   (() => { if (!matchMedia('(pointer: coarse)').matches) return;
@@ -48,7 +48,11 @@ h2{font-size:clamp(2.8rem,5.4vw,4.4rem);letter-spacing:-.01em}
 .nav-side.right{justify-content:flex-end}
 .nav-side a{font:500 .76rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;padding:16px 12px;color:var(--ink)}
 .nav-side a:hover,.nav-side a:focus-visible{color:var(--red)}
-.nav-call{display:none}
+.nav-actions{display:none}
+.nav-panel{display:none;position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:1px solid var(--gold);box-shadow:0 30px 50px -30px rgba(25,20,17,.45)}
+.nav-panel a{display:block;padding:15px 18px;font:500 1.55rem/1.2 var(--serif);text-decoration:none;border-top:1px solid rgba(168,138,78,.25)}
+.nav-panel a:first-child{border-top:0}
+.nav-panel a:active,.nav-panel a:focus-visible{color:var(--red)}
 [id]{scroll-margin-top:var(--nav-h)}
 
 /* Hero: the name, and an espresso framed in an arch */
@@ -193,17 +197,18 @@ footer a{color:var(--gold)}
 }
 @media (max-width:760px){
   :root{--nav-h:60px}
-  .nav .wrap{display:flex;gap:6px}
-  .nav-brand{display:none}
-  .nav-side{flex:1;overflow-x:auto;scrollbar-width:none;mask-image:linear-gradient(90deg,#000 85%,transparent);margin-left:-12px}
-  .nav-side::-webkit-scrollbar{display:none}
-  .nav-side.right{flex:0 0 auto;overflow:visible;mask-image:none;margin:0}
-  .nav-side.right a{display:none}
-  .nav-side .m{display:inline-block}
-  .nav-call{display:inline-flex!important;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--ink);border-radius:50%;padding:0!important}
+  .nav .wrap{display:flex;justify-content:space-between;gap:10px}
+  .nav-side{display:none}
+  .nav-brand{padding:0;font-size:1.35rem}
+  .nav-actions{display:flex;align-items:center;gap:8px}
+  .nav-call{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--ink);border-radius:50%}
   .nav-call svg{width:18px;height:18px}
+  .nav-toggle{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:1px solid var(--ink);border-radius:22px;background:transparent;color:var(--ink);font:500 .74rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+  .nav-toggle i{display:block;width:16px;height:1px;background:currentColor;box-shadow:0 -5px 0 currentColor,0 5px 0 currentColor;transition:box-shadow .2s ease}
+  .nav-toggle[aria-expanded="true"] i{box-shadow:none}
+  .nav-panel:not([hidden]){display:block}
 }
-@media (min-width:761px){ .nav-side .m{display:none} }
+@media (min-width:761px){ .nav-actions,.nav-panel{display:none!important} }
 @media (max-width:560px){
   body{font-size:16.5px}
   .wrap,.hero{width:calc(100% - 36px)}
@@ -236,15 +241,23 @@ footer a{color:var(--gold)}
       <a href="#about">About</a>
       <a href="#menu">Menu</a>
       <a href="#reviews">Reviews</a>
-      <a class="m" href="#hours">Hours</a>
-      <a class="m" href="#contact">Contact</a>
     </div>
     <a class="nav-brand" href="#top">Caffé Calabria</a>
     <div class="nav-side right">
       <a href="#hours">Hours</a>
       <a href="#contact">Contact</a>
-      <a class="nav-call" href="tel:+16042537017" aria-label="Call 604-253-7017"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
     </div>
+    <div class="nav-actions">
+      <a class="nav-call" href="tel:+16042537017" aria-label="Call 604-253-7017"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel"><i aria-hidden="true"></i><span>Menu</span></button>
+    </div>
+  </div>
+  <div class="nav-panel" id="nav-panel" hidden>
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#hours">Hours &amp; location</a>
+    <a href="#contact">Contact</a>
   </div>
 </nav>
 
@@ -399,6 +412,15 @@ footer a{color:var(--gold)}
       el.textContent = open ? 'Open now, until 9 PM' : 'Closed now, opens at 6 AM';
       el.classList.toggle('open', open); el.hidden = false;
     } catch (e) {}
+  })();
+  (() => {
+    const btn = document.querySelector('.nav-toggle'), panel = document.getElementById('nav-panel');
+    if (!btn || !panel) return;
+    const set = open => { btn.setAttribute('aria-expanded', open); panel.hidden = !open; btn.querySelector('span').textContent = open ? 'Close' : 'Menu'; };
+    btn.addEventListener('click', () => set(panel.hidden));
+    panel.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { set(false); btn.focus(); } });
+    addEventListener('resize', () => { if (innerWidth > 760 && !panel.hidden) set(false); });
   })();
   (() => {
     const els = document.querySelectorAll('.reveal');

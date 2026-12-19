@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Website concept for Caffé Calabria. Not their official site.">
+<meta name="mockup-build" content="cafe-calabria-20261219024543">
+<title>Caffé Calabria · website concept</title>
+<script>
+  (() => { if (!matchMedia('(pointer: coarse)').matches) return;
+    const r = document.documentElement; let w = 0;
+    const pin = () => { if (innerWidth === w) return; w = innerWidth; r.style.setProperty('--screen', innerHeight + 'px'); };
+    pin(); addEventListener('resize', pin); })();
+  document.documentElement.classList.add('js');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#f4eee3; --paper:#faf6ee; --card:#f8f2e6; --ink:#191411; --ink-2:#241c17;
+  --red:#9a1b24; --gold:#a88a4e; --gold-soft:rgba(168,138,78,.45); --muted:#6a5d52;
+  --serif:"Cormorant Garamond", Georgia, serif; --sans:"Jost", system-ui, sans-serif;
+  --nav-h:72px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.7 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;line-height:1}
+h2{font-size:clamp(2.8rem,5.4vw,4.4rem);letter-spacing:-.01em}
+.wrap{width:min(1200px,100% - 64px);margin-inline:auto}
+.label{font:500 .78rem/1.2 var(--sans);letter-spacing:.22em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;background:var(--ink);color:var(--paper);text-decoration:none;font:500 .82rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;transition:background-color .25s ease}
+.btn:hover{background:var(--red)}
+.btn-light{background:var(--paper);color:var(--ink)}
+.btn-light:hover{background:var(--gold);color:var(--ink)}
+.link{display:inline-flex;align-items:center;min-height:44px;font:500 .82rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--gold);padding-top:2px}
+.link:hover{color:var(--red)}
+
+/* Sticky top menu: links either side of the name */
+.nav{position:sticky;top:0;z-index:50;height:var(--nav-h);background:rgba(244,238,227,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--gold-soft)}
+.nav .wrap{height:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.nav-brand{font:italic 500 1.75rem/1 var(--serif);text-decoration:none;white-space:nowrap;padding:0 28px}
+.nav-side{display:flex;gap:6px;align-items:center}
+.nav-side.right{justify-content:flex-end}
+.nav-side a{font:500 .76rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;padding:16px 12px;color:var(--ink)}
+.nav-side a:hover,.nav-side a:focus-visible{color:var(--red)}
+.nav-actions{display:none}
+.nav-panel{display:none;position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:1px solid var(--gold);box-shadow:0 30px 50px -30px rgba(25,20,17,.45)}
+.nav-panel a{display:block;padding:15px 18px;font:500 1.55rem/1.2 var(--serif);text-decoration:none;border-top:1px solid rgba(168,138,78,.25)}
+.nav-panel a:first-child{border-top:0}
+.nav-panel a:active,.nav-panel a:focus-visible{color:var(--red)}
+[id]{scroll-margin-top:var(--nav-h)}
+
+/* Hero: the name, and an espresso framed in an arch */
+.hero{height:calc(var(--screen,100svh) - var(--nav-h));min-height:600px;max-height:980px;display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:stretch;padding:5vh 0 6vh;width:min(1200px,100% - 64px);margin-inline:auto}
+.hero-copy{align-self:center}
+.hero h1{font-size:clamp(4.6rem,9.6vw,9.4rem);line-height:.86;letter-spacing:-.02em;font-weight:500}
+.hero h1 span{display:block;font-style:italic;font-weight:400;padding-left:.5em;animation:settle 1.4s .45s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 span:first-child{animation-delay:.25s;padding-left:0}
+.hero .rule{width:72px;height:1px;background:var(--gold);margin:36px 0 26px;animation:fade 1s 1s both}
+.hero .lede{font-size:1.15rem;line-height:1.6;color:var(--muted);max-width:32ch;margin:0 0 34px;animation:fade 1s 1.1s both}
+.hero .actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px 30px;animation:fade 1s 1.25s both}
+.arch{margin:0;position:relative;border-radius:999px 999px 0 0;overflow:hidden;background:var(--ink-2);animation:rise 1.6s cubic-bezier(.2,.7,.2,1) both}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:46% 60%;animation:push 3.6s cubic-bezier(.2,.7,.2,1) both}
+.arch::after{content:"";position:absolute;inset:14px 14px 0;border:1px solid rgba(250,246,238,.55);border-bottom:0;border-radius:999px 999px 0 0;pointer-events:none}
+@keyframes push{from{transform:scale(1.12)}to{transform:scale(1)}}
+@keyframes rise{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes settle{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* About: the family, then the room as a small gallery */
+.about{background:var(--paper);padding:140px 0 150px;border-top:1px solid var(--gold-soft)}
+.about .intro{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:start}
+.about .lead{font:italic 400 clamp(1.7rem,2.9vw,2.5rem)/1.28 var(--serif);margin:0;max-width:26ch}
+.about .body{margin:28px 0 0;max-width:46ch;color:var(--muted);font-size:1.08rem}
+.gallery{display:grid;grid-template-columns:5fr 4fr 3fr;gap:36px;align-items:end;margin-top:110px}
+.gallery figure{margin:0}
+.gallery img{width:100%;object-fit:cover}
+.g-mug img{aspect-ratio:4/3.1}
+.g-statue img{aspect-ratio:4/5;object-position:46% 50%}
+.g-easter{margin-bottom:90px!important}
+.g-easter img{aspect-ratio:3/4;object-position:30% 50%}
+.gallery figcaption{margin-top:16px;color:var(--gold)}
+.gallery-note{margin:40px 0 0;font:italic 400 1.35rem/1.4 var(--serif);color:var(--muted);text-align:right}
+
+/* Menu: a printed card on the dark bar */
+.menu{position:relative;background:var(--ink);color:var(--paper);padding:140px 0 170px;overflow:clip}
+.menu::before{content:"";position:absolute;left:50%;top:38%;width:1200px;height:900px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(168,138,78,.2),transparent);pointer-events:none}
+.menu h2{text-align:center;font-style:italic;font-weight:400;margin-bottom:64px;position:relative}
+.menu-stage{position:relative;max-width:940px;margin:0 auto}
+.carta{position:relative;background:var(--card);color:var(--ink);padding:78px 76px 60px;box-shadow:0 50px 90px -40px rgba(0,0,0,.9)}
+.carta::before{content:"";position:absolute;inset:16px;border:1px solid var(--gold);pointer-events:none}
+.carta::after{content:"";position:absolute;inset:21px;border:1px solid var(--gold-soft);pointer-events:none}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:0 48px;position:relative}
+.carta h3{font:italic 500 2rem/1 var(--serif);color:var(--red);text-align:center;padding-bottom:16px;margin-bottom:10px;border-bottom:1px solid var(--gold)}
+.carta ul{list-style:none;margin:0;padding:0}
+.carta li{padding:14px 0;border-bottom:1px solid rgba(168,138,78,.3);text-align:center}
+.carta li:last-child{border-bottom:0}
+.carta li b{display:block;font:500 1.42rem/1.15 var(--serif)}
+.carta li span{display:block;font-size:.9rem;line-height:1.45;color:var(--muted);margin-top:4px}
+.carta .soon{text-align:center;margin:34px 0 0;font-size:.95rem;color:var(--muted)}
+.plate{position:absolute;margin:0;z-index:2}
+.plate img{width:100%;object-fit:cover;box-shadow:0 40px 70px -30px rgba(0,0,0,.95)}
+.plate figcaption{margin-top:14px;color:rgba(250,246,238,.8)}
+.p-franks{left:-215px;top:-24px;width:265px}
+.p-franks img{aspect-ratio:4/5;object-position:48% 50%}
+.p-cannoli{right:-170px;bottom:-110px;width:360px}
+.p-cannoli img{aspect-ratio:3/2}
+
+/* Reviews: one large voice, two smaller ones over their photo */
+.reviews{padding:150px 0 140px;background:var(--ivory)}
+.reviews .grid{display:grid;grid-template-columns:5fr 7fr;gap:0;align-items:start}
+.reviews .photo{margin:0;position:relative}
+.reviews .photo::after{content:"";position:absolute;inset:-18px 18px 18px -18px;border:1px solid var(--gold);z-index:-1}
+.reviews .photo{z-index:0;isolation:isolate}
+.reviews .photo img{aspect-ratio:954/1079;object-fit:cover;width:100%}
+.reviews .text{padding:10px 0 0 80px}
+.rating{margin:18px 0 0;color:var(--muted)}
+.rating b{color:var(--ink);font-weight:500}
+blockquote{margin:0}
+.q-main{margin-top:56px}
+.q-main p{font:italic 400 clamp(2rem,3.4vw,3rem)/1.18 var(--serif);margin:0 0 22px}
+cite{font-style:normal;color:var(--gold)}
+.q-pair{display:grid;grid-template-columns:1fr 1fr;background:var(--paper);margin:64px 0 0 -200px;padding:40px 44px;position:relative;z-index:1;box-shadow:0 30px 60px -40px rgba(25,20,17,.5)}
+.q-pair blockquote{padding:0 30px}
+.q-pair blockquote:first-child{padding-left:0;border-right:1px solid var(--gold-soft)}
+.q-pair blockquote:last-child{padding-right:0}
+.q-pair p{font:500 1.35rem/1.35 var(--serif);margin:0 0 14px}
+
+/* Hours as one statement */
+.hours{background:var(--paper);padding:140px 0 130px;border-top:1px solid var(--gold-soft);text-align:center}
+.hours .big{font:italic 400 clamp(2.8rem,7.4vw,6.4rem)/1 var(--serif);margin:46px 0 0;letter-spacing:-.01em}
+.hours .big span{color:var(--red);white-space:nowrap}
+.status{display:inline-flex;align-items:center;gap:10px;margin-top:26px;color:var(--muted)}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:#9a8f84}
+.status.open::before{background:#3f7a4f}
+.details{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:76px;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
+.details > div{padding:34px 24px}
+.details > div + div{border-left:1px solid var(--gold-soft)}
+.details .label{color:var(--gold);margin-bottom:12px}
+.details p{margin:0;font:500 1.35rem/1.4 var(--serif)}
+.details p.label{font:500 .78rem/1.2 var(--sans);margin-bottom:12px}
+.details .btn{margin-top:4px}
+
+/* Contact and footer on the dark ground */
+.contact{background:var(--ink);color:var(--paper);padding:130px 0 70px;text-align:center}
+.contact h2{font-style:italic;font-weight:400}
+.contact .phone{display:inline-block;margin-top:36px;font:500 clamp(2.4rem,6vw,4.6rem)/1 var(--serif);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:10px}
+.contact .phone:hover{color:var(--gold)}
+.contact .more{margin-top:34px}
+.contact .more a{color:var(--paper);border-color:var(--gold)}
+footer{background:var(--ink);color:rgba(250,246,238,.7);padding:0 0 calc(40px + env(safe-area-inset-bottom));font-size:.9rem;text-align:center}
+footer .wrap{border-top:1px solid rgba(168,138,78,.35);padding-top:30px}
+footer p{margin:4px 0}
+footer a{color:var(--gold)}
+
+/* Scroll reveal, only when scripts run */
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+
+@media (max-width:1200px){
+  .p-franks{left:-150px;width:220px}
+  .p-cannoli{right:-110px;width:300px}
+}
+@media (max-width:1060px){
+  .menu-stage{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .carta{grid-column:1 / -1;order:-1}
+  .plate{position:static}
+  .p-franks,.p-cannoli{width:auto}
+  .p-franks img,.p-cannoli img{aspect-ratio:3/2}
+  .menu{padding-bottom:120px}
+}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:28px;padding:36px 0 28px;min-height:520px;max-height:none}
+  .hero h1{font-size:clamp(3.6rem,15vw,5.6rem)}
+  .hero .rule{margin:22px 0 16px}
+  .hero .lede{margin-bottom:20px}
+  .arch{min-height:220px}
+  .about .intro{grid-template-columns:1fr;gap:26px}
+  .gallery{grid-template-columns:1fr 1fr;gap:22px;margin-top:70px}
+  .g-mug{grid-column:1 / -1}
+  .g-easter{margin-bottom:0!important}
+  .cols{grid-template-columns:1fr;gap:34px}
+  .carta{padding:64px 40px 48px}
+  .reviews .grid{grid-template-columns:1fr}
+  .reviews .photo{display:none}
+  .reviews .text{padding:0}
+  .q-pair{margin:48px 0 0;grid-template-columns:1fr;gap:28px;padding:32px 28px}
+  .q-pair blockquote{padding:0!important;border:0!important}
+  .q-pair blockquote:first-child{padding-bottom:28px!important;border-bottom:1px solid var(--gold-soft)!important}
+  .details{grid-template-columns:1fr}
+  .details > div + div{border-left:0;border-top:1px solid var(--gold-soft)}
+}
+@media (max-width:760px){
+  :root{--nav-h:60px}
+  .nav .wrap{display:flex;justify-content:space-between;gap:10px}
+  .nav-side{display:none}
+  .nav-brand{padding:0;font-size:1.35rem}
+  .nav-actions{display:flex;align-items:center;gap:8px}
+  .nav-call{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--ink);border-radius:50%}
+  .nav-call svg{width:18px;height:18px}
+  .nav-toggle{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:1px solid var(--ink);border-radius:22px;background:transparent;color:var(--ink);font:500 .74rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+  .nav-toggle i{display:block;width:16px;height:1px;background:currentColor;box-shadow:0 -5px 0 currentColor,0 5px 0 currentColor;transition:box-shadow .2s ease}
+  .nav-toggle[aria-expanded="true"] i{box-shadow:none}
+  .nav-panel:not([hidden]){display:block}
+}
+@media (min-width:761px){ .nav-actions,.nav-panel{display:none!important} }
+@media (max-width:560px){
+  body{font-size:16.5px}
+  .wrap,.hero{width:calc(100% - 36px)}
+  .about,.reviews{padding:90px 0}
+  .menu{padding:90px 0}
+  .hours{padding:90px 0 80px}
+  .contact{padding:90px 0 56px}
+  .gallery{grid-template-columns:1fr}
+  .g-easter{display:none}
+  .g-statue img{aspect-ratio:4/3}
+  .gallery-note{text-align:left;font-size:1.25rem}
+  .carta{padding:54px 26px 40px}
+  .carta::before{inset:10px}
+  .carta::after{inset:14px}
+  .menu-stage{grid-template-columns:1fr;gap:26px}
+  .hero .actions .btn{flex:1 1 auto}
+  .hours .big span{display:block}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <div class="nav-side">
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#reviews">Reviews</a>
+    </div>
+    <a class="nav-brand" href="#top">Caffé Calabria</a>
+    <div class="nav-side right">
+      <a href="#hours">Hours</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <a class="nav-call" href="tel:+16042537017" aria-label="Call 604-253-7017"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel"><i aria-hidden="true"></i><span>Menu</span></button>
+    </div>
+  </div>
+  <div class="nav-panel" id="nav-panel" hidden>
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#hours">Hours &amp; location</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-copy">
+    <h1><span>Caffé</span><span>Calabria</span></h1>
+    <div class="rule"></div>
+    <p class="lede">Vancouver's oldest Italian coffee bar, in the heart of Little Italy on Commercial Drive.</p>
+    <div class="actions">
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Caffe%20Calabria%201745%20Commercial%20Dr%20Vancouver%20BC%20V5N%204A4" rel="noopener">Get directions</a>
+      <a class="link" href="tel:+16042537017">Call 604-253-7017</a>
+    </div>
+  </div>
+  <figure class="arch">
+    <img src="assets/gen-hero-arch.webp" alt="An espresso and an almond biscotto on a speckled granite table, with a white classical bust in the window behind" fetchpriority="high">
+  </figure>
+</header>
+
+<main>
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="intro">
+      <h2>About</h2>
+      <div>
+        <p class="lead">Francesco Murdocco came from Calabria and opened this coffee bar on Commercial Drive in 1976. His family still runs it, and 2026 marks fifty years.</p>
+        <p class="body">Inside, it's part coffee bar, part museum: Roman statues and a Sistine Chapel ceiling. Stop in for an espresso at the bar, or stay for a sandwich and a cannoli.</p>
+      </div>
+    </div>
+    <div class="gallery">
+      <figure class="g-mug reveal">
+        <img src="assets/own-50th-mug.webp" alt="A Caffé Calabria mug marking fifty years, Famiglia Murdocco" loading="lazy">
+        <figcaption class="label">The fiftieth-year mug</figcaption>
+      </figure>
+      <figure class="g-statue reveal">
+        <img src="assets/own-italian-day-statue.webp" alt="A white statue draped in Italian flag fabric between columns inside the café" loading="lazy">
+        <figcaption class="label">Italian Days</figcaption>
+      </figure>
+      <figure class="g-easter reveal">
+        <img src="assets/own-easter-statues.webp" alt="White statues with Easter garlands under a brick arch" loading="lazy">
+        <figcaption class="label">Easter</figcaption>
+      </figure>
+    </div>
+    <p class="gallery-note reveal">The room dresses up for Easter, Italian Days and Halloween.</p>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <h2>Menu</h2>
+    <div class="menu-stage">
+      <div class="carta reveal">
+        <div class="cols">
+          <div>
+            <h3>Caffè</h3>
+            <ul>
+              <li><b>Espresso</b><span>Single, long or double</span></li>
+              <li><b>Cappuccino</b><span>Regular or large</span></li>
+              <li><b>Caffè latte</b><span>Or almond and caffè latte</span></li>
+              <li><b>Caffè mocha</b></li>
+              <li><b>Caffè corretto</b></li>
+              <li><b>Iced Francoccino</b></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Panini</h3>
+            <ul>
+              <li><b>Frank's Special</b><span>Capicollo, mortadella, mozzarella, eggplant, lettuce and tomato</span></li>
+              <li><b>Meatball sandwich</b></li>
+              <li><b>Genoa salami</b></li>
+              <li><b>Mortadella</b></li>
+              <li><b>Vegetarian special</b></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Dolci</h3>
+            <ul>
+              <li><b>Homemade cannoli</b></li>
+              <li><b>Gelato con espresso</b></li>
+              <li><b>Tiramisù</b></li>
+              <li><b>St. Honoré</b></li>
+              <li><b>Italian cookies</b><span>Twenty kinds</span></li>
+            </ul>
+          </div>
+        </div>
+        <p class="soon">Menu highlights. Full menu coming soon.</p>
+      </div>
+      <figure class="plate p-franks reveal">
+        <img src="assets/gen-franks-special.webp" alt="A pressed panini with capicollo, mortadella, mozzarella, eggplant, lettuce and tomato on a granite table" loading="lazy">
+        <figcaption class="label">Frank's Special</figcaption>
+      </figure>
+      <figure class="plate p-cannoli reveal">
+        <img src="assets/gen-cannoli-macro.webp" alt="Two cannoli filled with ricotta and pistachio on a doily on a red bar" loading="lazy">
+        <figcaption class="label">Homemade cannoli</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap grid">
+    <figure class="photo reveal">
+      <img src="assets/own-cappuccino-dessert.webp" alt="A cappuccino and a cream dessert on a granite table by the door" loading="lazy">
+    </figure>
+    <div class="text">
+      <h2>What customers say</h2>
+      <p class="rating"><b>4.3</b> on Google, from 912 reviews (December 2026)</p>
+      <blockquote class="q-main"><p>“The whole place has such a cozy, friendly community vibe. And hands down, the best sandwich I've ever had!”</p><cite class="label">Bonnie ma, Google review</cite></blockquote>
+      <div class="q-pair reveal">
+        <blockquote><p>“Walking into Café Calabria feels like taking a little step into Italy.”</p><cite class="label">J L, Google review</cite></blockquote>
+        <blockquote><p>“Hands down best espresso in town … Sandwiches are absolutely delicious (and huge) and service cannot be beat.”</p><cite class="label">Selina Ma, Google review</cite></blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hours" id="hours">
+  <div class="wrap">
+    <h2>Hours &amp; location</h2>
+    <p class="big">Open every day, <span>6 AM – 9 PM</span></p>
+    <span class="status" id="status" hidden></span>
+    <div class="details">
+      <div><p class="label">Address</p><p>1745 Commercial Dr<br>Vancouver, BC V5N 4A4</p></div>
+      <div><p class="label">Good to know</p><p>Cash only<br>Wheelchair-accessible entrance</p></div>
+      <div><p class="label">Find us</p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Caffe%20Calabria%201745%20Commercial%20Dr%20Vancouver%20BC%20V5N%204A4" rel="noopener">Get directions</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <a class="phone" href="tel:+16042537017">604-253-7017</a>
+    <p class="more"><a class="link" href="https://www.instagram.com/caffe.calabria/" rel="noopener">Instagram @caffe.calabria</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="concept">Concept mockup by <a href="https://harrisonkeen.tech/websites/" rel="noopener">HK websites</a> · not the official site of Caffé Calabria</p>
+    <p>Some photos are AI-generated samples, to be replaced with your own. The mug, statue and cappuccino photos are from your Instagram.</p>
+  </div>
+</footer>
+
+<script>
+  (() => {
+    const el = document.getElementById('status'); if (!el) return;
+    try {
+      const p = new Intl.DateTimeFormat('en-CA', {timeZone:'America/Vancouver', hour:'numeric', minute:'numeric', hourCycle:'h23'}).formatToParts(new Date());
+      const h = +p.find(x => x.type === 'hour').value, m = +p.find(x => x.type === 'minute').value, t = h * 60 + m;
+      const open = t >= 360 && t < 1260;
+      el.textContent = open ? 'Open now, until 9 PM' : 'Closed now, opens at 6 AM';
+      el.classList.toggle('open', open); el.hidden = false;
+    } catch (e) {}
+  })();
+  (() => {
+    const btn = document.querySelector('.nav-toggle'), panel = document.getElementById('nav-panel');
+    if (!btn || !panel) return;
+    const set = open => { btn.setAttribute('aria-expanded', open); panel.hidden = !open; btn.querySelector('span').textContent = open ? 'Close' : 'Menu'; };
+    btn.addEventListener('click', () => set(panel.hidden));
+    panel.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { set(false); btn.focus(); } });
+    addEventListener('resize', () => { if (innerWidth > 760 && !panel.hidden) set(false); });
+  })();
+  (() => {
+    const els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'});
+    els.forEach(e => io.observe(e));
+  })();
+</script>
+</body>
+</html>

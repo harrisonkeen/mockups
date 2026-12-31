@@ -4,8 +4,8 @@
       "name": "gen-hero",
       "width": 2048,
       "height": 1152,
-      "seed": 17,
-      "prompt": "Photograph of a freshly repainted deep navy blue sedan parked inside a clean, brightly lit auto body shop bay, seen from the front three-quarter at a low angle, its glossy paint reflecting long white ceiling strip lights, grey walls, a smooth concrete floor. Wide 35mm lens, cool white light, crisp detail. Real collision repair shop photography. No people, no badges, no license plate, no text, no logos, not an illustration."
+      "seed": 23,
+      "prompt": "Wide photograph of a glossy dark blue car's hood and front fender, just repainted, standing in a dim spray booth. Long white light tubes on the ceiling reflect as sharp parallel lines across the curved paint. Grey walls, metal floor grating, soft haze. 35mm lens, low angle, cool white light, high detail. Automotive refinishing photography. No people, no text, no logos, not an illustration."
     },
     {
       "name": "gen-hero-tall",

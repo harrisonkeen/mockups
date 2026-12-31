@@ -1,19 +1,54 @@
 {
   "images": [
-    { "name": "gen-hero", "width": 2048, "height": 1152, "seed": 11,
-      "prompt": "Photograph inside an automotive paint booth: the front three-quarter of a freshly painted deep navy blue sedan, glossy wet-look clearcoat reflecting long white overhead strip lights, grey booth walls and floor grating, everything else dim. Wide 35mm lens from low angle, cool white booth light, crisp detail on the reflections. Real collision shop photography. No people, no badges, no license plate, no text, no logos, not an illustration." },
-    { "name": "gen-hero-tall", "width": 1152, "height": 2048, "seed": 12,
-      "prompt": "Vertical close-up photograph of the curved rear fender and tail light of a freshly repainted deep navy blue car inside a paint booth, the glossy clearcoat reflecting parallel white strip lights as long bright lines, dark grey background. 85mm lens, shallow depth of field, cool light. Real automotive photography. No people, no badges, no license plate, no text, no logos, not an illustration." },
-    { "name": "gen-repair", "width": 1536, "height": 1024, "seed": 21,
-      "prompt": "Photograph of a body shop technician's gloved hands holding an orbital sander against a car door panel coated in grey primer, fine dust in the air, masking paper taped around the edge, other tools blurred behind. 45 degree angle, 50mm lens, warm tungsten work light from the side, shallow depth of field. Real working auto body shop, slightly gritty. Face out of frame, no text, no logos, not an illustration." },
-    { "name": "gen-paint", "width": 1536, "height": 1024, "seed": 31,
-      "prompt": "Close-up photograph of a spray gun laying a fine mist of silver metallic paint onto a car bumper inside a paint booth, the mist lit from behind so it glows, droplets visible, background dark and soft. 100mm macro lens, side backlight, shallow depth of field. Real automotive refinishing photography. Hands only partly visible in a glove, no face, no text, no logos, not an illustration." },
-    { "name": "gen-valet", "width": 1536, "height": 1024, "seed": 41,
-      "prompt": "Photograph of a freshly cleaned car interior seen from the open driver's door: black fabric seats vacuumed, dashboard wiped, a folded blue microfibre cloth resting on the seat. Overcast daylight from outside, soft and even, 35mm lens. Real detailing photography in a garage bay. No people, no screens lit, no text, no logos, not an illustration." },
-    { "name": "gen-estimate", "width": 1536, "height": 1024, "seed": 51,
-      "prompt": "Overhead photograph looking straight down at the corner of a white car's front bumper with a shallow dent and scuffed paint, a strip of blue masking tape marking the damage, parked on a dark concrete shop floor. Flat top-down view, 50mm, overcast diffused light. Real auto body estimate photo, honest and plain. No people, no license plate, no badges, no text, no logos, not an illustration." },
-    { "name": "gen-street", "width": 1536, "height": 1024, "seed": 61,
-      "prompt": "Photograph of a rainy city street at dusk, wet asphalt reflecting red tail lights and amber street lamps, cars blurred in motion, Vancouver-style low-rise shops dark and out of focus. Long exposure, 35mm, deep blue hour light. Moody, real street photography. No readable signs, no text, no logos, no people in focus, not an illustration." }
+    {
+      "name": "gen-hero",
+      "width": 2048,
+      "height": 1152,
+      "seed": 17,
+      "prompt": "Photograph of a freshly repainted deep navy blue sedan parked inside a clean, brightly lit auto body shop bay, seen from the front three-quarter at a low angle, its glossy paint reflecting long white ceiling strip lights, grey walls, a smooth concrete floor. Wide 35mm lens, cool white light, crisp detail. Real collision repair shop photography. No people, no badges, no license plate, no text, no logos, not an illustration."
+    },
+    {
+      "name": "gen-hero-tall",
+      "width": 1152,
+      "height": 2048,
+      "seed": 12,
+      "prompt": "Vertical close-up photograph of the curved rear fender and tail light of a freshly repainted deep navy blue car inside a paint booth, the glossy clearcoat reflecting parallel white strip lights as long bright lines, dark grey background. 85mm lens, shallow depth of field, cool light. Real automotive photography. No people, no badges, no license plate, no text, no logos, not an illustration."
+    },
+    {
+      "name": "gen-repair",
+      "width": 1536,
+      "height": 1024,
+      "seed": 21,
+      "prompt": "Photograph of a body shop technician's gloved hands holding an orbital sander against a car door panel coated in grey primer, fine dust in the air, masking paper taped around the edge, other tools blurred behind. 45 degree angle, 50mm lens, warm tungsten work light from the side, shallow depth of field. Real working auto body shop, slightly gritty. Face out of frame, no text, no logos, not an illustration."
+    },
+    {
+      "name": "gen-paint",
+      "width": 1536,
+      "height": 1024,
+      "seed": 33,
+      "prompt": "Close-up photograph of a professional HVLP spray gun with a clear plastic paint cup spraying a fine white-silver mist of metallic paint onto a primed grey car bumper inside a paint booth, the mist backlit by booth lights, a gloved hand on the trigger. 100mm lens, side backlight, shallow depth of field, cool tones. Real automotive refinishing photography. No face, no text, no logos, not an illustration."
+    },
+    {
+      "name": "gen-valet",
+      "width": 1536,
+      "height": 1024,
+      "seed": 41,
+      "prompt": "Photograph of a freshly cleaned car interior seen from the open driver's door: black fabric seats vacuumed, dashboard wiped, a folded blue microfibre cloth resting on the seat. Overcast daylight from outside, soft and even, 35mm lens. Real detailing photography in a garage bay. No people, no screens lit, no text, no logos, not an illustration."
+    },
+    {
+      "name": "gen-estimate",
+      "width": 1536,
+      "height": 1024,
+      "seed": 51,
+      "prompt": "Overhead photograph looking straight down at the corner of a white car's front bumper with a shallow dent and scuffed paint, a strip of blue masking tape marking the damage, parked on a dark concrete shop floor. Flat top-down view, 50mm, overcast diffused light. Real auto body estimate photo, honest and plain. No people, no license plate, no badges, no text, no logos, not an illustration."
+    },
+    {
+      "name": "gen-street",
+      "width": 1536,
+      "height": 1024,
+      "seed": 61,
+      "prompt": "Photograph of a rainy city street at dusk, wet asphalt reflecting red tail lights and amber street lamps, cars blurred in motion, Vancouver-style low-rise shops dark and out of focus. Long exposure, 35mm, deep blue hour light. Moody, real street photography. No readable signs, no text, no logos, no people in focus, not an illustration."
+    }
   ],
   "places": []
 }

@@ -118,6 +118,19 @@ Prompt template for food (fill every bracket, and vary them across the set):
 overcast patio]. Natural, unstyled, real café photography, shallow depth of field. No people, no
 text, no logos, not an illustration.`
 
+## Phone menu (Harrison, Dec 19, from the Café Calabria review)
+
+The sticky top menu stays, but **on phones it never scrolls sideways.** A row of links you have to
+swipe is out, even if it fits on a wide phone. Where SKILL.md says to keep the phone links on one
+horizontally scrollable row, or says "no hamburger, no JS", this wins:
+- The phone bar shows the business name, a 44px round call icon with an `aria-label`, and a 44px
+  **Menu** button (`aria-expanded`, `aria-controls`).
+- The button opens a full-width panel under the bar with one stacked link per section, each at
+  least 48px tall, styled in the site's own direction.
+- A few lines of inline JS toggle it, swap the label to Close, and close it when a link is tapped,
+  on Escape, and when the screen widens past the phone breakpoint. Desktop keeps plain links.
+- Nothing in the bar overflows at 320px.
+
 ## Before you report: add these to the Done checklist
 
 - [ ] Three-second owner test passed on both the desktop and phone screenshots
@@ -128,3 +141,6 @@ text, no logos, not an illustration.`
 - [ ] No CSS/SVG drawing of an object, no eyebrow pill, no single-glyph colour
 - [ ] No empty image cards; each stat (rating, hours) appears once
 - [ ] Their own photos: routes tried and results are in the report
+- [ ] Phone menu doesn't scroll sideways (`grep -nE 'overflow-x: *(auto|scroll)' index.html` prints
+      nothing); at phone width the Menu button opens the panel, and a tapped link closes it and lands
+      below the bar

@@ -4,29 +4,29 @@
       "name": "gen-hero",
       "width": 2048,
       "height": 1152,
-      "seed": 204,
-      "prompt": "Wide photograph of the front three-quarter of a freshly repainted dark navy blue sedan inside a spray booth: the long hood, the front fender above the front wheel and one headlight, the glossy clearcoat reflecting long white ceiling light tubes as sharp parallel lines sweeping along the hood and fender, smooth unbroken body panels with tight even panel gaps, dark grey booth walls, soft haze. The car fills the right half of the frame, the left half is dark empty booth wall. 50mm lens, cool light, crisp reflections. Automotive refinishing photography. No people, no text, no badges, no emblems, no license plate, not an illustration."
+      "seed": 517,
+      "prompt": "Automotive photograph, wide frame. A dark navy blue sedan, freshly painted, parked in a clean grey workshop bay. We see the front of the car from a three-quarter angle: the hood, the front fender over the wheel and one headlight. Long white ceiling lights reflect on the glossy hood as sharp straight lines. Smooth body panels, even panel gaps. The car sits in the right half of the frame; the left half is a plain dark grey wall. 50mm lens, cool light. No people, no text, no badges, no license plate, not an illustration."
     },
     {
       "name": "gen-hero-b",
       "width": 2048,
       "height": 1152,
-      "seed": 311,
-      "prompt": "Wide photograph of the front three-quarter of a freshly repainted dark navy blue sedan inside a spray booth: the long hood, the front fender above the front wheel and one headlight, the glossy clearcoat reflecting long white ceiling light tubes as sharp parallel lines sweeping along the hood and fender, smooth unbroken body panels with tight even panel gaps, dark grey booth walls, soft haze. The car fills the right half of the frame, the left half is dark empty booth wall. 50mm lens, cool light, crisp reflections. Automotive refinishing photography. No people, no text, no badges, no emblems, no license plate, not an illustration."
+      "seed": 823,
+      "prompt": "Automotive photograph, wide frame. Side view of the front half of a glossy dark navy blue car in a dark grey workshop: front wheel, front fender, front door and side mirror, long white ceiling lights reflected as straight parallel lines along the paint. Clean smooth panels. The car occupies the right half of the frame, left half plain dark wall. 50mm lens, cool light, crisp reflections. No people, no text, no badges, no license plate, not an illustration."
     },
     {
       "name": "gen-polish",
       "width": 1536,
       "height": 1024,
-      "seed": 71,
-      "prompt": "Close-up photograph of a body shop technician's gloved hands running a dual-action car polisher with a round orange foam pad across the glossy dark blue hood of a car, a little white polishing compound on the paint, the overhead shop light reflected as a clean line in the finished area. 45 degree angle, 85mm lens, warm work light, shallow depth of field. Real auto body shop. Face out of frame, no text, no logos, not an illustration."
+      "seed": 72,
+      "prompt": "Close-up photograph of one body shop technician's two gloved hands holding a single dual-action car polisher with a round orange foam pad on the glossy dark blue hood of a car, only two arms in the frame, both belonging to the same person, the person's face and body out of frame above. A little polishing compound on the paint, the overhead shop light reflected as a clean line in the polished area. 45 degree angle, 85mm lens, warm work light, shallow depth of field. Real auto body shop. No other people, no text, no logos, not an illustration."
     },
     {
       "name": "gen-wash",
       "width": 1536,
       "height": 1024,
-      "seed": 81,
-      "prompt": "Photograph of a gloved hand drying the roof and rear window of a freshly washed silver car with a large grey microfibre towel, water beading on the paint, inside a bright garage bay with a concrete floor, overcast daylight coming through an open roll-up door behind. 35mm lens, soft even light. Real car detailing photography. Face out of frame, no license plate, no text, no logos, not an illustration."
+      "seed": 82,
+      "prompt": "Close-up photograph of a single gloved hand pressing a large folded grey microfibre towel onto the roof of a freshly washed silver car to dry it, water beading on the paint, only one arm entering the frame from the right, no face, inside a bright garage bay with a concrete floor and an open roll-up door behind. 50mm lens, soft overcast daylight. Real car detailing photography. No other people, no license plate, no text, no logos, not an illustration."
     },
     {
       "name": "gen-damage",

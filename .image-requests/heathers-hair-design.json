@@ -1,13 +1,6 @@
 {
   "images": [
     {
-      "name": "gen-scissors",
-      "prompt": "Photograph of professional hairdressing shears: slim 6 inch Japanese-style cutting shears with offset handles, a small finger rest tang and narrow convex blades, lying open slightly next to a black carbon fibre cutting comb on a white salon counter. A green potted plant soft and out of focus behind, pale blue-grey painted wall. Close-up, 45 degree angle, 85mm lens, soft daylight. Natural, unstyled, real salon photography, shallow depth of field. No people, no text, no logos, not household scissors, not an illustration.",
-      "width": 1536,
-      "height": 1024,
-      "seed": 12
-    },
-    {
       "name": "gen-colour",
       "prompt": "Photograph of a black plastic hair colour mixing bowl filled with creamy warm brown hair dye, a flat tint brush resting across the rim, a few folded aluminium foil sheets beside it, on a white salon trolley top. Overhead view, 50mm lens, bright even daylight, pale blue-grey wall edge in frame. Natural, unstyled, real salon photography. No people, no hands, no text, no logos, no labels, not an illustration.",
       "width": 1536,
@@ -22,11 +15,11 @@
       "seed": 41
     },
     {
-      "name": "gen-clippers",
-      "prompt": "Close-up photograph of a matte black cordless barber hair clipper with a plain black plastic guide comb attached, lying on a white salon counter beside a few loose short hair clippings and a black cutting comb, pale blue-grey wall behind, green plant leaf blurred at the edge. Side angle, 100mm macro lens, soft window light, shallow depth of field. Plain unbranded clipper. Natural, unstyled, real barbershop photography. No people, no text, no logos, no lettering, no brand names, not an illustration.",
+      "name": "gen-strands",
+      "prompt": "Macro photograph of freshly cut, glossy long brown hair with soft caramel balayage highlights, the blunt-cut ends fanned out and falling in soft waves. Extreme close-up of the hair only, 100mm macro lens, soft daylight from the side, pale blue-grey background out of focus. Natural, real salon photography, shallow depth of field. No face, no people, no hands, no text, not an illustration.",
       "width": 1536,
       "height": 1024,
-      "seed": 51
+      "seed": 61
     }
   ]
 }

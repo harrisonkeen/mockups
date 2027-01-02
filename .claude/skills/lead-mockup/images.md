@@ -80,6 +80,15 @@ Open each file and look at it. Regenerate (new seed, adjusted prompt) when you s
 - Melted or doubled objects, warped cups and cutlery, extra handles, impossible table shapes.
 - Two images in the set that look like the same photo (see review-round-1.md, mistake 1).
 
+Open each image at full size and answer in writing:
+1. **Would someone who does this job laugh?** Check that every tool, machine, dish and technique is the right one.
+   Search for a real photo of the tool and compare.
+2. **Is it local?** Left-hand-drive cars, North American plates, sockets, doors and streets.
+3. **Is any part malformed?** Panel gaps, handles, fuel doors, fingers, cutlery, lettering of any size.
+4. **Does it show what the text beside it says?** A photo for "estimates" needs visible damage.
+
+One "no" means re-roll. After two failed re-rolls, change the subject.
+
 Then convert: WebP, quality 85–90, metadata stripped, saved under `<slug>/assets/gen-*.webp`.
 Keep the JPEGs in /tmp and out of the repo.
 

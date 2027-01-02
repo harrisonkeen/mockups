@@ -10,8 +10,9 @@ concept site, publish it at `https://harrisonkeen.github.io/mockups/<slug>/`, ch
 phone width, and report the link plus a draft first message. **Harrison reviews everything and
 sends the first message himself.**
 
-**Before every build, read `review-round-1.md` in this folder** (Harrison's review of the first
-mockup). Where it and this file disagree, it wins, and its checklist items join the Done checklist.
+**Before every build, read `review-round-1.md` and `review-round-2.md` in this folder** (Harrison's reviews). Round 2
+wins over round 1, and its rules are already written into this file. Their examples were for one business each: never
+reuse them as parts.
 
 ## Hard rules
 
@@ -28,8 +29,24 @@ mockup). Where it and this file disagree, it wins, and its checklist items join 
 - **Push only your own working branch** (`claude/...`). Never push to `main`, never force-push,
   never edit or delete another slug's folder.
 - **The repo is public.** Nothing goes in it except the mockup folders and image request files
-  (`.image-requests/<slug>.json`, see `images.md`). Research notes, sources
-  and the draft message go in the report, never in a file.
+  (`.image-requests/<slug>.json`, see `images.md`). The only other file is
+  `.leads/<slug>.sha256` (step 8), which is a fingerprint, not the lead. Research notes, sources, contacts and the
+  draft message never go in the repo.
+- **Skill changes travel alone.** Never put an edit to `.claude/skills/` on a mockup branch. Use a `claude/skill-<topic>`
+  branch and a pull request, and tell Harrison it needs merging. Before every build, check for unmerged skill changes
+  with the command below. Follow what you find, and list it in the report.
+  ```bash
+  git fetch -q origin '+refs/heads/*:refs/remotes/origin/*'
+  for r in $(git for-each-ref --format='%(refname:short)' refs/remotes/origin/claude/); do
+    git diff --stat origin/main..."$r" -- .claude/skills; done
+  ```
+  Ignore pull requests #1, #2 and #3 (branches ending `ud61uv`, `p8iyfp`, `umiiq2`): this file already replaces them, and #2 still
+  describes a sideways-scrolling menu that is banned.
+- **Use the skill from `main`.** If your branch started before the latest change, its copy is out of date. Read the current one with
+  `git show origin/main:.claude/skills/lead-mockup/SKILL.md` (same for the other files here) and run the checker from there too.
+- **A new rule applies to every live lead.** When Harrison corrects one mockup, check the others for the same fault
+  and fix them. If a mockup is on a branch you can't push to, list it in the report.
+- **Dropped leads come down.** Retire the mockup the same day.
 
 ## Repo and publishing
 
@@ -86,7 +103,25 @@ Record, each with the source URL:
 | Their photos | Best 8–15 images the business posted itself (site, own socials, owner listing photos), with URLs. Food: which dishes they show. |
 | Gaps | Everything you looked for and couldn't confirm. |
 
+Zoom into every photo of theirs that shows a menu, sign, price list or window. Copy the items and prices you can read
+clearly, with the post's date. If a photo on the page shows their menu, the page can't say "menu coming soon".
+When two sources disagree (postal code, year, hours), list both in the report and use the business's own.
+Show prices only with the date they were posted beside them. If that's over a year ago, leave them off and say so in the report.
+
 ## 3. Pick one design direction
+
+**Compare before you design.** List every live mockup, screenshot each one's first screen and full page at 1440 px,
+and look at them. Your new page must differ from **every** one of them in at least four of these six: hero layout,
+section order, menu/services layout, review layout, hours layout, type style. It must differ from any mockup in the
+same industry in all six. Never copy markup or class names from another mockup, except the phone menu script.
+Examples in the review files were written for one business. Don't reuse them as parts.
+
+**Start from their real look.** Before choosing a direction, write down the colours, lettering, materials, light and
+mood in their own photos, logo and signs. The direction exaggerates that. It doesn't replace it with a tasteful
+stock style. If their place is loud, the page is loud.
+
+**Name one signature idea** in a single sentence, something a visitor would describe to a friend. Show it in the
+hero and at least two other sections. If you can't name it, you don't have a direction yet.
 
 Choose **one** direction and carry it through every section: one bold style, not a theme colour on
 a generic stack. Write the reason in **exactly two sentences** (what about the business it fits,
@@ -136,6 +171,10 @@ Google Fonts, over `https://`.
 <meta name="description" content="Website concept for <Business>. Not their official site.">
 <meta name="mockup-build" content="<slug>-<UTC yyyymmddHHMMSS>">
 <title><Business> · website concept</title>
+<meta property="og:title" content="<Business> · website concept">
+<meta property="og:description" content="<the hero line>">
+<meta property="og:image" content="https://harrisonkeen.github.io/mockups/<slug>/assets/og.jpg">
+<link rel="icon" href="assets/icon.png">
 <script>
   (() => { if (!matchMedia('(pointer: coarse)').matches) return;
     const r = document.documentElement; let w = 0;
@@ -146,14 +185,32 @@ Google Fonts, over `https://`.
 
 Update `mockup-build` on every push: step 7 uses it to prove the new version is live.
 
-**Sections, in this order, with plain headings** (say what the section is: "Services", "Menu",
-"Hours & location". No wordplay headings, no subtitles under headings):
+`og.jpg` is a 1200×630 screenshot of the finished hero, under 300 KB. `icon.png` is their logo mark, or their initial on
+the brand colour. Both are allowed in `assets/`, and the og address is allowed in the URL check.
 
+**Required content, in the order that suits this business.** Every page needs: the hero, who they are, what they
+sell, what customers say, hours and address, contact, footer. The hero is first and the footer last. Everything
+between can be reordered, merged or split. Lead with the strongest real material: a café with great food photos
+goes straight to food, a shop with a lifetime warranty puts that second. Hours, address and contact can be one
+section. Keep headings plain.
+
+What each part needs (the numbers are for reference, not an order; say what a section is: no wordplay headings, no
+subtitles under headings):
+
+0. **Sticky top menu** on every mockup: `<nav aria-label="Main">`, `position:sticky; top:0`, about 64px on desktop
+   and 60px on phones. Use their logo if there is a clean one, otherwise the name. On desktop: plain links plus one
+   button for the main action. On phones: logo or short name, a 44px round call icon, and a 44px-high **Menu** button that
+   opens a full-width stacked panel (links at least 48px tall, closes on tap and on Escape). **Nothing in the menu
+   ever scrolls sideways.** Both phone buttons get `flex:none`, the name gets `min-width:0`, and there is no
+   tagline in the phone bar. It must fit at 320px.
 1. **Hero**: business name readable within a second, one line on what they do and where, and a clear
    call to action that matches how they actually take customers: *Call now* (`tel:`), *Book*,
-   *Order*, *Get directions*. One secondary link at most. Height `var(--screen, 100svh)`, phone
-   min-height ≤ 520px. The wow lands on load: one foreground thing moves (a shape assembling, light
+   *Order*, *Get directions*. One secondary link at most. Height
+   `calc(var(--screen, 100svh) - var(--nav-h))`, phone min-height ≤ 440px. The wow lands on load: one foreground thing moves (a shape assembling, light
    sweeping, a pattern drawing in). Never `vh`/`svh` elsewhere in or around the hero.
+   The hero section has `class="hero"`. Set `html,body{overflow-x:clip}` so the height script measures correctly. Hero
+   plus menu fit one screen from 360×740 up. At 320×568 the main button is still visible without scrolling. The name
+   never covers the subject of the photo: put the subject on one side and the name on the other, or choose another photo.
 2. **About**: 2–4 sentences from what they say about themselves and what reviews confirm. No invented history.
 3. **Services or menu highlights**: 4–8 items as cards or a menu board, depth not a flat grid. Show
    their published prices where they have them (exactly as published, with a small "Prices as listed
@@ -163,10 +220,9 @@ Update `mockup-build` on every push: step 7 uses it to prove the new version is 
    spelling. Credit them as displayed ("Priya S., Google review"). If you couldn't read a full review
    for a theme, write that theme as a plain summary with no quotation marks or name ("Customers keep
    mentioning how fast they turn up"). Rating + count + "as of <Month YYYY>" only if you saw it.
-5. **Hours & location**: confirmed hours as a table (today's row highlighted with a few lines of
-   JS); address; a *Get directions* link to
+5. **Hours & location**: confirmed hours, as a table only when the days differ (no live "Open now" line); address; a *Get directions* link to
    `https://www.google.com/maps/search/?api=1&query=<url-encoded name + address>`. No map iframe.
-6. **Contact**: tap-to-call, public email, social links. Buttons and links only, **no form**.
+6. **Contact** (can share a section with hours): tap-to-call, public email, social links. Buttons and links only, **no form**.
 7. **Footer**: exactly this line, visible:
    ```html
    <p class="concept">Concept mockup by <a href="https://harrisonkeen.tech/websites/" rel="noopener">HK websites</a> · not the official site of <Business></p>
@@ -183,23 +239,28 @@ sections. Work in this order:
    posted itself on Instagram can be downloaded when signed in as **Hard rules** allows (never
    photos other accounts posted or tagged). Instagram and Google Maps often block downloads: try,
    and note in the report what you couldn't get.
-2. **Generated images for the gaps.** Use the **HK image service** first (`images.md` in this
+2. **Generated images for the gaps.** **Their own photo leads.** If they have one sharp photo of their food, work or room, it is the hero, even if it's less
+   polished than a generated one. Only generate a hero when they have none, and then only a close-up of a product,
+   tool or material. Never generate a room, building, décor, staff or customers for them. If you've seen their real
+   tables, cups, walls or equipment, generated images must match those, including marble if that's what they have.
+   No good photo and no convincing image: make a hero from type and colour. A bold type hero beats a fake photo.
+   Use the **HK image service** first (`images.md` in this
    folder; no key needed). Only if it answers 429 or is unreachable, check which other
    image connector you have (Hugging Face, Canva, OpenRouter, Higgsfield).
    - **Food businesses: show the food.** Generate their actual menu items by name (e.g. "lamb
      shawarma plate with garlic sauce and pickled turnips"), matching their cuisine and the plating,
      crockery and setting you saw in their own posts. Photoreal food photography: natural light, shallow
-     depth of field, tabletop or 45° angle. The hero gets their signature dish.
+     depth of field, tabletop or 45° angle. Only dishes their menu, posts or reviews name.
    - **Other businesses:** their kind of work and setting (a finished bathroom for a plumber, a
-     styled chair and mirror for a salon, a planted garden bed for a landscaper), plus atmosphere,
-     textures and backgrounds in the direction's style.
+     styled chair and mirror for a salon, a planted garden bed for a landscaper), plus close-up
+     materials and textures in the direction's style.
    - Never: their storefront or signage presented as real, faces posing as their staff or customers,
      text, logos or watermarks inside an image.
    - Wide images for desktop; phone backgrounds get their own tall (9:16) generation, never a crop.
 3. **No image tool and no photos of theirs:** CSS shapes and gradients (abstract only) plus marked
    placeholders, and say so in the report.
 
-All images: saved under `<slug>/assets/` as WebP (≤ 1600px wide, ≤ 400 KB each, metadata stripped:
+All images: saved under `<slug>/assets/` as WebP (heroes 2048px wide, others ≤ 1600px, ≤ 600 KB for a hero and ≤ 400 KB for the rest, metadata stripped:
 re-save with Pillow), referenced by relative path, 12 at most. Name files by where they came from:
 `own-*.webp` (theirs) and `gen-*.webp` (generated). If any generated image is on the page, the footer
 gets a second line: `Some photos are AI-generated samples, to be replaced with your own.`
@@ -213,6 +274,13 @@ gets a dashed-outline note: `Hours to confirm`. Keep placeholders few and delibe
 
 - Depth on every screen: back, middle, front layers. One element breaks an edge. Backgrounds change
   every section or two; no two same-colour sections touching.
+- No hairline or thin italic display fonts. No text under 14px, and body text stays 16px or more. Text contrast is at
+  least 4.5:1, or 3:1 for text over 24px. Use lining numerals for phones, prices and hours.
+- A fact (year founded, accreditation, rating) appears once, twice at most.
+- No 01/02/03 numbering unless the order matters. No outlined numbers.
+- No live "Open now" line. Show the hours. Write nothing that expires, such as "this year" or "2026 marks".
+- Scroll reveals never hide content from a visitor whose script fails, and never delay text by more than 0.6s.
+- On phones, a menu or list longer than 8 items gets two columns or tap-to-open groups.
 - Any CSS art stays abstract: shapes, gradients, patterns, type. Never draw illustrations,
   scenery or objects in CSS/SVG (it reads as cheap). Small inline SVG icons (phone, pin, clock) are fine.
 - Readable type: body ≥ 16px at weight ≥ 400; no hairline or skinny condensed fonts for small text;
@@ -230,14 +298,14 @@ gets a dashed-outline note: `Hours to confirm`. Keep placeholders few and delibe
 
 ```bash
 python3 -m http.server 8123 --directory <slug> >/dev/null 2>&1 & SERVER=$!; sleep 1
-node .claude/skills/lead-mockup/check.mjs "http://localhost:8123/" /tmp/<slug>-local.png
+node .claude/skills/lead-mockup/check.mjs "http://localhost:8123/" /tmp/<slug>-local
 ```
 
 (Run from the repo root; step 7 shows how to install Playwright. `node_modules/` is gitignored.)
-Look at the screenshot, fix what's wrong, then `kill $SERVER`. Run the **Done checklist** below. Then:
+Open every screenshot in that folder, fix what's wrong, then `kill $SERVER`. Run the **Done checklist** below. Then:
 
 ```bash
-git add <slug>/
+git add <slug>/ $(ls .image-requests/<slug>.json 2>/dev/null)
 git -c user.name="Harrison Keen" -c user.email="62984420+Sylennce@users.noreply.github.com" \
   commit -m "Mockup: <Business> (<slug>)"
 git push -u origin HEAD
@@ -265,13 +333,22 @@ Once live, check it in a real browser at phone size:
 ```bash
 npm i --no-save playwright@1 >/dev/null 2>&1 && npx playwright install chromium >/dev/null 2>&1 \
   || npx playwright install --with-deps chromium
-node .claude/skills/lead-mockup/check.mjs "$URL?v=$(date +%s)" /tmp/<slug>-390.png
+node .claude/skills/lead-mockup/check.mjs "$URL?v=$(date +%s)" /tmp/<slug>-live
 ```
 
-`check.mjs` loads the page at 390×844 (iPhone-sized), prints JSON (sideways overflow, noindex, concept
-line, console errors) and saves a full-page screenshot. **Open the screenshot and look at it**:
-hero fits and its call to action is visible without scrolling, no text over text, nothing cut off,
-sections read in order, footer line visible. Fix, push, re-verify until clean.
+`check.mjs` opens the page at 320, 360, 390, 430, 768 and 1440 px, scrolls it, uses the phone menu, prints every ERROR and
+saves a first-screen and full-page screenshot of each size. **An ERROR means the mockup isn't done.** No errors isn't
+enough either: **open every screenshot and look.** Fix, push, re-verify until clean.
+
+**Review it as someone else.** Take a break from the code and look only at the screenshots. Write the three weakest things on
+the page and fix them. Then repeat once. If you can't find three, you aren't looking hard enough.
+Then label the mockup:
+- **READY**: no ERRORs, every checklist box passed, and the hero is their real photo, a type hero, or a generated close-up
+  that passed all four image questions.
+- **NEEDS HARRISON**: say exactly what he has to decide, in one line.
+
+Never report a mockup without one of these labels. If research turns up neither good photos nor a strong signature
+idea, skip the lead. A weak mockup costs more than a skipped one.
 
 If no browser can be installed (network blocked), do the curl check plus the Done checklist greps,
 and say plainly in the report: "Phone check was code-only, not visual."
@@ -290,32 +367,103 @@ Every box must pass before you report a mockup as done:
 - [ ] Every quoted review matches the full review word for word (re-open it and compare) and is
       credited as displayed; anything you couldn't verify is an unquoted summary instead.
 - [ ] One direction, carried through every section; reason written in two sentences.
-- [ ] All six sections present in order, plain headings, hero call to action uses their real
+- [ ] All required content present, plain headings, hero call to action uses their real
       phone/booking/ordering route.
 - [ ] `grep -c 'content="noindex, nofollow"' <slug>/index.html` ≥ 1
 - [ ] `grep -c 'Concept mockup by' <slug>/index.html` ≥ 1, and `<title>` ends `· website concept`
 - [ ] `grep -nE '<iframe|<form|http://' <slug>/index.html` prints nothing
 - [ ] `grep -nE '(src=|url\().?https?:' <slug>/index.html` prints nothing (every image is local, in `assets/`)
-- [ ] `ls <slug>/assets/` holds only `own-*.webp` / `gen-*.webp`, each ≤ 400 KB; no customer photos
+- [ ] `ls <slug>/assets/` holds only `own-*.webp`, `gen-*.webp`, `og.jpg` and `icon.png`, within the size limits; no customer photos
 - [ ] Hero and most sections carry a real or generated image (food business: real dishes from their menu)
 - [ ] Generated images present → the "AI-generated samples" footer line is present
 - [ ] `grep -oE 'https://[^"<> )]+' <slug>/index.html | sort -u` lists only Google Fonts, the
-      Google Maps directions link, harrisonkeen.tech and the business's own public pages
+      Google Maps directions link, harrisonkeen.tech, the `og:image` address and the business's own public pages
 - [ ] `mockup-build` stamp updated for this push
 - [ ] Live URL serves the new stamp; phone check done (visual, or reported as code-only)
-- [ ] No sideways scroll at 390px (`scrollWidth` = `innerWidth` in check.mjs output); no console errors
 - [ ] Reduced motion shows finished states (`prefers-reduced-motion` block present)
-- [ ] Only files inside `<slug>/` and `.image-requests/<slug>.json` changed in your commit (`git show --stat HEAD`)
+- [ ] Only files inside `<slug>/`, `.image-requests/<slug>.json` and `.leads/<slug>.sha256` changed in your commit (`git show --stat HEAD`)
 
-## 8. Report
+From round 2:
+
+- [ ] `check.mjs` prints "No errors found." on the **live** link
+- [ ] Every screenshot opened: first screen and full page at 320, 360, 390, 430, 768 and 1440, plus the open phone menu
+- [ ] No blank areas, covered text, cut-off words or awkward line breaks in any of them
+- [ ] Hero: their real photo, a type hero, or a generated close-up. The name doesn't cover the subject
+- [ ] The owner would recognise their own place in three seconds
+- [ ] Signature idea written in one sentence and visible in three sections
+- [ ] Compared with every live mockup: different in four of six, or all six in the same industry
+- [ ] All four image questions answered for every generated image, at full size
+- [ ] Every photo of a menu or sign zoomed into, and its items and prices used or explained
+- [ ] Every fact has a source, conflicts are listed, nothing on the page will expire
+- [ ] No thin display type, contrast is at least 4.5:1, each fact appears once or twice
+- [ ] Link preview image opened and looks good
+- [ ] Unmerged skill changes checked, and new rules applied to other live leads
+- [ ] Three weakest things found and fixed, twice
+- [ ] Labelled READY or NEEDS HARRISON
+- [ ] Lead sent to the Leads tab and the answer was `"ok": true` (step 8)
+
+## 8. Send it to Harrison's Leads tab, then report
+
+Harrison reviews mockups and sends messages from the **Leads** tab of his Reel Autopilot phone app. Every finished mockup
+goes there. Write the lead to a file **outside the repo** (it holds contacts and the draft message, and the repo is public):
+
+```json
+{
+  "slug": "joes-bakery",
+  "name": "Joe's Bakery",
+  "trade": "Bakery",
+  "area": "Commercial Drive",
+  "label": "ready",
+  "need": null,
+  "build": "<the live mockup-build value>",
+  "message": "<the draft first message, with the mockup link>",
+  "emailSubject": "A website concept for Joe's Bakery",
+  "instagram": "joesbakery",
+  "facebook": null,
+  "email": "hello@joesbakery.ca",
+  "phone": "604-555-0100",
+  "best": "instagram",
+  "why": "No website.",
+  "direction": "<the two sentences>",
+  "images": "5 theirs (Instagram), 1 generated",
+  "gaps": "<what you couldn't confirm>"
+}
+```
+
+- `label` is `ready` or `needs`. With `needs`, put the one thing he has to decide in `need`.
+- Contacts are the business's own public ones. `instagram` is the handle and `facebook` is the page name from its address, never
+  links. Leave out what you couldn't confirm. Give at least one, and name the best one in `best`.
+- The message is at most 1,000 characters and contains the exact live link.
+
+Only the file's fingerprint is committed. Once the page is live and the lead file is final:
+
+```bash
+F=/tmp/<slug>-lead.json; BR=$(git branch --show-current); mkdir -p .leads
+python3 -c "import hashlib,sys;print(hashlib.sha256(open(sys.argv[1],'rb').read()).hexdigest())" "$F" > .leads/<slug>.sha256
+git add .leads/<slug>.sha256
+git -c user.name="Harrison Keen" -c user.email="62984420+Sylennce@users.noreply.github.com" commit -m "Lead: <slug>"
+git push -u origin HEAD
+curl -sS -X POST -H 'content-type: application/json' --data-binary @"$F" \
+  "https://hk-images.keen-ha.workers.dev/duet/lead?branch=$BR&slug=<slug>"
+```
+
+`{"ok": true}` means the card is in his app and he has been emailed. Any other answer says what to fix. If you change the
+file, hash, commit, push and send it again. If it says he already marked the lead sent or skipped, leave it alone.
+
+**When he pastes notes on a mockup:** fix them, check the other live leads for the same fault, run steps 6 and 7 again with a new
+`mockup-build`, then send the lead again. His card comes back by itself. If he edited the message, his version is kept.
+
+Then report here:
 
 One block per lead, in this order:
 
 ```
-<Business> — <live link>
+<Business>: <live link>
+Label: READY | NEEDS HARRISON (<what he has to decide>)
+Leads tab: sent | failed (<the error>)
 Priority: 1 (no website) | 2 (weak site: <why weak>)
 Direction: <name>. <Sentence one.> <Sentence two.>
-Phone check: visual at 390px ✓ | code-only (why)
+Check: no errors, all screenshots opened | code-only (why)
 Images: <n> theirs (sources) · <n> generated with <tool/model> | CSS only (no photos, no image tool)
 Prices: shown, from <source, date seen> | none published
 Built from: <source URLs, one per line>
@@ -347,11 +495,11 @@ Example (priority 1):
 > yet, so I put this together from your Google listing and reviews. It's free to look at and easy to
 > change. If you've got any questions, feel free to ask.
 
-**Never send it.** It goes in the report for Harrison to review and send.
+**Never send it to the business.** It goes in the lead file and the report. Harrison sends it.
 
 ## Retiring a mockup
 
-When Harrison says a lead passed or said no: delete `<slug>/` and `.image-requests/<slug>.json` on your branch, commit
+When Harrison says a lead passed or said no: delete `<slug>/`, `.image-requests/<slug>.json` and `.leads/<slug>.sha256` on your branch, commit
 `Retire mockup: <slug>`, push. Any other branch still holding that slug will keep it live, so check
 every branch (step 4's loop) and tell him which branches still carry it, since you can't push to
 those. Once no branch has it, the next deploy removes the page.

@@ -1,6 +1,7 @@
 # Lead mockups: review of round 1 (Giancarlo's Italian Cafe)
 
-Read this before every build, along with SKILL.md. Where the two disagree, this file wins.
+Read this before every build, along with SKILL.md. Where they disagree, `review-round-2.md` and SKILL.md win
+(they were updated later). The examples below were for Giancarlo's only: don't reuse them as parts.
 
 Harrison reviewed `giancarlo-cafe` (2026-12-16). The facts and the rules were handled well. The
 visuals and the layout are why it would not sell. The test for every mockup is this: **the owner
@@ -22,9 +23,8 @@ All five images are the same white marble table by the same window with the same
 Together they read as one AI stock set. Nothing in them is Giancarlo's: not their counter, cups,
 awning, street or screens.
 - Every generated image gets its **own setting, surface, angle and light**. Never default to
-  "white marble table, window light". Write the setting from what you learned in research (an
-  old-school Commercial Drive Italian café suggests a dark wood counter, a chrome espresso machine,
-  thick brown-rimmed cups, a sidewalk table), but only describe what fits them. Never invent
+  "white marble table, window light". Write the setting from what you learned in research and match
+  what their own photos show, including marble if that's what they have. Never invent
   their interior and pass it off as theirs.
 - Change the lens and angle across the set: one overhead, one 45°, one close-up, one wide.
 - Before you place the set, put all the images side by side. If two could swap places without
@@ -50,9 +50,9 @@ Never generate a plated dish that is tier C or D.
 
 ### 4. The images were too small and too compressed
 They were 1024 px wide at 26–48 KB, stretched across a 1440 px hero on retina screens, so they
-look soft. Generate at the model's largest size. Hero: 2400 px wide for desktop and 1080×1920 for
-phone, both WebP at quality 85–90 (going up to ~600 KB for the hero is fine). Other images: 1600 px,
-quality 85. A photo under 100 KB is almost always over-compressed. Re-encode it.
+look soft. Generate at the model's largest size. Hero: 2048×1152 for desktop
+and 1152×2048 for phone, both WebP at quality 85–90 (up to ~600 KB is fine). Other images: 1536 px,
+quality 85. Their own photos: the full size they posted, never enlarged. A photo under 100 KB is almost always over-compressed. Re-encode it.
 
 ### 5. Theme colours on a generic stack
 The layout is hero → split About → 3-column cards → 3 quote cards → split Hours → contact band.
@@ -109,7 +109,7 @@ You cannot use Gemini in a browser, and Claude-drawn art is banned. In order:
 4. **Nothing left:** don't fill the page with a weak lookalike set. Build a design that works on
    type, colour and their real details, leave a few labelled photo placeholders, and add an
    **Image pass needed** block to the report: one ready-to-paste prompt per slot, with the size
-   and filename (`gen-hero.webp`, 2400×1350). Harrison generates these with Gemini on his Mac, and
+   and filename (`gen-hero.webp`, 2048×1152). Harrison generates these with Gemini on his Mac, and
    only for the leads he decides to send.
 
 Prompt template for food (fill every bracket, and vary them across the set):
@@ -124,7 +124,7 @@ text, no logos, not an illustration.`
 - [ ] No image file used in more than one place (`grep -o 'assets/[^"]*' index.html | sort | uniq -d` prints nothing)
 - [ ] Every dish shown is tier A or B, and the report lists its source
 - [ ] The generated set varies in setting, angle and light; nothing defaults to marble and a window
-- [ ] Hero image ≥ 2000 px wide, other images ≥ 1400 px, none under 100 KB unless very small on the page
+- [ ] Generated hero ≥ 2000 px wide, other generated images ≥ 1400 px, none under 100 KB unless very small on the page
 - [ ] No CSS/SVG drawing of an object, no eyebrow pill, no single-glyph colour
 - [ ] No empty image cards; each stat (rating, hours) appears once
 - [ ] Their own photos: routes tried and results are in the report

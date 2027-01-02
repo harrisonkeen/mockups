@@ -16,17 +16,17 @@
     },
     {
       "name": "gen-bacalhau",
-      "prompt": "Close-up photograph of Portuguese bacalhau, dried salted cod as sold in Portuguese grocery shops: thick, dry, stiff pieces of split cod fillet, ivory to pale yellowish colour, visibly fibrous with flaky layered flesh, dusted with coarse salt crystals, one edge showing dark grey-brown dried skin, no head, no tail, stacked on plain brown butcher paper on a plain white table, plain white wall behind, nothing else in frame. 45 degree angle, 85mm, soft daylight. Natural, unstyled, real photography, shallow depth of field. No people, no text, no labels, no logos, no signage, no price tags, not an illustration.",
+      "prompt": "Close-up photograph of Portuguese bacalhau, dried salted cod as sold in Portuguese grocery shops: three large pieces of split dried cod, very dry, hard and stiff like thick card, matte ivory and pale straw coloured, fibrous flaky texture, a light crust of coarse salt, thin dark grey dried skin along one edge, no head, no tail, laid overlapping on plain brown butcher paper on a plain white table, plain white wall behind, nothing else in frame. 45 degree angle, 85mm, soft daylight. Natural, unstyled, real photography, shallow depth of field. No people, no text, no labels, no logos, no signage, no price tags, not an illustration.",
       "width": 1536,
       "height": 1024,
-      "seed": 62
+      "seed": 64
     },
     {
       "name": "gen-arrozdoce",
-      "prompt": "Photograph of Portuguese arroz doce, rice pudding, in one shallow plain white oval ceramic dish: very creamy, soft and glossy, pale egg-yellow custardy rice pudding with a smooth surface, a neat criss-cross lattice of ground cinnamon dusted on top, on a plain pale grey counter, a plain flat pale mint green wall behind, out of focus, nothing else behind. 45 degree angle, 60mm, soft daylight. Natural, unstyled, real photography, shallow depth of field. No people, no text, no labels, no logos, no signage, no price tags, not an illustration.",
+      "prompt": "Photograph of Portuguese arroz doce, creamy rice pudding, in one shallow plain white oval ceramic dish, pale golden creamy rice with a neat criss-cross lattice of ground cinnamon dusted on top, on a plain pale grey counter, a plain flat pale mint green wall behind, out of focus, nothing else behind. 45 degree angle, 60mm, soft daylight. Natural, unstyled, real photography, shallow depth of field. No people, no text, no labels, no logos, no signage, no price tags, not an illustration.",
       "width": 1536,
       "height": 1024,
-      "seed": 72
+      "seed": 71
     },
     {
       "name": "gen-chourico",

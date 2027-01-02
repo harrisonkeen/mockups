@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Website concept for Blossom Market. Not their official site.">
+<meta name="mockup-build" content="blossom-market-20270102041619">
+<title>Blossom Market · website concept</title>
+<meta property="og:title" content="Blossom Market · website concept">
+<meta property="og:description" content="Fresh cut flowers, bouquets and everyday groceries at 2091 Commercial Drive, Vancouver.">
+<meta property="og:image" content="https://harrisonkeen.github.io/mockups/blossom-market/assets/og.jpg">
+<link rel="icon" href="assets/icon.png">
+<script>
+  (() => { if (!matchMedia('(pointer: coarse)').matches) return;
+    const r = document.documentElement; let w = 0;
+    const pin = () => { if (innerWidth === w) return; w = innerWidth; r.style.setProperty('--screen', innerHeight + 'px'); };
+    pin(); addEventListener('resize', pin); })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,700&family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sun:#FFD21F; --sun-pale:#FFF1A6; --cream:#FFFBEA;
+  --leaf:#125A22; --leaf-deep:#0E3F19; --rose:#A8102A;
+  --ink:#1B2A1C; --ink-soft:#3D4A3E;
+  --nav-h:64px;
+  --display:"Rubik",system-ui,sans-serif; --script:"Fraunces",Georgia,serif;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav-h)}
+body{margin:0;font-family:var(--display);font-size:17px;line-height:1.6;color:var(--ink);background:var(--cream);font-variant-numeric:lining-nums}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);line-height:1.02;margin:0}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+
+/* Sign strip: the green band from their awning */
+.strip{background:var(--leaf-deep);color:var(--sun);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:15px;line-height:1.3}
+.strip ul{list-style:none;margin:0 auto;padding:0;display:flex;flex-wrap:wrap;gap:6px 0;justify-content:center}
+.strip li{display:flex;align-items:center}
+.strip li+li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sun);margin:0 16px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;border:3px solid var(--leaf-deep);transition:transform .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-main{background:var(--rose);border-color:var(--rose);color:#fff}
+.btn-line{background:transparent;color:var(--leaf-deep)}
+.btn-sun{background:var(--sun);border-color:var(--sun);color:var(--leaf-deep)}
+
+/* Nav */
+nav[aria-label="Main"]{position:sticky;top:0;z-index:50;height:var(--nav-h);background:var(--sun);border-bottom:4px solid var(--leaf-deep)}
+.bar{height:100%;display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;min-height:44px;font-weight:900;font-size:22px;letter-spacing:.02em;text-transform:uppercase;color:var(--leaf);text-decoration:none;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand .short{display:none}
+.brand span{overflow:hidden;text-overflow:ellipsis}
+.links{display:flex;gap:6px;margin-left:auto;align-items:center}
+.links a{font-weight:500;text-decoration:none;padding:10px 12px;border-radius:8px;color:var(--ink)}
+.links a:hover{background:rgba(14,63,25,.1)}
+.links .btn{min-height:44px;padding:0 20px;margin-left:8px;font-size:16px;border-radius:999px}
+.links .btn-main,.links .btn-main:hover{color:#fff;background:var(--rose)}
+.phone-only{display:none}
+.menu-panel{display:none}
+
+/* Hero */
+.hero{position:relative;background:var(--sun);height:calc(var(--screen,100svh) - var(--nav-h));min-height:560px;max-height:980px;display:flex;flex-direction:column;overflow:hidden}
+.hero-grid{flex:1;min-height:0;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding-block:40px 0}
+.hero-name{font-weight:900;color:var(--leaf);text-transform:uppercase;font-size:clamp(64px,9.2vw,150px);letter-spacing:-.01em;line-height:.9}
+.hero-name span{display:block;animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+.hero-name span+span{animation-delay:.12s}
+.hero-script{font-family:var(--script);font-style:italic;font-weight:700;color:var(--rose);font-size:clamp(28px,3.1vw,48px);line-height:1.1;margin:18px 0 0;animation:rise .8s .26s cubic-bezier(.2,.8,.2,1) both}
+.hero-lede{font-size:19px;max-width:30em;margin:18px 0 28px;color:var(--ink);animation:rise .8s .34s cubic-bezier(.2,.8,.2,1) both}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;animation:rise .8s .4s cubic-bezier(.2,.8,.2,1) both}
+.hero-photo{position:relative;align-self:end;height:100%;min-height:0;display:flex;align-items:flex-end;justify-content:center}
+.hero-photo picture{display:block;height:calc(100% + 30px);max-height:720px;aspect-ratio:3/4;margin-bottom:-30px;border-radius:220px 220px 0 0;overflow:hidden;border:6px solid var(--leaf-deep);border-bottom:0;box-shadow:0 30px 60px -30px rgba(14,63,25,.5);animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero .strip{position:relative;z-index:2;padding:16px 0;animation:slide .9s .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes grow{from{opacity:0;transform:translateY(40px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:none}}
+
+/* Section labels: a piece of the sign strip */
+.tag{display:inline-block;background:var(--leaf-deep);color:var(--sun);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:14px;padding:8px 14px;border-radius:4px}
+.h2{font-weight:900;text-transform:uppercase;color:var(--leaf);font-size:clamp(40px,5.4vw,78px);letter-spacing:-.01em}
+
+/* Flowers */
+.flowers{padding:110px 0 120px;background:var(--cream)}
+.flowers-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:56px}
+.flowers-head p{margin:0;font-size:19px;max-width:32em}
+.flowers-head .script{font-family:var(--script);font-style:italic;font-weight:700;color:var(--rose);font-size:clamp(26px,2.6vw,38px);line-height:1.15;display:block;margin-bottom:10px}
+.buckets{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;align-items:start}
+.bucket{position:relative;margin:0}
+.bucket:nth-child(2){margin-top:70px}
+.bucket:nth-child(3){margin-top:20px}
+.bucket:nth-child(4){margin-top:100px}
+.bucket .pic{border-radius:14px;overflow:hidden;aspect-ratio:2/3;background:var(--sun-pale);box-shadow:0 24px 40px -28px rgba(14,63,25,.55)}
+.bucket .pic img{width:100%;height:100%;object-fit:cover}
+.bucket .tag{position:absolute;top:-14px;left:16px;right:16px;text-align:center}
+.bucket h3{font-size:24px;font-weight:700;color:var(--leaf-deep);margin:18px 0 6px;text-transform:none}
+.bucket p{margin:0;color:var(--ink-soft)}
+.note{margin:64px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;font-size:18px}
+.note strong{color:var(--leaf-deep)}
+
+/* Reviews */
+.reviews{position:relative;background:var(--leaf-deep);color:var(--cream);padding:120px 0 110px}
+.reviews .h2{color:var(--sun)}
+.reviews-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:start;margin-top:48px}
+.board{position:relative;background:var(--sun);color:var(--ink);padding:48px 46px 40px;border-radius:10px;transform:rotate(-1.5deg);box-shadow:0 30px 60px -30px rgba(0,0,0,.6);margin-top:-8px}
+.board blockquote{margin:0;font-family:var(--script);font-style:italic;font-weight:700;font-size:clamp(28px,2.9vw,42px);line-height:1.2;color:var(--leaf-deep)}
+.board figcaption,.quote figcaption{margin-top:20px;font-weight:500;font-size:16px}
+.board figcaption{color:var(--ink)}
+.quotes{display:grid;gap:40px}
+.quote{margin:0;padding-left:22px;border-left:6px solid var(--sun)}
+.quote blockquote{margin:0;font-size:19px;line-height:1.55;color:var(--cream)}
+.quote figcaption{color:var(--sun-pale)}
+.rating{margin:16px 0 0;color:var(--sun-pale);font-size:17px}
+.rating b{color:var(--sun);font-size:22px}
+
+/* Corner store */
+.store{background:var(--sun-pale);padding:100px 0}
+.store-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+.store p{font-size:19px;margin:20px 0 0;max-width:28em}
+.goods{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:14px}
+.goods li{font-weight:900;text-transform:uppercase;color:var(--leaf);font-size:clamp(26px,3vw,44px);line-height:1;background:var(--sun);padding:16px 22px;border-radius:8px;border:3px solid var(--leaf-deep)}
+.goods li:nth-child(even){background:var(--cream)}
+
+/* Visit */
+.visit{background:var(--cream);padding:110px 0 0}
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.visit p{font-size:19px;margin:20px 0 0}
+.visit .about{max-width:32em}
+.facts{display:grid;gap:26px}
+.fact small{display:block;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--rose)}
+.fact .big{font-weight:900;color:var(--leaf-deep);font-size:clamp(28px,3vw,40px);line-height:1.1;display:block;margin-top:6px}
+.fact a.big{text-decoration:none}
+.fact .sub{font-size:17px;color:var(--ink-soft);margin-top:6px;display:block}
+.nw{white-space:nowrap}
+.confirm{display:inline-block;margin-top:10px;border:2px dashed var(--ink-soft);border-radius:6px;padding:2px 10px;font-size:14px;color:var(--ink-soft)}
+.visit-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.visit .strip{margin-top:100px;padding:18px 0}
+
+footer{background:var(--leaf-deep);color:var(--sun-pale);padding:36px 0 44px;font-size:15px;border-top:2px solid rgba(255,210,31,.35)}
+footer p{margin:6px 0}
+footer a{color:var(--sun)}
+
+@media (min-width:1101px){
+  .hero-photo{z-index:3}
+  .hero-photo picture{height:calc(100% + 60px);margin-bottom:-60px}
+  .hero .strip ul{justify-content:flex-start}
+  .hero .strip{font-size:17px;padding:18px 0}
+}
+@media (max-width:1100px){
+  .buckets{grid-template-columns:repeat(2,1fr);gap:48px 22px}
+  .bucket:nth-child(n){margin-top:0}
+  .bucket:nth-child(even){margin-top:60px}
+}
+@media (max-width:1000px){
+  .links{display:none}
+  .phone-only{display:flex}
+  .brand{font-size:20px}
+  .brand .full{display:none}
+  .brand .short{display:inline}
+  .bar-tools{margin-left:auto;display:flex;gap:8px;align-items:center}
+  .call-round{flex:none;width:44px;height:44px;border-radius:50%;background:var(--leaf-deep);color:var(--sun);display:flex;align-items:center;justify-content:center}
+  .call-round svg{width:20px;height:20px}
+  .menu-btn{flex:none;height:44px;padding:0 16px;border-radius:22px;border:3px solid var(--leaf-deep);background:transparent;color:var(--leaf-deep);font:700 16px var(--display);cursor:pointer}
+  .menu-panel{position:absolute;left:0;right:0;top:100%;background:var(--sun);border-bottom:4px solid var(--leaf-deep);padding:8px 18px 18px}
+  .menu-panel.open{display:block}
+  .menu-panel a{display:flex;align-items:center;min-height:52px;font-size:20px;font-weight:700;color:var(--leaf-deep);text-decoration:none;border-bottom:1px solid rgba(14,63,25,.2)}
+  .menu-panel a:last-child{border-bottom:0}
+}
+@media (max-width:1100px) and (min-width:701px){
+  .hero{max-height:860px}
+  .hero-photo{height:auto;align-self:end}
+  .hero-photo picture{height:auto;width:100%;max-height:none;margin-bottom:0}
+}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr 320px}
+  .flowers-head,.reviews-grid,.store-grid,.visit-grid{grid-template-columns:1fr}
+  .board{transform:rotate(-1deg)}
+}
+@media (max-width:700px){
+  :root{--nav-h:60px}
+  body{font-size:16px}
+  .wrap{width:calc(100% - 36px)}
+
+  .hero{min-height:0;max-height:none}
+  .hero-grid{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-top:22px}
+  .hero-name{font-size:clamp(46px,14.5vw,64px)}
+  .hero-script{font-size:26px;margin-top:10px}
+  .hero-lede{font-size:16px;margin:10px 0 16px;line-height:1.5}
+  .hero-cta .btn{min-height:48px;padding:0 18px;font-size:16px}
+  .hero-photo{flex:1;min-height:0;height:auto;margin:18px -18px 0;align-self:stretch}
+  .hero-photo picture{height:100%;max-height:none;width:100%;aspect-ratio:auto;margin:0;border-radius:0;border:0;border-top:4px solid var(--leaf-deep)}
+  .hero .strip{padding:11px 0;font-size:14px;letter-spacing:.05em}
+  .hero .strip li+li::before{margin:0 9px;width:6px;height:6px}
+
+  .flowers{padding:76px 0 80px}
+  .flowers-head{margin-bottom:44px;gap:18px}
+  .flowers-head p{font-size:17px}
+  .buckets{gap:40px 14px}
+  .bucket:nth-child(even){margin-top:36px}
+  .bucket .tag{font-size:14px;left:8px;right:8px;padding:7px 6px;letter-spacing:.04em}
+  .bucket h3{font-size:19px;margin-top:12px}
+  .bucket p{font-size:16px;line-height:1.5}
+  .note{font-size:17px;margin-top:44px}
+  .reviews{padding:80px 0}
+  .board{padding:32px 24px 26px}
+  .board blockquote{font-size:23px}
+  .store{padding:76px 0}
+  .store p,.visit p{font-size:17px}
+  .goods{gap:10px}
+  .goods li{padding:12px 14px}
+  .visit{padding-top:80px}
+  .visit .strip{margin-top:70px;font-size:14px}
+  .btn{min-height:50px}
+}
+@media (max-width:360px){
+  .hero .strip,.visit .strip{letter-spacing:.01em}
+  .hero .strip li+li::before,.visit .strip li+li::before{margin:0 7px}
+  .hero-name{font-size:44px}
+  .hero-script{font-size:23px}
+  .hero-lede{font-size:15px;margin-bottom:12px}
+  .hero-cta{gap:8px}
+  .hero-cta .btn{padding:0 14px;font-size:15px}
+  .buckets{grid-template-columns:1fr}
+  .bucket:nth-child(even){margin-top:0}
+  .bucket{display:grid;grid-template-columns:118px 1fr;column-gap:14px;padding-top:0}
+  .bucket .pic{grid-row:1 / span 3;aspect-ratio:2/3}
+  .bucket .tag{position:static;grid-column:2;justify-self:start;margin:0}
+  .bucket h3{grid-column:2;margin-top:8px}
+  .bucket p{grid-column:2}
+}
+@media (max-height:620px) and (max-width:700px){
+  .hero-lede{display:none}
+  .hero-script{margin-bottom:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap bar">
+    <a class="brand" href="#top"><span class="full">Blossom Market</span><span class="short">Blossom</span></a>
+    <div class="links">
+      <a href="#flowers">Flowers</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#store">Corner store</a>
+      <a href="#visit">Hours &amp; location</a>
+      <a class="btn btn-main" href="tel:+16045693318">Call 604-569-3318</a>
+    </div>
+    <div class="bar-tools phone-only">
+      <a class="call-round" href="tel:+16045693318" aria-label="Call Blossom Market"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel">Menu</button>
+    </div>
+  </div>
+  <div class="menu-panel" id="menu-panel">
+    <a href="#flowers">Flowers</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#store">Corner store</a>
+    <a href="#visit">Hours &amp; location</a>
+  </div>
+</nav>
+
+<main id="top">
+  <section class="hero" aria-label="Blossom Market">
+    <div class="wrap hero-grid">
+      <div class="hero-words">
+        <h1 class="hero-name"><span>Blossom</span><span>Market</span></h1>
+        <p class="hero-script">Flowers for all occasions</p>
+        <p class="hero-lede">A family-run flower shop and corner store at 2091 Commercial Drive. Pick your stems, grab a bouquet, or call ahead and they'll make one up.</p>
+        <div class="hero-cta">
+          <a class="btn btn-main" href="tel:+16045693318"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Call to order</a>
+          <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Blossom%20Market%2C%202091%20Commercial%20Dr%2C%20Vancouver%2C%20BC%20V5N%204B1" rel="noopener">Get directions</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <picture>
+          <source media="(max-width:700px)" srcset="assets/gen-hero-phone.webp">
+          <img src="assets/gen-hero.webp" alt="A wrapped bouquet of orange and pink gerberas, white lilies and white mums" fetchpriority="high">
+        </picture>
+      </div>
+    </div>
+    <div class="strip"><ul class="wrap"><li>Groceries</li><li>Bouquets</li><li>Delivery</li></ul></div>
+  </section>
+
+  <section class="flowers" id="flowers">
+    <div class="wrap">
+      <div class="flowers-head">
+        <h2 class="h2">Flowers</h2>
+        <p><span class="script">Affordable, and made your way.</span>Customers keep coming back for how affordable the flowers are. Make your own bunch, take one that's ready, or ask for something made for the occasion.</p>
+      </div>
+      <div class="buckets">
+        <figure class="bucket">
+          <div class="pic"><img src="assets/gen-stems.webp" alt="Buckets of red roses, pink gerberas and yellow mums" loading="lazy"></div>
+          <span class="tag">Make your own</span>
+          <h3>Pick your stems</h3>
+          <p>Choose single stems from the buckets, and they'll help you put the bunch together.</p>
+        </figure>
+        <figure class="bucket">
+          <div class="pic"><img src="assets/gen-ready.webp" alt="Three bouquets wrapped in brown paper and twine" loading="lazy"></div>
+          <span class="tag">Ready to go</span>
+          <h3>Pre-made bouquets</h3>
+          <p>Wrapped and ready to take, for when you're on your way somewhere.</p>
+        </figure>
+        <figure class="bucket">
+          <div class="pic"><img src="assets/gen-custom.webp" alt="A bouquet of white chrysanthemums and white lilies" loading="lazy"></div>
+          <span class="tag">Made for you</span>
+          <h3>Custom arrangements</h3>
+          <p>Birthdays, graduations, weddings and funerals. Tell them the occasion and they'll make something up.</p>
+        </figure>
+        <figure class="bucket">
+          <div class="pic"><img src="assets/gen-plants.webp" alt="A white orchid in a pot beside a small pothos" loading="lazy"></div>
+          <span class="tag">To keep</span>
+          <h3>Orchids &amp; house plants</h3>
+          <p>Potted orchids and indoor plants that last a lot longer than a bunch.</p>
+        </figure>
+      </div>
+      <p class="note"><strong>Need it delivered?</strong> Call and ask about delivery. <a class="btn btn-line" href="tel:+16045693318">Call 604-569-3318</a></p>
+    </div>
+  </section>
+
+  <section class="reviews" id="reviews">
+    <div class="wrap">
+      <h2 class="h2">What customers say</h2>
+      <p class="rating"><b>4.9</b> on Google from 79 reviews, as of January 2027</p>
+      <div class="reviews-grid">
+        <figure class="board">
+          <blockquote>“Incredible service here and wonderful bouquets. They made me up something custom on Christmas Eve, which was very much appreciated!!”</blockquote>
+          <figcaption>Garnet Dirksen, Google review</figcaption>
+        </figure>
+        <div class="quotes">
+          <figure class="quote">
+            <blockquote>“It is a wonderful local flower shop with beautiful flowers at affordable pricing! … Would definitely be back soon!”</blockquote>
+            <figcaption>Esmee, Google review</figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote>“I buy all my flowers here for birthdays, funerals and other special occasions. I've gotten compliments on arrangements just walking down the street.”</blockquote>
+            <figcaption>Haidee Rivera, Google review</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="store" id="store">
+    <div class="wrap store-grid">
+      <div>
+        <h2 class="h2">Corner store</h2>
+        <p>Blossom Market is a convenience store too, so you can pick up the everyday things with your flowers.</p>
+      </div>
+      <ul class="goods" aria-label="In the store">
+        <li>Groceries</li><li>Snacks</li><li>Pantry staples</li><li>Cold treats</li><li>Newspapers</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="wrap visit-grid">
+      <div class="about">
+        <h2 class="h2">Visit the shop</h2>
+        <p>Blossom Market is locally owned and run by a family on Commercial Drive, between McSpadden Avenue and 5th. Regulars say the staff are friendly and patient, whether it's your first bunch or your wedding flowers.</p>
+        <div class="visit-cta" style="margin-top:28px">
+          <a class="btn btn-main" href="tel:+16045693318">Call to order</a>
+          <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Blossom%20Market%2C%202091%20Commercial%20Dr%2C%20Vancouver%2C%20BC%20V5N%204B1" rel="noopener">Get directions</a>
+        </div>
+      </div>
+      <div class="facts">
+        <div class="fact"><small>Hours</small><span class="big">Every day, <span class="nw">11 AM to 7:30 PM</span></span><span class="confirm">Hours to confirm</span></div>
+        <div class="fact"><small>Address</small><span class="big">2091 Commercial Drive</span><span class="sub">Vancouver, BC V5N 4B1 · wheelchair-accessible entrance</span></div>
+        <div class="fact"><small>Phone</small><a class="big" href="tel:+16045693318">604-569-3318</a><span class="sub">Call ahead for bouquets and delivery.</span></div>
+      </div>
+    </div>
+    <div class="strip"><ul class="wrap"><li>Flowers</li><li>Plants</li><li>Groceries</li></ul></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="concept">Concept mockup by <a href="https://harrisonkeen.tech/websites/" rel="noopener">HK websites</a> · not the official site of Blossom Market</p>
+    <p>Some photos are AI-generated samples, to be replaced with your own.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const btn = document.querySelector('.menu-btn'), panel = document.getElementById('menu-panel');
+  if (!btn || !panel) return;
+  const set = (open) => { panel.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); btn.textContent = open ? 'Close' : 'Menu'; };
+  btn.addEventListener('click', () => set(!panel.classList.contains('open')));
+  panel.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+})();
+</script>
+</body>
+</html>

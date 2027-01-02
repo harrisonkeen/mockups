@@ -1,0 +1,53 @@
+{
+  "images": [
+    {
+      "name": "gen-hero",
+      "prompt": "Photograph of a hand-tied mixed bouquet of orange and pink gerbera daisies, white lilies, white chrysanthemums and sprigs of yellow solidago, wrapped in plain white paper, standing upright against a plain sunflower-yellow painted wall. 45 degree angle, 50mm lens, soft overcast daylight. Natural, unstyled, real florist photography, shallow depth of field. No people, no hands, no text, no signage, no logos, not an illustration.",
+      "width": 1152,
+      "height": 1536
+    },
+    {
+      "name": "gen-hero-phone",
+      "prompt": "Close-up photograph looking down into a fresh bunch of orange gerbera daisies, pink gerberas and open white lily heads with dewdrops, filling the whole frame. Overhead, 100mm macro, soft morning window light. Natural, unstyled, real florist photography, shallow depth of field. No people, no hands, no text, no signage, no logos, not an illustration.",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "name": "gen-ready",
+      "prompt": "Overhead photograph of three ready-made flower bouquets wrapped in brown kraft paper and tied with twine, lying side by side on a worn grey wooden bench: one of pink roses, one of white lilies, one of mixed yellow and orange mums. Overhead flat lay, soft daylight. Natural, unstyled, real florist photography, shallow depth of field. No people, no hands, no text, no signage, no logos, not an illustration.",
+      "width": 1024,
+      "height": 1536
+    },
+    {
+      "name": "gen-hero-tall",
+      "prompt": "Photograph of a hand-tied mixed bouquet of orange and pink gerbera daisies, white lilies, white chrysanthemums and sprigs of yellow solidago, wrapped in plain white paper, standing upright against a plain flat sunflower-yellow painted wall, nothing else behind. The bouquet fills the lower two thirds of a tall frame, plain yellow wall above. 45 degree angle, 50mm lens, soft overcast daylight. Natural, unstyled, real florist photography, shallow depth of field. No people, no hands, no text, no signage, no logos, not an illustration.",
+      "width": 1152,
+      "height": 2048,
+      "seed": 5
+    },
+    {
+      "name": "gen-custom",
+      "prompt": "Photograph of one finished hand-tied bouquet of soft pink roses, white lisianthus and pale green eucalyptus, wrapped in plain cream paper and tied with a thin ribbon, lying on its side on a plain white table, a plain flat white wall behind, nothing else in frame. 45 degree angle, 60mm, soft daylight. Natural, unstyled, real florist photography, shallow depth of field. No people, no hands, no text, no signage, no logos, not an illustration.",
+      "width": 1536,
+      "height": 1024,
+      "seed": 91
+    },
+    {
+      "name": "gen-pothos",
+      "prompt": "Photograph of a healthy golden pothos house plant, heart-shaped glossy green leaves with pale yellow streaks, trailing vines hanging over the rim of a plain terracotta pot, standing on a plain white table against a plain flat pale green painted wall, nothing else behind. Eye level, 50mm, soft daylight. Natural, unstyled, real florist photography, shallow depth of field. No people, no hands, no text, no signage, no logos, not an illustration.",
+      "width": 1024,
+      "height": 1280,
+      "seed": 101
+    },
+    {
+      "name": "gen-succulents",
+      "prompt": "Photograph of three small succulent plants, a green echeveria rosette, a jade plant and a small aloe, each in its own plain white ceramic pot, in a row on a plain white table against a plain flat cream wall, nothing else behind. 30 degree angle, 60mm, soft daylight. Natural, unstyled, real florist photography, shallow depth of field. No people, no hands, no text, no signage, no logos, not an illustration.",
+      "width": 1536,
+      "height": 1024,
+      "seed": 111
+    }
+  ],
+  "places": [
+    "Blossom Market 2091 Commercial Drive Vancouver"
+  ]
+}

@@ -1,10 +1,46 @@
 {
   "images": [
-    { "name": "gen-hero", "prompt": "Photograph of five Portuguese pasteis de nata, custard tarts with blistered caramelised dark-brown spots on top and flaky layered golden pastry cases, on a plain white paper doily on a pale grey laminate shop counter. Close-up 100mm macro at a low 30 degree angle, tarts on the right half of the frame, soft daylight from a shop window, pale mint green wall softly out of focus behind, empty space on the left. Natural, unstyled, real small-cafe photography, shallow depth of field. No people, no text, no logos, no signage, not an illustration.", "width": 1536, "height": 864, "seed": 11 },
-    { "name": "gen-hero-tall", "prompt": "Photograph of three Portuguese pasteis de nata custard tarts with blistered caramelised dark-brown tops and flaky golden pastry, stacked loosely on a small plain white plate on a pale grey laminate counter, seen from slightly above, tarts in the lower half of the frame, pale mint green wall softly out of focus filling the top half. 50mm, soft window daylight. Natural, unstyled, real small-cafe photography, shallow depth of field. No people, no text, no logos, no signage, not an illustration.", "width": 864, "height": 1536, "seed": 12 },
-    { "name": "gen-pie", "prompt": "Photograph of one slice of homemade rhubarb and strawberry pie with a golden lattice crust and pink fruit filling, on a plain white side plate, next to a cappuccino in a plain white cup and saucer, on a pale grey laminate counter in a small Portuguese grocery cafe in Vancouver. 45 degree angle, 50mm, soft overcast window light. Natural, unstyled, real cafe photography, shallow depth of field. No people, no text, no logos, not an illustration.", "width": 1536, "height": 1024, "seed": 21 },
-    { "name": "gen-cappuccino", "prompt": "Photograph looking straight down at a cappuccino in a plain white cup and saucer with a simple round milk foam top, a small teaspoon on the saucer, on a pale grey laminate counter with a paper napkin. Overhead shot, morning window light, gentle shadow. Natural, unstyled, real small-cafe photography. No people, no text, no logos, not an illustration.", "width": 1024, "height": 1024, "seed": 31 },
-    { "name": "gen-chourico", "prompt": "Photograph of Portuguese smoked chourico sausages, dark red and wrinkled, and two dark morcela blood sausages, lying on brown butcher paper on a white table in a small grocery shop. Close-up, 45 degree angle, 85mm, soft cool daylight. Natural, unstyled, real grocery photography, shallow depth of field. No people, no text, no labels, no logos, no price tags, not an illustration.", "width": 1536, "height": 1024, "seed": 41 },
-    { "name": "gen-bacalhau", "prompt": "Photograph of whole dried salted cod, bacalhau, flat stiff off-white fillets with a crust of coarse salt, stacked on brown paper on a white table in a small Portuguese grocery. Overhead, 35mm, soft daylight. Natural, unstyled, real grocery photography. No people, no text, no labels, no logos, no price tags, not an illustration.", "width": 1536, "height": 1024, "seed": 51 }
+    {
+      "name": "gen-hero",
+      "prompt": "Photograph of five Portuguese pasteis de nata, custard tarts with blistered caramelised dark-brown spots on top and flaky layered golden pastry cases, on a plain white paper doily on a pale grey laminate shop counter. Close-up 100mm macro at a low 30 degree angle, tarts on the right half of the frame, soft daylight from a shop window, pale mint green wall softly out of focus behind, empty space on the left. Natural, unstyled, real small-cafe photography, shallow depth of field. No people, no text, no logos, no signage, not an illustration.",
+      "width": 1536,
+      "height": 864,
+      "seed": 11
+    },
+    {
+      "name": "gen-hero-tall",
+      "prompt": "Photograph from slightly above of three Portuguese pasteis de nata on a small plain white plate: round flaky golden puff pastry cups filled to the rim with smooth yellow egg custard, each custard top showing a few dark caramelised blister spots, custard clearly visible. Plate in the lower third of the frame on a pale grey speckled laminate counter, pale mint green wall softly out of focus filling the top. 50mm, soft window daylight. Natural, unstyled, real small-cafe photography, shallow depth of field. No people, no text, no logos, no signage, not an illustration.",
+      "width": 864,
+      "height": 1536,
+      "seed": 13
+    },
+    {
+      "name": "gen-pie",
+      "prompt": "Photograph of one slice of homemade rhubarb and strawberry pie with a golden lattice crust and pink fruit filling, on a plain white side plate, next to a cappuccino in a plain white cup and saucer, on a pale grey laminate counter in a small Portuguese grocery cafe in Vancouver. 45 degree angle, 50mm, soft overcast window light. Natural, unstyled, real cafe photography, shallow depth of field. No people, no text, no logos, not an illustration.",
+      "width": 1536,
+      "height": 1024,
+      "seed": 21
+    },
+    {
+      "name": "gen-cappuccino",
+      "prompt": "Photograph looking straight down at a cappuccino in a plain white cup and saucer with a simple round milk foam top, a small teaspoon on the saucer, on a pale grey laminate counter with a paper napkin. Overhead shot, morning window light, gentle shadow. Natural, unstyled, real small-cafe photography. No people, no text, no logos, not an illustration.",
+      "width": 1024,
+      "height": 1024,
+      "seed": 31
+    },
+    {
+      "name": "gen-chourico",
+      "prompt": "Photograph of raw cured Portuguese chourico sausages, deep red, firm and slightly wrinkled with visible paprika fat marbling, tied with butcher's string into a horseshoe loop, beside two uncooked black morcela sausages with matte casings, on brown butcher paper on a white table in a small grocery shop. Uncooked, not grilled, no grill marks. Close-up, 45 degree angle, 85mm, soft daylight. Natural, unstyled, real grocery photography, shallow depth of field. No people, no text, no labels, no logos, no price tags, not an illustration.",
+      "width": 1536,
+      "height": 1024,
+      "seed": 42
+    },
+    {
+      "name": "gen-bacalhau",
+      "prompt": "Photograph of whole dried salted cod, bacalhau, as sold in Portuguese shops: large flat stiff triangular split fish, one full side each, thick off-white flesh crusted with coarse salt, pale grey skin edges, three of them stacked on brown paper on a white table in a small grocery. Each fish is as long as a forearm. 45 degree angle, 35mm, soft daylight. Natural, unstyled, real grocery photography. No people, no text, no labels, no logos, no price tags, not an illustration.",
+      "width": 1536,
+      "height": 1024,
+      "seed": 52
+    }
   ]
 }

@@ -34,6 +34,13 @@
       "width": 1536,
       "height": 1024,
       "seed": 83
+    },
+    {
+      "name": "gen-cappuccino",
+      "prompt": "Photograph looking straight down at a cappuccino in a plain white cup and saucer with a simple round milk foam top, a small teaspoon on the saucer, on a pale grey laminate counter with a paper napkin. Overhead shot, morning window light, gentle shadow. Natural, unstyled, real small-cafe photography. No people, no text, no logos, not an illustration.",
+      "width": 1024,
+      "height": 1024,
+      "seed": 31
     }
   ]
 }

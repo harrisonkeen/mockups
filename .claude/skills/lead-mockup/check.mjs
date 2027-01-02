@@ -7,7 +7,7 @@ const [url, out = '/tmp/mockup-check'] = process.argv.slice(2);
 if (!url) { console.error('usage: check.mjs <url> <output folder>'); process.exit(2); }
 mkdirSync(out, { recursive: true });
 const SIZES = [[320, 568], [360, 740], [390, 844], [430, 932], [768, 1024], [1366, 650], [1440, 900], [1920, 1080]];
-const errors = new Set(), heroImages = {};
+const errors = new Set(), heroImages = {}, colour = {};
 const browser = await chromium.launch();
 
 await Promise.all(SIZES.map(async ([w, h]) => {
@@ -140,6 +140,40 @@ await Promise.all(SIZES.map(async ([w, h]) => {
     }
   }
   if (w === 1440) {
+    // Colour: the main button's colour is the accent, and it belongs to things people can click.
+    Object.assign(colour, await page.evaluate(() => {
+      const rgb = (v) => { const m = v.match(/^rgba?\(([^)]+)\)/); const a = m?.[1].split(',').map(Number); return a && (a[3] ?? 1) > 0.5 ? a.slice(0, 3) : null; };
+      const back = (e) => rgb(getComputedStyle(e).backgroundColor);
+      const main = [...document.querySelectorAll('.hero a')].filter((a) => a.checkVisibility() && back(a))[0];
+      if (!main) return { accent: null, used: [] };
+      const accent = back(main), near = (c) => c && Math.hypot(...c.map((v, i) => v - accent[i])) < 48;
+      const used = [];
+      for (const e of document.body.querySelectorAll('*')) {
+        if (!e.checkVisibility() || e.closest('a,button,script,style')) continue;
+        const r = e.getBoundingClientRect(), c = getComputedStyle(e);
+        const words = [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+        const how = near(back(e)) && r.width * r.height > 900 ? 'background' : words && near(rgb(c.color)) ? 'text' : null;
+        if (how) used.push(`${how}: ${(e.textContent.trim().replace(/\s+/g, ' ') || e.className).slice(0, 28)}`);
+      }
+      return { accent: accent.join(','), used: [...new Set(used)] };
+    }));
+    if (!colour.accent) at('the hero has no solid button, so nothing stands out as the next step');
+    if (colour.used.length > 1) at(`button colour used on ${colour.used.length} things nobody can click: ${colour.used.slice(0, 5).join(' | ')}`);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const flat = await page.screenshot({ fullPage: true, style: 'img,picture,video{opacity:0!important}' }), real = await page.screenshot({ fullPage: true });
+    await page.emulateMedia({ reducedMotion: null });
+    const lab = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    await lab.setContent(`<body style="margin:0"><img id="r" style="width:100%;display:block;filter:blur(14px)" src="data:image/png;base64,${real.toString('base64')}">`);
+    await lab.screenshot({ path: `${out}/1440-squint.png`, fullPage: true }); // what the eye lands on first
+    colour.vivid = await lab.evaluate(async (src) => {
+      const i = new Image(); i.src = src; await i.decode();
+      const c = Object.assign(document.createElement('canvas'), { width: 360, height: Math.round(i.height / 4) }), g = c.getContext('2d');
+      g.drawImage(i, 0, 0, c.width, c.height);
+      const d = g.getImageData(0, 0, c.width, c.height).data; let n = 0;
+      for (let k = 0; k < d.length; k += 4) if (Math.max(d[k], d[k + 1], d[k + 2]) - Math.min(d[k], d[k + 1], d[k + 2]) > 110) n++;
+      return Math.round((400 * n) / d.length);
+    }, `data:image/png;base64,${flat.toString('base64')}`);
+    await lab.close();
     const head = await page.evaluate(() => ({
       noindex: !!document.querySelector('meta[name="robots"][content*="noindex"]'),
       concept: document.body.innerText.includes('Concept mockup by HK websites'),
@@ -166,5 +200,6 @@ for (const f of heroImages[390] ?? []) if (f.startsWith('gen-') && heroImages[14
 const list = new Map();
 for (const e of errors) { const [, w, m] = e.match(/^\[(\d+)px\] (.*)$/s); list.set(m, [...(list.get(m) ?? []), +w]); }
 console.log(list.size ? [...list].map(([m, ws]) => `ERROR ${m} [at ${ws.sort((x, y) => x - y).join(', ')}px]`).join('\n') : 'No errors found.');
+console.log(`\nColour: ${colour.vivid}% of the page is strong colour, not counting photos. Aim for about 10%, and explain anything over 20%.`);
 console.log(`\nNow open every screenshot in ${out}. The script cannot judge design or fake-looking images.`);
 process.exit(list.size ? 1 : 0);

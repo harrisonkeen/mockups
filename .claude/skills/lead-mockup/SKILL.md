@@ -121,7 +121,7 @@ Examples in the review files were written for one business. Don't reuse them as 
 
 **Start from their real look.** Before choosing a direction, write down the colours, lettering, materials, light and
 mood in their own photos, logo and signs. The direction exaggerates that. It doesn't replace it with a tasteful
-stock style. If their place is loud, the page is loud.
+stock style. If their place is loud, the page can be loud in one place per screen, not everywhere (see **Colour points the eye**).
 
 **Run `compare.mjs`** against every live mockup, once before you design (on the existing ones) and once on your finished page:
 ```bash
@@ -137,6 +137,17 @@ the right, in ruled rows; one big quote beside two small ones; a centred phone n
 
 **Copying their shop sign is a starting point, not a whole direction.** It gives you colours and lettering. The layout still needs its
 own idea, one that comes from what customers love about the place. If their sign is script, the lettering is script.
+
+**Colour points the eye (Harrison, 2027-01-02).** Lots of colour is fine. Colour with no purpose isn't. Before you write any CSS:
+1. For each screen, write down the **one thing** the visitor should look at first (a photo, a graphic, the button), then the second.
+2. Split the palette roughly 60-30-10: 60% a calm base, 30% structure (text, bands, cards), 10% accent.
+3. Keep one colour for the button and use it on **nothing that can't be clicked**: no headings, labels, day tiles, lines or footers. If
+   their sign colour fills large areas, the button gets a different colour of theirs, or a dark or white one that stands out against it.
+4. Their sign colour goes big **once**, normally in the hero. Below that it drops to small touches on a calm base, so photos stand out.
+5. Two strong colours never compete on one screen. If everything is bright, nothing is.
+
+Then open `1440-squint.png`, the blurred page `check.mjs` saves. On each screen the first thing you notice must be the thing you wrote
+down in step 1. If it's a heading bar, a tile or an empty band, turn that down. Put the list in the report under `Eye:`.
 
 **Name one signature idea** in a single sentence, something a visitor would describe to a friend. Show it in the
 hero and at least two other sections. If you can't name it, you don't have a direction yet.
@@ -317,7 +328,7 @@ It makes the site look unfinished and tells the owner you got something wrong. D
   scenery or objects in CSS/SVG (it reads as cheap). Small inline SVG icons (phone, pin, clock) are fine.
 - Readable type: body ≥ 16px at weight ≥ 400; no hairline or skinny condensed fonts for small text;
   pick a display face with enough weight. Two font families at most.
-- Full-strength accent colour only on things you can click.
+- The button colour goes only on things you can click (see **Colour points the eye**).
 - Motion: animate `transform` and `opacity` only. No `@property` tweens (they snap in Firefox), never
   animate a large blurred or masked layer, and big glows are `radial-gradient`s, not huge blurs.
   `prefers-reduced-motion: reduce` shows every finished state with no motion.
@@ -427,6 +438,7 @@ From round 2:
 - [ ] Signature idea written in one sentence and visible in three sections
 - [ ] `compare.mjs` on the **live** link prints "No measured match."
 - [ ] Top two things customers praise are above the halfway point, and every service customers confirm is stated plainly
+- [ ] `1440-squint.png` opened: on every screen the eye lands on the photo, graphic or button you chose
 - [ ] No generated image has a room, shop or street behind the subject
 - [ ] Compared with every live mockup: different in four of six, or all six in the same industry
 - [ ] All six image questions answered for every generated image, at full size
@@ -504,6 +516,7 @@ Check: no errors, all screenshots opened | code-only (why)
 Compare: no match, both pictures opened | <what matches and why it stays>
 Weakest: <six things you found, and the fix for each>
 Loved for: <top three, with the number of reviews for each>
+Eye: <for each section, what the visitor looks at first, checked against 1440-squint.png>
 Images: <n> theirs (sources) · <n> generated with <tool/model> | CSS only (no photos, no image tool)
 Prices: shown, from <source, date seen> | none published
 Built from: <source URLs, one per line>

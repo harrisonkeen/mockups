@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Website concept for Blossom Market. Not their official site.">
-<meta name="mockup-build" content="blossom-market-20270102055303">
+<meta name="mockup-build" content="blossom-market-20270102055430">
 <title>Blossom Market · website concept</title>
 <meta property="og:title" content="Blossom Market · website concept">
 <meta property="og:description" content="A family-run flower shop and corner store at 2091 Commercial Drive. Bouquets ready-made or made up for you, with delivery and phone orders.">
@@ -60,8 +60,8 @@
   /* Hero: the yellow sign, with the bouquet in the middle of it */
   .hero{position:relative;height:calc(var(--screen,100svh) - var(--nav-h));min-height:600px;max-height:1000px;background:var(--sign);
     display:grid;grid-template-rows:auto 1fr;padding-top:clamp(22px,3.4vw,44px)}
-  .hero h1{text-align:center;font-size:clamp(56px,8.6vw,132px);padding:0 var(--gut);animation:settle 1s cubic-bezier(.2,.8,.2,1) both}
-  .stage{position:relative;display:grid;grid-template-columns:1fr minmax(300px,34vw) 1fr;align-items:center;gap:clamp(20px,3vw,48px);padding:0 var(--gut);min-height:0}
+  .hero h1{text-align:center;font-size:clamp(50px,6.4vw,100px);padding:0 var(--gut);animation:settle 1s cubic-bezier(.2,.8,.2,1) both}
+  .stage{position:relative;display:grid;grid-template-columns:1fr minmax(320px,44vw) 1fr;align-items:center;gap:clamp(20px,3vw,48px);padding:0 var(--gut);min-height:0}
   .stage .left{justify-self:end;max-width:300px;text-align:right}
   .stage .left em{display:block;font-style:italic;font-weight:600;font-size:clamp(22px,2vw,28px);line-height:1.2;color:var(--leaf-dark)}
   .stage .left p{margin-top:12px;font-size:18px;color:var(--leaf-dark)}
@@ -84,16 +84,14 @@
 
   /* Bouquets: big photos, short words */
   .bouquets{padding:clamp(60px,8vw,110px) 0}
-  .bq{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(16px,2vw,28px);margin-top:clamp(28px,4vw,48px);align-items:start}
-  .bq .wide{grid-column:1 / span 7;grid-row:1 / span 2}
+  .bq{display:grid;grid-template-columns:7fr 5fr;gap:clamp(18px,3vw,44px);margin-top:clamp(28px,4vw,48px);align-items:start}
+  .bq .col{display:grid;gap:clamp(22px,3vw,34px)}
   .bq .wide img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:16px}
-  .bq .tall{grid-column:8 / span 5;grid-row:1 / span 3;margin-top:clamp(40px,6vw,90px)}
+  .bq .tall{margin-top:clamp(40px,6vw,90px)}
   .bq .tall img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:16px;box-shadow:0 26px 50px rgba(23,40,28,.16)}
-  .bq .words{grid-column:1 / span 6;grid-row:3;padding-top:8px}
   .bq .words ul{margin-top:18px;display:grid;gap:8px;font-size:18px}
   .bq .words li{padding-left:22px;position:relative}
   .bq .words li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--leaf)}
-  .bq blockquote{grid-column:1 / span 6;grid-row:4;margin-top:16px}
 
   /* Gerbera band */
   .band{position:relative;height:clamp(300px,38vw,520px)}
@@ -132,11 +130,8 @@
     .stage .left p{display:none}
   }
   @media (max-width:860px){
-    .bq{grid-template-columns:1fr 1fr}
-    .bq .wide{grid-column:1 / -1;grid-row:auto}
-    .bq .tall{grid-column:2;grid-row:auto;margin-top:0}
-    .bq .words{grid-column:1;grid-row:auto}
-    .bq blockquote{grid-column:1 / -1;grid-row:auto}
+    .bq{grid-template-columns:1fr}
+    .bq .tall{margin-top:0;max-width:420px}
     .family .grid,.visit .grid{grid-template-columns:1fr}
     .family .quotes blockquote:nth-child(2){margin-left:0}
     .plants .grid{grid-template-columns:1fr 1fr}
@@ -172,8 +167,6 @@
     .stage .left{padding-top:2px}
     .stage .left em{font-size:18px}
     .stage .right{padding:6px 12px 10px}
-    .bq{grid-template-columns:1fr}
-    .bq .tall,.bq .words{grid-column:1}
   }
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
@@ -238,8 +231,8 @@
   <div class="wrap">
     <h2 class="sign h2">Bouquets</h2>
     <div class="bq">
+      <div class="col">
       <div class="wide"><img src="assets/gen-custom.webp" width="1536" height="1024" loading="lazy" alt="A wrapped bouquet of pink roses and white lisianthus on a white table"></div>
-      <div class="tall"><img src="assets/gen-ready.webp" width="1024" height="1536" loading="lazy" alt="Three ready-made bouquets wrapped in kraft paper"></div>
       <div class="words">
         <p class="lede">Pick up a ready-made bouquet, make up your own, or ask them to make one up for you. They deliver, and take orders by phone.</p>
         <ul>
@@ -252,6 +245,8 @@
         <p>“Incredible service here and wonderful bouquets. They made me up something custom on Christmas Eve, which was very much appreciated!!”</p>
         <footer>Garnet Dirksen, Google review</footer>
       </blockquote>
+      </div>
+      <div class="tall"><img src="assets/gen-ready.webp" width="1024" height="1536" loading="lazy" alt="Three ready-made bouquets wrapped in kraft paper"></div>
     </div>
   </div>
 </section>
@@ -261,7 +256,7 @@
 <section class="family" id="family">
   <div class="wrap grid">
     <div>
-      <h2 class="sign h2">A family flower shop on the Drive</h2>
+      <h2 class="sign h2">Run by a family</h2>
       <p class="lede">Blossom Market is locally owned and run by a family. Reviews keep coming back to how kind and helpful they are, and how patient they are with first-timers choosing flowers.</p>
       <p class="rating">4.9 on Google from 79 reviews, as of January 2027</p>
     </div>

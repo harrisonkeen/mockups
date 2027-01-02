@@ -10,8 +10,8 @@ concept site, publish it at `https://harrisonkeen.github.io/mockups/<slug>/`, ch
 phone width, and report the link plus a draft first message. **Harrison reviews everything and
 sends the first message himself.**
 
-**Before every build, read `review-round-1.md` and `review-round-2.md` in this folder** (Harrison's reviews). Round 2
-wins over round 1, and its rules are already written into this file. Their examples were for one business each: never
+**Before every build, read `review-round-1.md`, `review-round-2.md` and `review-round-3.md` in this folder** (Harrison's
+reviews). The newest round wins, and the rules from rounds 2 and 3 are already written into this file. Their examples were for one business each: never
 reuse them as parts.
 
 ## Hard rules
@@ -22,7 +22,7 @@ reuse them as parts.
   like, follow, comment, DM or save while signed in. Reading is the whole interaction.
 - **Public info only, nothing invented.** No prices, awards, staff or owner names, "since 19xx",
   certifications, menu items, service areas or guarantees unless a public source shows them. If
-  something is unconfirmed, leave it out or use a marked placeholder. Never estimate a price.
+  something is unconfirmed, leave it out. Never estimate a price.
 - **Images: theirs first, then generated, never hotlinked** (see **Images**). Their own photos
   and logo are fine; photos posted by customers or anyone else are not. Never draw art yourself in
   CSS/SVG: it looks cheap.
@@ -76,6 +76,8 @@ template, or clearly years out of date.
   on basics (two different addresses, two different trades) and you can't resolve it.
 - It's a chain or franchise location (head office controls the website).
 - It already has a strong, modern, phone-friendly site (not a priority 1 or 2 lead).
+- **Scheduled runs only:** it has no Instagram, Facebook page or public email. Harrison can't send a link to a shop that only has
+  a phone number. List it in the report as `PHONE ONLY` and build it only when he asks.
 - A mockup for the same business already exists on any branch (see step 4's check). Report its link
   instead of building a second one.
 
@@ -93,12 +95,13 @@ Record, each with the source URL:
 |---|---|
 | Services / menu highlights | 4–8 items, in their own words where possible. |
 | Prices | Only where they publish them (menu, price list, listing, old site, a pinned post). Copy exactly, with the source and the date you saw it. Never estimate, average or round. |
-| Hours | Only from a listing or their own page. Conflicting sources → note both, show neither as fact. |
+| Hours | Only from a listing or their own page. Conflicting sources → use the business's own page or sign; if it has none, use Google's. Put the conflict in the lead's `gaps`, never on the page. Nothing found → write "Call for hours". |
 | Address or service area | Exactly as listed. Mobile/trade businesses: service area only. |
 | Phone, public email, socials | Business contact only, as publicly listed. Never a staff member's personal number. |
 | Tone | How they talk: casual, family, premium, technical, playful. Quote 2–3 of their own phrases. |
 | Brand colours | From signage, logo, old site CSS or a consistent social look. Give hex values and where you saw them. None visible → say so; the direction picks the palette. |
 | Review themes | 2 or 3 things customers repeatedly mention (e.g. "fast call-outs", "the sourdough", "kind with nervous kids"). Note rating + review count + date only if you saw them. |
+| What they're loved for | Read **at least 20 full reviews**, or all of them if there are fewer. Count what comes up, and write down the top three with the number of reviews for each. Note anything customers confirm that the listing doesn't say (delivery, phone orders, same-day visits). |
 | Review quotes | For each theme, one short review that says it well: the **exact** words as shown on the full review, the reviewer's name exactly as displayed, the platform, the review URL. Search snippets don't count (they're cut off and sometimes mixed up between reviews). |
 | Their photos | Best 8–15 images the business posted itself (site, own socials, owner listing photos), with URLs. Food: which dishes they show. |
 | Gaps | Everything you looked for and couldn't confirm. |
@@ -119,6 +122,21 @@ Examples in the review files were written for one business. Don't reuse them as 
 **Start from their real look.** Before choosing a direction, write down the colours, lettering, materials, light and
 mood in their own photos, logo and signs. The direction exaggerates that. It doesn't replace it with a tasteful
 stock style. If their place is loud, the page is loud.
+
+**Run `compare.mjs`** against every live mockup, once before you design (on the existing ones) and once on your finished page:
+```bash
+git fetch -q origin '+refs/heads/*:refs/remotes/origin/*'   # every live slug except yours:
+LIVE=$(for r in $(git for-each-ref --format='%(refname)' refs/remotes/origin/); do git ls-tree -d --name-only "$r"; done | grep -v '^\.' | sort -u | grep -vx "<slug>")
+node .claude/skills/lead-mockup/compare.mjs /tmp/<slug>-compare "<your page's url>" $LIVE
+```
+It saves two side-by-side pictures and prints an ERROR for a hero, review layout or heading font that is already taken. Open both
+pictures. **Build a batch one at a time**, and compare each page with the ones before it. Parallel builds can't see each other.
+
+**Used up, don't build these again:** name and two buttons on the left with a photo on the right; a big word on the left with its quote on
+the right, in ruled rows; one big quote beside two small ones; a centred phone number with two buttons under it.
+
+**Copying their shop sign is a starting point, not a whole direction.** It gives you colours and lettering. The layout still needs its
+own idea, one that comes from what customers love about the place. If their sign is script, the lettering is script.
 
 **Name one signature idea** in a single sentence, something a visitor would describe to a friend. Show it in the
 hero and at least two other sections. If you can't name it, you don't have a direction yet.
@@ -194,6 +212,10 @@ between can be reordered, merged or split. Lead with the strongest real material
 goes straight to food, a shop with a lifetime warranty puts that second. Hours, address and contact can be one
 section. Keep headings plain.
 
+**Sell what customers praise.** The top two things from *What they're loved for* each get their own space above the halfway point
+of the page. What the business is named for comes before its extras: a hair salon shows hair before waxing. If customers confirm a
+service, state it plainly ("They deliver, and take orders by phone"), never "call and ask about it".
+
 What each part needs (the numbers are for reference, not an order; say what a section is: no wordplay headings, no
 subtitles under headings):
 
@@ -254,6 +276,10 @@ sections. Work in this order:
    - **Other businesses:** their kind of work and setting (a finished bathroom for a plumber, a
      styled chair and mirror for a salon, a planted garden bed for a landscaper), plus close-up
      materials and textures in the direction's style.
+   - **Backgrounds count.** A blurred shop, window, shelf, market stall or wooden room behind the subject is an invented room. Write
+     "plain wall" or "plain surface, nothing behind" in the prompt, and re-roll if a place shows up.
+   - **At least one image shows the result the customer pays for** (the finished haircut from behind, the finished bouquet), not only
+     tools and textures. If no tool gets it right, use type and colour.
    - Never: their storefront or signage presented as real, faces posing as their staff or customers,
      text, logos or watermarks inside an image.
    - Wide images for desktop; phone backgrounds get their own tall (9:16) generation, never a crop.
@@ -267,8 +293,8 @@ gets a second line: `Some photos are AI-generated samples, to be replaced with y
 The report lists every image with its source URL or the tool and prompt used.
 
 **Placeholders.** Where a photo would go, use a styled block (gradient or pattern in the palette)
-with a small visible label: `Photo placeholder: storefront`. Text you couldn't confirm (e.g. hours)
-gets a dashed-outline note: `Hours to confirm`. Keep placeholders few and deliberate.
+with a small visible label: `Photo placeholder: storefront`. Keep them few and deliberate. **Never put "to confirm" on the page.**
+It makes the site look unfinished and tells the owner you got something wrong. Doubts go in the lead's `gaps`.
 
 **Craft rules (how HK websites sites are built):**
 
@@ -276,7 +302,13 @@ gets a dashed-outline note: `Hours to confirm`. Keep placeholders few and delibe
   every section or two; no two same-colour sections touching.
 - No hairline or thin italic display fonts. No text under 14px, and body text stays 16px or more. Text contrast is at
   least 4.5:1, or 3:1 for text over 24px. Use lining numerals for phones, prices and hours.
-- A fact (year founded, accreditation, rating) appears once, twice at most.
+- A fact (year founded, accreditation, rating) appears once, twice at most. The phone number is written at most four times,
+  including the menu. Hero and contact get the buttons; sections between them get one button at most.
+- No small label above a heading (`ALSO IN THE WINDOW`, `MADE FOR YOU`). The heading says it. No coloured bar down the side of a quote.
+- Nothing looks like a button unless it is one: no solid accent-colour tiles for days, no outlined boxes for a list of goods.
+- Don't pad. If a line under an item only repeats its name ("Colour: ask about colour when you call"), delete it. Water and pop
+  aren't menu highlights.
+- Large type with a tight line height needs room for the tails of g, y and f. Never put `overflow:hidden` on it.
 - No 01/02/03 numbering unless the order matters. No outlined numbers.
 - No live "Open now" line. Show the hours. Write nothing that expires, such as "this year" or "2026 marks".
 - Scroll reveals never hide content from a visitor whose script fails, and never delay text by more than 0.6s.
@@ -336,16 +368,18 @@ npm i --no-save playwright@1 >/dev/null 2>&1 && npx playwright install chromium 
 node .claude/skills/lead-mockup/check.mjs "$URL?v=$(date +%s)" /tmp/<slug>-live
 ```
 
-`check.mjs` opens the page at 320, 360, 390, 430, 768 and 1440 px, scrolls it, uses the phone menu, prints every ERROR and
+`check.mjs` opens the page at 320, 360, 390, 430, 768, 1366, 1440 and 1920 px, scrolls it, uses the phone menu, prints every ERROR and
 saves a first-screen and full-page screenshot of each size. **An ERROR means the mockup isn't done.** No errors isn't
 enough either: **open every screenshot and look.** Fix, push, re-verify until clean.
 
 **Review it as someone else.** Take a break from the code and look only at the screenshots. Write the three weakest things on
 the page and fix them. Then repeat once. If you can't find three, you aren't looking hard enough.
+Put all six weaknesses, and what you changed for each, in the report under `Weakest:`. A report without them isn't done, and the
+fixes must show up as a new `mockup-build` after the first live one.
 Then label the mockup:
 - **READY**: no ERRORs, every checklist box passed, and the hero is their real photo, a type hero, or a generated close-up
-  that passed all four image questions.
-- **NEEDS HARRISON**: say exactly what he has to decide, in one line.
+  that passed all six image questions.
+- **NEEDS HARRISON**: also used whenever the only contact is a phone number, or a fact on the page is in doubt. Say exactly what he has to decide, in one line.
 
 Never report a mockup without one of these labels. If research turns up neither good photos nor a strong signature
 idea, skip the lead. A weak mockup costs more than a skipped one.
@@ -386,13 +420,16 @@ Every box must pass before you report a mockup as done:
 From round 2:
 
 - [ ] `check.mjs` prints "No errors found." on the **live** link
-- [ ] Every screenshot opened: first screen and full page at 320, 360, 390, 430, 768 and 1440, plus the open phone menu
+- [ ] Every screenshot opened: first screen and full page at every width `check.mjs` saves, plus the open phone menu
 - [ ] No blank areas, covered text, cut-off words or awkward line breaks in any of them
 - [ ] Hero: their real photo, a type hero, or a generated close-up. The name doesn't cover the subject
 - [ ] The owner would recognise their own place in three seconds
 - [ ] Signature idea written in one sentence and visible in three sections
+- [ ] `compare.mjs` on the **live** link prints "No measured match."
+- [ ] Top two things customers praise are above the halfway point, and every service customers confirm is stated plainly
+- [ ] No generated image has a room, shop or street behind the subject
 - [ ] Compared with every live mockup: different in four of six, or all six in the same industry
-- [ ] All four image questions answered for every generated image, at full size
+- [ ] All six image questions answered for every generated image, at full size
 - [ ] Every photo of a menu or sign zoomed into, and its items and prices used or explained
 - [ ] Every fact has a source, conflicts are listed, nothing on the page will expire
 - [ ] No thin display type, contrast is at least 4.5:1, each fact appears once or twice
@@ -464,6 +501,9 @@ Leads tab: sent | failed (<the error>)
 Priority: 1 (no website) | 2 (weak site: <why weak>)
 Direction: <name>. <Sentence one.> <Sentence two.>
 Check: no errors, all screenshots opened | code-only (why)
+Compare: no match, both pictures opened | <what matches and why it stays>
+Weakest: <six things you found, and the fix for each>
+Loved for: <top three, with the number of reviews for each>
 Images: <n> theirs (sources) · <n> generated with <tool/model> | CSS only (no photos, no image tool)
 Prices: shown, from <source, date seen> | none published
 Built from: <source URLs, one per line>
@@ -483,7 +523,13 @@ Skipped leads: `SKIPPED <Business>: <reason>. Found: <what you did find>.`
   exclamation mark, no emojis, no hype words ("stunning", "elevate", "game-changer").
 - Who he is: Harrison, makes websites for small businesses (add "in Vancouver" only for a Greater
   Vancouver lead). Say it was built from their public listing and reviews and is easy to change.
-- No price, no deadline, no pressure. Say "website" and "link" (or "URL"), never "domain".
+- **One detail only they would recognise**, from their reviews or their place ("a few of your reviews mention the salted cod").
+  If the message still works with another business's name in it, rewrite it.
+- The sentence after the link starts on a new line.
+- **Phone-only leads:** label `needs`, with `need` = "Phone only: walk in or call." A shop phone is usually a landline, so a text may
+  never arrive. Write the message so it can be texted or emailed after he has talked to them: "Hi, it's Harrison, here's the
+  website idea I mentioned: <link>".
+- No price, no quote, no deadline, no pressure. Say "website" and "link" (or "URL"), never "domain".
 - Priority 2 leads: never knock their current site; say it's a fresh take.
 - Address the business, or the owner only if a public source names them as the owner.
 - Ends with an easy question or "feel free to ask".
@@ -515,4 +561,5 @@ those. Once no branch has it, the next deploy removes the page.
 | Same template look for every lead | Re-read step 3; one committed direction per business |
 | Reporting "live" from the push alone | Wait for the build stamp, then the phone check |
 | Notes or sources committed to the public repo | Report only |
+| Anything about another lead in this lead's card | One card, one business |
 | Draft message buries the link | Link in the first sentence |

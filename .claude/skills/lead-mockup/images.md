@@ -87,7 +87,10 @@ Open each image at full size and answer in writing:
 3. **Is any part malformed?** Panel gaps, handles, fuel doors, fingers, cutlery, lettering of any size.
 4. **Does it show what the text beside it says?** A photo for "estimates" needs visible damage.
 
-One "no" means re-roll. After two failed re-rolls, change the subject.
+5. **Is anything behind the subject?** A room, window, shelf, stall or street that isn't theirs is a "no".
+6. **Shown small, does it look like something else?** Shrink it to 300 px. Hair that looks like a broom is a "no".
+
+Write the six answers for every image in the report, one line per image. One "no" means re-roll. After two failed re-rolls, change the subject.
 
 Then convert: WebP, quality 85–90, metadata stripped, saved under `<slug>/assets/gen-*.webp`.
 Keep the JPEGs in /tmp and out of the repo.

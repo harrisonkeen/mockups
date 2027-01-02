@@ -1,0 +1,39 @@
+{
+  "images": [
+    {
+      "name": "gen-hero",
+      "prompt": "Photograph of five Portuguese pasteis de nata, custard tarts with blistered caramelised dark-brown spots on smooth yellow custard and flaky layered golden pastry cases, on a plain white paper doily on a plain pale grey counter. Close-up 100mm at a low 25 degree angle, tarts grouped in the lower right of the frame, soft daylight, a plain flat pale mint green painted wall behind, softly out of focus, nothing else behind, empty calm space on the left and top. Natural, unstyled, real photography, shallow depth of field. No people, no text, no labels, no logos, no signage, no price tags, not an illustration.",
+      "width": 2048,
+      "height": 1152,
+      "seed": 11
+    },
+    {
+      "name": "gen-hero-tall",
+      "prompt": "Photograph of three Portuguese pasteis de nata on a plain white paper doily on a plain pale grey counter, flaky golden pastry cups filled with smooth yellow egg custard with dark caramelised blister spots. Tarts in the bottom third of a tall frame, seen from slightly above, 50mm, soft daylight, a plain flat pale mint green painted wall filling the top two thirds, softly out of focus, nothing else behind. Natural, unstyled, real photography, shallow depth of field. No people, no text, no labels, no logos, no signage, no price tags, not an illustration.",
+      "width": 1152,
+      "height": 2048,
+      "seed": 17
+    },
+    {
+      "name": "gen-bacalhau",
+      "prompt": "Close-up photograph of Portuguese dried salt cod, bacalhau: four thick flat rectangular pieces of split dried cod fillet, stiff and off-white, with a crust of coarse white salt crystals, a thin silver-grey skin edge on one side, no heads, no tails, no fins, stacked loosely on plain brown butcher paper on a plain white table, plain white wall behind, nothing else in frame. 45 degree angle, 85mm, soft daylight. Natural, unstyled, real photography, shallow depth of field. No people, no text, no labels, no logos, no signage, no price tags, not an illustration.",
+      "width": 1536,
+      "height": 1024,
+      "seed": 61
+    },
+    {
+      "name": "gen-arrozdoce",
+      "prompt": "Photograph of Portuguese arroz doce, creamy rice pudding, in one shallow plain white oval ceramic dish, pale golden creamy rice with a neat criss-cross lattice of ground cinnamon dusted on top, on a plain pale grey counter, a plain flat pale mint green wall behind, out of focus, nothing else behind. 45 degree angle, 60mm, soft daylight. Natural, unstyled, real photography, shallow depth of field. No people, no text, no labels, no logos, no signage, no price tags, not an illustration.",
+      "width": 1536,
+      "height": 1024,
+      "seed": 71
+    },
+    {
+      "name": "gen-chourico",
+      "prompt": "Photograph of Portuguese chourico: two whole cured smoked pork sausages, deep brick red, firm, slightly wrinkled dry casing, each bent into a U shape and tied with thin white butcher's string, plus a few thick round slices showing coarse red meat with small white fat pieces, on plain brown butcher paper on a plain white table, plain white wall behind, nothing else in frame. Uncooked, not grilled. Overhead at 60 degrees, 85mm, soft daylight. Natural, unstyled, real photography, shallow depth of field. No people, no text, no labels, no logos, no signage, no price tags, not an illustration.",
+      "width": 1536,
+      "height": 1024,
+      "seed": 81
+    }
+  ]
+}

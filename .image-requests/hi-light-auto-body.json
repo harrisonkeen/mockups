@@ -9,9 +9,9 @@
     },
     {
       "name": "gen-hero-b",
-      "width": 2048,
-      "height": 1152,
-      "seed": 1234,
+      "width": 1920,
+      "height": 1088,
+      "seed": 55,
       "prompt": "Wide photograph of the front half of a freshly repainted dark navy blue car inside a spray booth, framed from the front door to the headlight: front fender, front wheel, side mirror and the corner of the hood, the glossy clearcoat reflecting long white light tubes as sharp parallel lines that sweep along the body, dark grey walls, soft haze, the car fills the right half of the frame and the left half is dark empty booth wall. 50mm lens, cool light, crisp reflections. Automotive refinishing photography. No people, no text, no badges, no license plate, not an illustration."
     },
     {
@@ -51,8 +51,8 @@
     },
     {
       "name": "gen-hero-c",
-      "width": 2048,
-      "height": 1152,
+      "width": 1536,
+      "height": 864,
       "seed": 77,
       "prompt": "Wide photograph of the front half of a freshly repainted dark navy blue car inside a spray booth, framed from the front door to the headlight: front fender, front wheel, side mirror and the corner of the hood, the glossy clearcoat reflecting long white light tubes as sharp parallel lines that sweep along the body, dark grey walls, soft haze, the car fills the right half of the frame and the left half is dark empty booth wall. 50mm lens, cool light, crisp reflections. Automotive refinishing photography. No people, no text, no badges, no license plate, not an illustration."
     },

@@ -2,10 +2,10 @@
   "images": [
     {
       "name": "gen-hero",
-      "prompt": "Photograph of five Portuguese pasteis de nata, custard tarts with blistered caramelised dark-brown spots on smooth yellow custard and flaky layered golden pastry cases, on a plain white paper doily on a plain pale grey counter. Close-up 100mm at a low 25 degree angle, tarts grouped in the lower right of the frame, soft daylight, a plain flat pale mint green painted wall behind, softly out of focus, nothing else behind, empty calm space on the left and top. Natural, unstyled, real photography, shallow depth of field. No people, no text, no labels, no logos, no signage, no price tags, not an illustration.",
+      "prompt": "Photograph of five Portuguese pasteis de nata on a plain white paper doily on a plain pale grey counter. Each tart is a shallow, thin, crisp golden puff pastry shell only slightly taller than its filling, filled to the rim with glossy deep-yellow egg custard whose top is blistered with dark brown caramelised spots. Close-up 100mm at a low 25 degree angle, the tarts grouped in the lower right third of a wide frame, soft daylight, a plain flat pale mint green painted wall behind, softly out of focus, nothing else behind, calm empty space on the left. Natural, unstyled, real photography, shallow depth of field. No people, no text, no labels, no logos, no signage, no price tags, not an illustration.",
       "width": 2048,
       "height": 1152,
-      "seed": 11
+      "seed": 23
     },
     {
       "name": "gen-hero-tall",
@@ -16,24 +16,24 @@
     },
     {
       "name": "gen-bacalhau",
-      "prompt": "Close-up photograph of Portuguese dried salt cod, bacalhau: four thick flat rectangular pieces of split dried cod fillet, stiff and off-white, with a crust of coarse white salt crystals, a thin silver-grey skin edge on one side, no heads, no tails, no fins, stacked loosely on plain brown butcher paper on a plain white table, plain white wall behind, nothing else in frame. 45 degree angle, 85mm, soft daylight. Natural, unstyled, real photography, shallow depth of field. No people, no text, no labels, no logos, no signage, no price tags, not an illustration.",
+      "prompt": "Close-up photograph of Portuguese bacalhau, dried salted cod as sold in Portuguese grocery shops: thick, dry, stiff pieces of split cod fillet, ivory to pale yellowish colour, visibly fibrous with flaky layered flesh, dusted with coarse salt crystals, one edge showing dark grey-brown dried skin, no head, no tail, stacked on plain brown butcher paper on a plain white table, plain white wall behind, nothing else in frame. 45 degree angle, 85mm, soft daylight. Natural, unstyled, real photography, shallow depth of field. No people, no text, no labels, no logos, no signage, no price tags, not an illustration.",
       "width": 1536,
       "height": 1024,
-      "seed": 61
+      "seed": 62
     },
     {
       "name": "gen-arrozdoce",
-      "prompt": "Photograph of Portuguese arroz doce, creamy rice pudding, in one shallow plain white oval ceramic dish, pale golden creamy rice with a neat criss-cross lattice of ground cinnamon dusted on top, on a plain pale grey counter, a plain flat pale mint green wall behind, out of focus, nothing else behind. 45 degree angle, 60mm, soft daylight. Natural, unstyled, real photography, shallow depth of field. No people, no text, no labels, no logos, no signage, no price tags, not an illustration.",
+      "prompt": "Photograph of Portuguese arroz doce, rice pudding, in one shallow plain white oval ceramic dish: very creamy, soft and glossy, pale egg-yellow custardy rice pudding with a smooth surface, a neat criss-cross lattice of ground cinnamon dusted on top, on a plain pale grey counter, a plain flat pale mint green wall behind, out of focus, nothing else behind. 45 degree angle, 60mm, soft daylight. Natural, unstyled, real photography, shallow depth of field. No people, no text, no labels, no logos, no signage, no price tags, not an illustration.",
       "width": 1536,
       "height": 1024,
-      "seed": 71
+      "seed": 72
     },
     {
       "name": "gen-chourico",
-      "prompt": "Photograph of Portuguese chourico: two whole cured smoked pork sausages, deep brick red, firm, slightly wrinkled dry casing, each bent into a U shape and tied with thin white butcher's string, plus a few thick round slices showing coarse red meat with small white fat pieces, on plain brown butcher paper on a plain white table, plain white wall behind, nothing else in frame. Uncooked, not grilled. Overhead at 60 degrees, 85mm, soft daylight. Natural, unstyled, real photography, shallow depth of field. No people, no text, no labels, no logos, no signage, no price tags, not an illustration.",
+      "prompt": "Photograph of Portuguese chourico, smoked paprika pork sausage: one whole sausage bent into a horseshoe and tied with thin white string, bright orange-red from paprika, glossy slightly wrinkled casing, and a few thick slices showing coarse orange-red meat with pale pink fat pieces, on a small plain wooden cutting board on a plain white table, plain white wall behind, nothing else in frame. Uncooked. 45 degrees, 85mm, soft daylight. Natural, unstyled, real photography, shallow depth of field. No people, no text, no labels, no logos, no signage, no price tags, not an illustration.",
       "width": 1536,
       "height": 1024,
-      "seed": 81
+      "seed": 83
     }
   ]
 }

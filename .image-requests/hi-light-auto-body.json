@@ -4,8 +4,9 @@
       "name": "gen-hero",
       "width": 2048,
       "height": 1152,
-      "seed": 29,
-      "prompt": "Wide photograph of the front half of a freshly repainted dark navy blue car inside a spray booth, framed from the front door to the headlight: front fender, front wheel, side mirror and the corner of the hood, the glossy clearcoat reflecting long white light tubes as sharp parallel lines that sweep along the body, dark grey walls, soft haze, the car fills the right half of the frame and the left half is dark empty booth wall. 50mm lens, cool light, crisp reflections. Automotive refinishing photography. No people, no text, no badges, no license plate, not an illustration."
+      "seed": 77,
+      "prompt": "Wide photograph of the front half of a freshly repainted dark navy blue car inside a spray booth, framed from the front door to the headlight: front fender, front wheel, side mirror and the corner of the hood, the glossy clearcoat reflecting long white light tubes as sharp parallel lines that sweep along the body, dark grey walls, soft haze, the car fills the right half of the frame and the left half is dark empty booth wall. 50mm lens, cool light, crisp reflections. Automotive refinishing photography. No people, no text, no badges, no license plate, not an illustration.",
+      "model": "klein-9b"
     },
     {
       "name": "gen-hero-b",

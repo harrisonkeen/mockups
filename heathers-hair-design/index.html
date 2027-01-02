@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Website concept for Heather's Hair Design. Not their official site.">
+<meta name="mockup-build" content="heathers-hair-design-20270102041436">
+<title>Heather's Hair Design · website concept</title>
+<meta property="og:title" content="Heather's Hair Design · website concept">
+<meta property="og:description" content="Haircuts, colour, threading and waxing for men and women on Commercial Drive. Walk-ins welcome.">
+<meta property="og:image" content="https://harrisonkeen.github.io/mockups/heathers-hair-design/assets/og.jpg">
+<link rel="icon" href="assets/icon.png">
+<script>
+  (() => { if (!matchMedia('(pointer: coarse)').matches) return;
+    const r = document.documentElement; let w = 0;
+    const pin = () => { if (innerWidth === w) return; w = innerWidth; r.style.setProperty('--screen', innerHeight + 'px'); };
+    pin(); addEventListener('resize', pin); })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Righteous&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --nav-h:64px;
+    --night:#150c0c; --night-2:#1f1110; --brick:#6e211d; --wall:#e3e9f0; --paper:#fbfaf8;
+    --ink:#1c1a22; --muted:#4a4b57; --cta:#c4202b; --cta-hi:#a9161f;
+    --neon:#ff5a5a; --neon-core:#ffe3df; --tube:#8d96ff; --tube-core:#eceeff;
+    --display:'Righteous', 'Figtree', system-ui, sans-serif;
+    --body:'Figtree', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{overflow-x:clip}
+  html{scroll-behavior:smooth; scroll-padding-top:var(--nav-h)}
+  body{margin:0; font-family:var(--body); font-size:17px; line-height:1.6; color:var(--ink); background:var(--paper); -webkit-font-smoothing:antialiased}
+  img{display:block; max-width:100%; height:auto}
+  a{color:inherit}
+  .wrap{width:min(1180px, 100% - 48px); margin-inline:auto}
+  .num{font-variant-numeric:lining-nums tabular-nums}
+  h2{font-family:var(--display); font-weight:400; font-size:clamp(34px, 5vw, 56px); line-height:1.05; margin:0 0 24px; letter-spacing:.01em}
+
+  /* lit neon text: light core, red halo (text-shadow, not blurred layers) */
+  .neon{color:var(--neon-core); text-shadow:0 0 2px #fff, 0 0 7px var(--neon), 0 0 16px var(--neon), 0 0 26px rgba(255,60,60,.5)}
+  .tube{color:var(--tube-core); text-shadow:0 0 2px #fff, 0 0 8px var(--tube), 0 0 20px var(--tube), 0 0 36px rgba(110,120,255,.5)}
+
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:48px; padding:12px 24px; border-radius:999px; font-weight:800; font-size:17px; text-decoration:none; transition:transform .2s, background-color .2s}
+  .btn svg{width:20px; height:20px; flex:none}
+  .btn-red{background:var(--cta); color:#fff}
+  .btn-red:hover{background:var(--cta-hi); transform:translateY(-1px)}
+  .btn-line{border:2px solid currentColor; color:#fff}
+  .btn-line.dark{color:var(--ink)}
+  .btn-line:hover{transform:translateY(-1px)}
+
+  /* ---------- nav ---------- */
+  nav[aria-label="Main"]{position:sticky; top:0; z-index:50; height:var(--nav-h); background:#1a0f0e; border-bottom:1px solid rgba(255,90,90,.25)}
+  nav .bar{height:100%; display:flex; align-items:center; gap:16px}
+  nav .brand{min-width:0; min-height:44px; display:flex; align-items:center; font-family:var(--display); font-size:24px; text-decoration:none; white-space:nowrap; padding:4px 6px; margin-left:-6px}
+  nav .brand .full{display:inline} nav .brand .short{display:none}
+  nav .links{margin-left:auto; display:flex; align-items:center; gap:26px}
+  nav .links a{color:#f3e9e7; text-decoration:none; font-weight:600; font-size:16px}
+  nav .links a:hover{color:#fff; text-decoration:underline; text-underline-offset:5px}
+  nav .links .btn{margin-left:6px; min-height:44px; padding:8px 20px; font-size:16px}
+  .nav-call,.nav-menu{display:none}
+  #menu-panel{display:none}
+
+  @media (max-width:860px){
+    :root{--nav-h:60px}
+    nav .links{display:none}
+    nav .brand{font-size:22px}
+    nav .brand .full{display:none} nav .brand .short{display:inline}
+    .nav-call{display:inline-flex; flex:none; margin-left:auto; width:44px; height:44px; border-radius:50%; background:var(--cta); color:#fff; align-items:center; justify-content:center}
+    .nav-call svg{width:20px; height:20px}
+    .nav-menu{display:inline-flex; flex:none; height:44px; min-width:76px; padding:0 16px; border-radius:999px; border:2px solid rgba(255,255,255,.7); background:transparent; color:#fff; font:800 16px var(--body); align-items:center; justify-content:center; cursor:pointer}
+    #menu-panel{position:fixed; left:0; right:0; top:var(--nav-h); z-index:49; background:var(--night); border-bottom:2px solid var(--neon); padding:8px 24px 20px; box-shadow:0 20px 40px rgba(0,0,0,.4)}
+    #menu-panel.open{display:block}
+    #menu-panel a{display:flex; align-items:center; min-height:52px; border-bottom:1px solid rgba(255,255,255,.12); color:#fff; font-weight:800; font-size:19px; text-decoration:none}
+    #menu-panel a:last-child{border-bottom:0; margin-top:14px; justify-content:center; background:var(--cta); border-radius:999px}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{position:relative; isolation:isolate; height:calc(var(--screen, 100svh) - var(--nav-h)); min-height:520px; max-height:980px; background:
+      radial-gradient(60% 55% at 50% 42%, rgba(255,70,60,.26), transparent 70%),
+      radial-gradient(40% 35% at 50% 75%, rgba(120,130,255,.16), transparent 70%),
+      linear-gradient(180deg, #1c0f0e, var(--night) 70%);
+    color:#fff; display:grid; place-items:center; text-align:center; overflow:hidden}
+  /* their diamond window grille, as a pattern */
+  .lattice{position:absolute; inset:-10%; z-index:-1; opacity:.2;
+    background:
+      repeating-linear-gradient(45deg, transparent 0 46px, rgba(235,232,228,.9) 46px 49px),
+      repeating-linear-gradient(-45deg, transparent 0 46px, rgba(235,232,228,.9) 46px 49px)}
+  .hero::after{content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(75% 70% at 50% 45%, transparent 40%, rgba(12,6,6,.85) 100%)}
+  .hero .inner{padding:24px 20px 28px; width:100%}
+  .hero h1{margin:0; font-family:var(--display); font-weight:400; line-height:.95; font-size:clamp(50px, 9vw, 128px); display:flex; justify-content:center; align-items:flex-end; gap:.26em; flex-wrap:nowrap; white-space:nowrap}
+  .hero h1 span{display:inline-block}
+  .hero h1 .w1{transform:translateY(.16em) rotate(-9deg)}
+  .hero h1 .w2{transform:translateY(-.08em)}
+  .hero h1 .w3{transform:translateY(.16em) rotate(9deg)}
+  .hero .mw{margin:.75em 0 0; font-family:var(--display); font-size:clamp(26px, 4vw, 48px); letter-spacing:.14em; line-height:1}
+  .hero .amp{font-family:var(--body); font-weight:800}
+  .hero .lede{margin:26px auto 0; max-width:40em; font-size:clamp(17px, 1.6vw, 20px); color:#f1e6e4}
+  .hero .ctas{margin-top:26px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap}
+  /* switch-on: the tubes flicker from dim to lit (opacity only) */
+  .flick{animation:flick 1.3s steps(1,end) both}
+  .w2.flick{animation-delay:.12s} .w3.flick{animation-delay:.24s} .mw.flick{animation-delay:.45s}
+  @keyframes flick{0%{opacity:.35}8%{opacity:1}12%{opacity:.4}20%{opacity:1}26%{opacity:.5}34%,100%{opacity:1}}
+  .hum{animation:hum 6s 2s ease-in-out infinite}
+  @keyframes hum{0%,100%{opacity:1}48%{opacity:.93}50%{opacity:.82}52%{opacity:1}}
+
+  @media (max-width:640px){
+    .hero{min-height:420px}
+    .hero h1{flex-direction:column; align-items:center; gap:.1em; line-height:1; font-size:clamp(48px, 16vw, 76px)}
+    .hero h1 .w1{transform:rotate(-5deg)}
+    .hero h1 .w2,.hero h1 .w3{transform:none}
+    .hero h1 .pair{display:flex; gap:.28em}
+    .hero .mw{margin-top:.5em; font-size:24px}
+    .hero .lede{margin-top:16px; font-size:16px; max-width:22em}
+    .hero .ctas{margin-top:18px}
+    .hero .ctas .btn-line{display:none}
+    .lattice{background:
+      repeating-linear-gradient(45deg, transparent 0 32px, rgba(235,232,228,.9) 32px 34px),
+      repeating-linear-gradient(-45deg, transparent 0 32px, rgba(235,232,228,.9) 32px 34px)}
+  }
+  @media (max-width:640px) and (max-height:600px){
+    .hero h1{font-size:46px} .hero .mw{font-size:20px; margin-top:.4em} .hero .lede{font-size:16px; margin-top:10px; line-height:1.45} .hero .ctas{margin-top:12px}
+  }
+  .hero h1 .pair{display:contents}
+  @media (max-width:640px){ .hero h1 .pair{display:flex} }
+
+  /* ---------- hours ---------- */
+  .hours{background:var(--wall); padding:0 0 88px}
+  .hours .grid{display:grid; grid-template-columns:1.05fr 1fr; gap:56px; align-items:end}
+  .board{position:relative; margin-top:-70px; background:var(--night-2); color:#fff; border-radius:22px; padding:34px 36px 30px; box-shadow:0 30px 60px -20px rgba(30,10,10,.5); overflow:hidden; isolation:isolate}
+  .board::before{content:""; position:absolute; inset:0; z-index:-1; opacity:.08;
+    background:repeating-linear-gradient(45deg, transparent 0 30px, #fff 30px 32px), repeating-linear-gradient(-45deg, transparent 0 30px, #fff 30px 32px)}
+  .board h2{font-size:clamp(30px,3.4vw,42px); margin-bottom:18px}
+  .board table{width:100%; border-collapse:collapse; font-size:19px}
+  .board th{text-align:left; font-weight:600; color:#efe3e1; padding:14px 0; border-top:1px solid rgba(255,255,255,.16)}
+  .board td{text-align:right; font-family:var(--display); font-size:clamp(22px,2.4vw,28px); padding:14px 0; border-top:1px solid rgba(255,255,255,.16); white-space:nowrap}
+  .board .note{margin:18px 0 0; color:#efe3e1; font-size:17px}
+  .where{padding-top:64px}
+  .where .label{margin:0 0 6px; font-weight:800; color:var(--brick); font-size:15px; letter-spacing:.08em; text-transform:uppercase}
+  .where address{font-style:normal; font-family:var(--display); font-size:clamp(26px,3vw,36px); line-height:1.15; margin:0 0 14px}
+  .where p{margin:0 0 22px; color:var(--muted); max-width:30em}
+  .where .ctas{display:flex; gap:12px; flex-wrap:wrap}
+
+  /* ---------- window band ---------- */
+  .window{position:relative; isolation:isolate; color:#fff; padding:96px 0 104px; overflow:hidden}
+  .window .bg{position:absolute; inset:0; z-index:-2; width:100%; height:100%; object-fit:cover}
+  .window::before{content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg, rgba(18,8,8,.9) 0%, rgba(18,8,8,.72) 55%, rgba(18,8,8,.55) 100%)}
+  .window .kicker{margin:0 0 10px; font-weight:800; font-size:15px; letter-spacing:.1em; text-transform:uppercase; color:#ffd2cc}
+  .window h2{max-width:13em}
+  .window ul{list-style:none; margin:34px 0 0; padding:0; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:0 48px; max-width:900px}
+  .window li{font-weight:800; text-transform:uppercase; letter-spacing:.03em; font-size:clamp(26px, 3.6vw, 46px); line-height:1.1; padding:18px 0; border-bottom:2px solid rgba(255,255,255,.22)}
+  .window .small{margin:26px 0 0; color:#f2e6e4; max-width:36em}
+
+  /* ---------- hair services ---------- */
+  .hair{background:var(--paper); padding:110px 0 100px}
+  .hair .grid{display:grid; grid-template-columns:.95fr 1.05fr; gap:64px; align-items:center}
+  .hair figure{margin:0; position:relative}
+  .hair figure img{width:100%; aspect-ratio:1/1; object-fit:cover; object-position:42% 50%; border-radius:22px 22px 140px 22px; box-shadow:0 30px 60px -28px rgba(40,20,20,.45)}
+  .hair figure figcaption{position:absolute; left:-18px; bottom:32px; background:var(--night); color:#fff; font-weight:600; font-size:15px; padding:10px 16px; border-radius:10px}
+  .hair .intro{color:var(--muted); margin:0 0 20px; max-width:32em}
+  .svc{list-style:none; margin:0; padding:0}
+  .svc li{display:grid; grid-template-columns:auto 1fr; gap:4px 18px; padding:18px 0; border-top:1px solid #dcd6d2}
+  .svc li:last-child{border-bottom:1px solid #dcd6d2}
+  .svc b{font-family:var(--display); font-weight:400; font-size:clamp(22px,2.3vw,28px); line-height:1.2}
+  .svc span{grid-column:1 / -1; color:var(--muted); font-size:16px}
+  .hair .aside{margin:22px 0 0; font-size:16px; color:var(--muted)}
+
+  /* ---------- reviews ---------- */
+  .reviews{background:var(--night); color:#fff; padding:100px 0 96px; position:relative; overflow:hidden}
+  .reviews .rate{margin:-8px 0 44px; color:#eadad7; font-size:17px}
+  .rv{display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 7fr); gap:40px; padding:36px 0; border-top:1px solid rgba(255,255,255,.14); align-items:start}
+  .rv:last-of-type{border-bottom:1px solid rgba(255,255,255,.14)}
+  .rv .word{margin:0; font-family:var(--display); font-size:clamp(38px, 5.4vw, 72px); line-height:1}
+  .rv:nth-of-type(2) .word{color:var(--tube-core); text-shadow:0 0 2px #fff, 0 0 8px var(--tube), 0 0 20px var(--tube), 0 0 36px rgba(110,120,255,.5)}
+  .rv blockquote{margin:0; font-size:clamp(19px, 1.8vw, 23px); line-height:1.5; color:#f7efee}
+  .rv cite{display:block; margin-top:14px; font-style:normal; font-weight:600; font-size:16px; color:#d9c6c2}
+
+  /* ---------- about ---------- */
+  .about{background:var(--wall); padding:100px 0 110px}
+  .about .grid{display:grid; grid-template-columns:1.1fr .9fr; gap:64px; align-items:center}
+  .about p{margin:0 0 16px; font-size:18px; max-width:32em}
+  .about figure{margin:0 0 -170px; position:relative; z-index:2}
+  .about figure img{width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:50% 50% 22px 22px / 40% 40% 22px 22px; box-shadow:0 30px 60px -28px rgba(40,20,20,.5)}
+
+  /* ---------- contact ---------- */
+  .contact{background:var(--brick); color:#fff; padding:150px 0 90px; text-align:center}
+  .contact h2{margin-bottom:10px}
+  .contact p{margin:0 auto 24px; color:#f6e3e0; max-width:30em}
+  .contact .phone{display:block; width:max-content; max-width:100%; margin:0 auto 26px; font-family:var(--display); font-size:clamp(40px, 7vw, 86px); line-height:1.05; text-decoration:none}
+  .contact .ctas{display:flex; gap:12px; justify-content:center; flex-wrap:wrap}
+  .contact .btn-red{background:#fff; color:var(--brick)}
+  .contact .btn-red:hover{background:#ffe9e6}
+
+  footer{background:var(--night); color:#e6d8d5; padding:40px 0 48px; font-size:15px}
+  footer .sig{font-family:var(--display); font-size:26px; margin:0 0 14px}
+  footer p{margin:0 0 6px}
+  footer a{color:#fff}
+
+  /* ---------- small screens ---------- */
+  @media (max-width:860px){
+    .hours .grid,.hair .grid,.about .grid{grid-template-columns:1fr; gap:36px}
+    .where{padding-top:0}
+    .rv{grid-template-columns:1fr; gap:14px}
+    .about figure{margin:0 auto -120px; max-width:300px}
+    .hair figure{max-width:460px}
+    .hair{padding:80px 0}
+  }
+  @media (max-width:640px){
+    .wrap{width:min(1180px, 100% - 40px)}
+    .board{padding:26px 22px 22px; margin-top:-44px}
+    .board table{font-size:17px}
+    .board td{font-size:20px}
+    .board th,.board td{padding:12px 0}
+    .window{padding:72px 0 76px}
+    .window ul{grid-template-columns:1fr}
+    .window li{font-size:clamp(24px, 8vw, 32px); padding:14px 0}
+    .hair figure figcaption{left:12px}
+    .reviews,.about{padding:76px 0 84px}
+    .contact{padding:130px 0 72px}
+    .contact .phone{font-size:clamp(34px, 11vw, 48px)}
+  }
+
+  /* gentle reveal: only when JS runs, never hides content otherwise */
+  .js .rise{opacity:0; transform:translateY(18px); transition:opacity .5s ease, transform .5s ease}
+  .js .rise.in{opacity:1; transform:none}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none !important; transition:none !important}
+    html{scroll-behavior:auto}
+    .js .rise{opacity:1; transform:none}
+  }
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap bar">
+    <a class="brand neon" href="#top" aria-label="Heather's Hair Design, back to top"><span class="full">Heather's Hair Design</span><span class="short">Heather's</span></a>
+    <div class="links">
+      <a href="#hours">Hours</a>
+      <a href="#services">Services</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-red num" href="tel:+16042552332">Call 604-255-2332</a>
+    </div>
+    <a class="nav-call" href="tel:+16042552332" aria-label="Call Heather's Hair Design"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></a>
+    <button class="nav-menu" type="button" aria-expanded="false" aria-controls="menu-panel">Menu</button>
+  </div>
+  <div id="menu-panel">
+    <a href="#hours">Hours</a>
+    <a href="#services">Services</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a class="num" href="tel:+16042552332">Call 604-255-2332</a>
+  </div>
+</nav>
+
+<main id="top">
+  <section class="hero" aria-label="Heather's Hair Design">
+    <div class="lattice" aria-hidden="true"></div>
+    <div class="inner">
+      <h1 class="hum"><span class="w1 neon flick">Heather's</span><span class="pair"><span class="w2 neon flick">Hair</span><span class="w3 neon flick">Design</span></span></h1>
+      <p class="mw tube flick">Men <span class="amp">&amp;</span> Women</p>
+      <p class="lede">Haircuts, colour, threading and waxing on Commercial Drive. Walk in, or call ahead.</p>
+      <div class="ctas">
+        <a class="btn btn-red num" href="tel:+16042552332"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>Call 604-255-2332</a>
+        <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Heather%27s%20Hair%20Design%202239%20Commercial%20Dr%20Vancouver%20BC%20V5N%204B6" rel="noopener">Get directions</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="hours" id="hours">
+    <div class="wrap grid">
+      <div class="board rise">
+        <h2 class="neon">Hours</h2>
+        <table class="num">
+          <tbody>
+            <tr><th scope="row">Monday to Saturday</th><td>10 AM – 6:30 PM</td></tr>
+            <tr><th scope="row">Sunday</th><td>12 – 5 PM</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Walk-ins welcome. Call ahead if you'd like a set time.</p>
+      </div>
+      <div class="where rise">
+        <p class="label">Find us</p>
+        <address>2239 Commercial Drive<br>Vancouver, BC V5N 4B6</address>
+        <p>In the brick Clover Block, between 6th and 7th Avenue. Look for the red neon in the window.</p>
+        <div class="ctas">
+          <a class="btn btn-red" href="https://www.google.com/maps/search/?api=1&amp;query=Heather%27s%20Hair%20Design%202239%20Commercial%20Dr%20Vancouver%20BC%20V5N%204B6" rel="noopener">Get directions</a>
+          <a class="btn btn-line dark num" href="tel:+16042552332">604-255-2332</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="window" id="services" aria-labelledby="window-h">
+    <img class="bg" src="assets/gen-brick.webp" alt="" width="1536" height="1024" loading="lazy">
+    <div class="wrap">
+      <p class="kicker">Also in the window</p>
+      <h2 id="window-h">Beauty services</h2>
+      <ul>
+        <li>Threading</li>
+        <li>Waxing</li>
+        <li>Facials</li>
+        <li>Laser hair removal</li>
+      </ul>
+      <p class="small">Call to ask what's available and how long it takes.</p>
+    </div>
+  </section>
+
+  <section class="hair" aria-labelledby="hair-h">
+    <div class="wrap grid">
+      <figure class="rise">
+        <img src="assets/gen-colour.webp" alt="A bowl of mixed hair colour with a tint brush and foils" width="1536" height="1024" loading="lazy">
+      </figure>
+      <div class="rise">
+        <h2 id="hair-h">Hair, for men and women</h2>
+        <p class="intro">Cuts for everyone in the family. Customers say Heather listens to what they want.</p>
+        <ul class="svc">
+          <li><b>Haircuts and trims</b><span>Short, long, or a tidy-up between cuts.</span></li>
+          <li><b>Colour</b><span>Ask about colour when you call.</span></li>
+          <li><b>Bangs</b><span>A fresh fringe, or trimming the one you have.</span></li>
+          <li><b>Thinning out thick hair</b><span>Taking out weight so it sits and dries easier.</span></li>
+          <li><b>Kids' cuts</b><span>Bring the family along.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews" id="reviews" aria-labelledby="reviews-h">
+    <div class="wrap">
+      <h2 id="reviews-h">What customers say</h2>
+      <p class="rate num">4.8 on Google from 188 reviews, as of January 2027</p>
+      <div class="rv rise">
+        <p class="word neon" aria-hidden="true">Drop-ins</p>
+        <div>
+          <blockquote>“Heather kindly accepted my request to drop in today during the busy holiday season, and listened closely to my preferences for debulking thick hair. It was honestly the best hair stylist interaction I've had in years.”</blockquote>
+          <cite>Marcia Jeffers, Google review</cite>
+        </div>
+      </div>
+      <div class="rv rise">
+        <p class="word" aria-hidden="true">Trust</p>
+        <div>
+          <blockquote>“I usually get nervous getting haircuts so avoid them but finally found someone that I can trust for trims. Prices are super fair even after tip.”</blockquote>
+          <cite>Sierra Hawk, Google review</cite>
+        </div>
+      </div>
+      <div class="rv rise">
+        <p class="word neon" aria-hidden="true">Friendly</p>
+        <div>
+          <blockquote>“…Heather has become my go-to for haircuts. Always super friendly and welcoming, checks in throughout the haircut.”</blockquote>
+          <cite>Leah Lapointe, Google review</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-h">
+    <div class="wrap grid">
+      <div class="rise">
+        <h2 id="about-h">About the salon</h2>
+        <p>Heather's Hair Design is a small, easygoing salon on Commercial Drive, cutting hair for men and women behind the red neon sign and the diamond grille.</p>
+        <p>Regulars say Heather listens closely, checks in through the cut and keeps prices fair. Some have been coming back for years, and bring family with them.</p>
+      </div>
+      <figure>
+        <img src="assets/gen-strands.webp" alt="Close-up of glossy brown hair with caramel highlights" width="1536" height="1024" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <h2 id="contact-h">Call or walk in</h2>
+      <p>The phone is the quickest way to check if there's a chair free.</p>
+      <a class="phone neon num" href="tel:+16042552332">604-255-2332</a>
+      <div class="ctas">
+        <a class="btn btn-red num" href="tel:+16042552332">Call the salon</a>
+        <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Heather%27s%20Hair%20Design%202239%20Commercial%20Dr%20Vancouver%20BC%20V5N%204B6" rel="noopener">Get directions</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="sig neon">Heather's Hair Design</p>
+    <p>2239 Commercial Drive, Vancouver · <span class="num">604-255-2332</span></p>
+    <p class="concept">Concept mockup by <a href="https://harrisonkeen.tech/websites/" rel="noopener">HK websites</a> · not the official site of Heather's Hair Design</p>
+    <p>Some photos are AI-generated samples, to be replaced with your own.</p>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+  (() => {
+    const btn = document.querySelector('.nav-menu'), panel = document.getElementById('menu-panel');
+    const set = (open) => { panel.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); btn.textContent = open ? 'Close' : 'Menu'; };
+    btn.addEventListener('click', () => set(!panel.classList.contains('open')));
+    panel.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+    addEventListener('resize', () => { if (innerWidth > 860) set(false); });
+  })();
+  (() => {
+    const els = document.querySelectorAll('.rise');
+    if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
+    const io = new IntersectionObserver((list) => list.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    els.forEach((e) => io.observe(e));
+  })();
+</script>
+</body>
+</html>

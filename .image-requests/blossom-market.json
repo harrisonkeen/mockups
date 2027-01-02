@@ -1,4 +1,43 @@
 {
-  "images": [],
-  "places": ["Blossom Market 2091 Commercial Drive Vancouver"]
+  "images": [
+    {
+      "name": "gen-hero",
+      "prompt": "Photograph of a hand-tied mixed bouquet of orange and pink gerbera daisies, white lilies, white chrysanthemums and sprigs of yellow solidago, wrapped in plain white paper, standing upright against a plain sunflower-yellow painted wall. 45 degree angle, 50mm lens, soft overcast daylight. Natural, unstyled, real florist photography, shallow depth of field. No people, no hands, no text, no signage, no logos, not an illustration.",
+      "width": 1152,
+      "height": 1536
+    },
+    {
+      "name": "gen-hero-phone",
+      "prompt": "Close-up photograph looking down into a fresh bunch of orange gerbera daisies, pink gerberas and open white lily heads with dewdrops, filling the whole frame. Overhead, 100mm macro, soft morning window light. Natural, unstyled, real florist photography, shallow depth of field. No people, no hands, no text, no signage, no logos, not an illustration.",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "name": "gen-stems",
+      "prompt": "Photograph of single flower stems standing in galvanised steel buckets on a flower stand: red roses, pink gerbera daisies and yellow chrysanthemums, tight close-up of the buckets and blooms only. 45 degree angle, 50mm lens, bright overcast street daylight. Natural, unstyled, real florist photography, shallow depth of field. No people, no hands, no text, no signage, no logos, not an illustration.",
+      "width": 1024,
+      "height": 1536
+    },
+    {
+      "name": "gen-ready",
+      "prompt": "Overhead photograph of three ready-made flower bouquets wrapped in brown kraft paper and tied with twine, lying side by side on a worn grey wooden bench: one of pink roses, one of white lilies, one of mixed yellow and orange mums. Overhead flat lay, soft daylight. Natural, unstyled, real florist photography, shallow depth of field. No people, no hands, no text, no signage, no logos, not an illustration.",
+      "width": 1024,
+      "height": 1536
+    },
+    {
+      "name": "gen-custom",
+      "prompt": "Close-up photograph of a large bouquet of white chrysanthemums, white lilies and dark green eucalyptus leaves wrapped in white paper, lying on a plain white counter. 100mm close-up, warm tungsten evening light. Natural, unstyled, real florist photography, shallow depth of field. No people, no hands, no text, no signage, no logos, not an illustration.",
+      "width": 1024,
+      "height": 1536
+    },
+    {
+      "name": "gen-plants",
+      "prompt": "Photograph of a white phalaenopsis orchid in a plain white ceramic pot beside a small potted pothos and a snake plant, on a plain wooden shelf. Close-up, 50mm, soft window light. Natural, unstyled, real florist photography, shallow depth of field. No people, no hands, no text, no signage, no logos, not an illustration.",
+      "width": 1024,
+      "height": 1536
+    }
+  ],
+  "places": [
+    "Blossom Market 2091 Commercial Drive Vancouver"
+  ]
 }

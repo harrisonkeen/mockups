@@ -1,0 +1,21 @@
+{
+  "images": [
+    {
+      "name": "gen-franks-special",
+      "width": 1536,
+      "height": 1024,
+      "seed": 81,
+      "prompt": "Photograph of a pressed Italian panini cut in half and stacked, filled with thin folds of capicollo and mortadella, melted mozzarella, grilled eggplant, lettuce and tomato, golden grill marks on the bread, on a plain white plate on a black and white speckled granite cafe table in an Italian coffee bar in Vancouver. 45 degree angle, 50mm, soft afternoon daylight from a doorway on the left. Natural, unstyled, real cafe photography, shallow depth of field. No people, no text, no logos, not an illustration."
+    },
+    {
+      "name": "gen-cannoli-macro",
+      "width": 1536,
+      "height": 1024,
+      "seed": 131,
+      "prompt": "Photograph of two Sicilian cannoli on a white paper doily on a glossy deep red lacquered coffee bar counter at an old Italian coffee bar in Vancouver. Each cannolo is a long thin crisp golden fried pastry tube with blistered shell, open at both ends, filled with white sweet ricotta cream, the cream ends dipped in chopped green pistachio, light dusting of icing sugar. Close-up 100mm macro, low angle, warm tungsten light, dark background. Natural, unstyled, real bakery photography, shallow depth of field. No people, no text, no logos, not an illustration, not buns, not rolls, not bread."
+    }
+  ],
+  "places": [
+    "Cafe Calabria 1745 Commercial Drive Vancouver"
+  ]
+}

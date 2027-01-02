@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Website concept for Caffé Calabria. Not their official site.">
+<meta name="mockup-build" content="cafe-calabria-20270102061151">
+<title>Caffé Calabria · website concept</title>
+<meta property="og:title" content="Caffé Calabria · website concept">
+<meta property="og:description" content="The heart of Little Italy on Commercial Drive, since 1976.">
+<meta property="og:image" content="https://harrisonkeen.github.io/mockups/cafe-calabria/assets/og.jpg">
+<link rel="icon" href="assets/icon.png">
+<script>
+  (() => { if (!matchMedia('(pointer: coarse)').matches) return;
+    const r = document.documentElement; let w = 0;
+    const pin = () => { if (innerWidth === w) return; w = innerWidth; r.style.setProperty('--screen', innerHeight + 'px'); };
+    pin(); addEventListener('resize', pin); })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#121010; --coal:#1c1917; --red:#b9202a; --red-deep:#8f1820; --green:#0f6b3a; --green-deep:#0a4a28;
+  --gold:#d9b35b; --gold-text:#7d5d12; --ivory:#f7f0e1; --paper:#fbf7ee;
+  --ink:#1d1a17; --muted:#574f45; --on-dark:#f6efe0; --on-dark-muted:#d2c7b2;
+  --nav-h:64px; --pad:clamp(20px,5vw,72px); --max:1240px;
+  --brush:'Kaushan Script',cursive; --serif:'Lora',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{font-family:var(--serif);font-size:17px;line-height:1.65;color:var(--ink);background:var(--black);font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+h2{font-weight:700;font-size:clamp(34px,4.4vw,56px);line-height:1.08;letter-spacing:-.005em}
+.tri{display:inline-flex;gap:0;vertical-align:middle}
+.tri i{display:block;width:18px;height:6px}
+.tri i:nth-child(1){background:var(--green)} .tri i:nth-child(2){background:#fff} .tri i:nth-child(3){background:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;font-family:var(--serif);font-weight:700;font-size:17px;text-decoration:none;border-radius:4px;transition:background-color .2s ease,transform .2s ease}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:var(--red-deep);transform:translateY(-2px)}
+.btn-line{box-shadow:inset 0 0 0 2px currentColor}
+.btn-line:hover{background:rgba(255,255,255,.08)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;height:var(--nav-h);background:var(--black);border-bottom:3px solid var(--green)}
+.nav-in{height:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad);display:flex;align-items:center;gap:30px;color:var(--on-dark)}
+.brand{display:flex;align-items:center;min-height:44px;min-width:0;margin-right:auto;font-family:var(--brush);font-size:28px;line-height:1;text-decoration:none;white-space:nowrap;color:#fff}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{text-decoration:none;font-weight:600;font-size:16px;padding:10px 0}
+.nav-links a:hover{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:6px}
+.nav-call{min-height:44px;padding:0 20px;font-size:16px}
+.nav-icon,.nav-menu{display:none}
+.panel{display:none}
+
+/* hero */
+.hero{position:relative;height:calc(var(--screen,100svh) - var(--nav-h));min-height:560px;max-height:1000px;background:var(--black);color:var(--on-dark);display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 100%,rgba(185,32,42,.35),transparent 70%);pointer-events:none}
+.hero-top{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px;max-width:var(--max);width:100%;margin:0 auto;padding:clamp(24px,4vh,48px) var(--pad) clamp(18px,3vh,32px)}
+.hero h1{font-family:var(--brush);font-weight:400;font-size:clamp(58px,7.4vw,118px);line-height:1.05;padding-bottom:.2em;color:#fff;animation:rise .9s .1s cubic-bezier(.2,.7,.2,1) both}
+.hero .lede{font-size:clamp(18px,1.6vw,21px);color:var(--on-dark);max-width:30ch;margin-top:8px;animation:fade .8s .4s ease both}
+.hero .lede .tri{margin-right:12px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;animation:fade .8s .5s ease both}
+.hero-photo{position:relative;z-index:1;min-height:0;display:flex;justify-content:center;align-items:flex-end;padding:0 var(--pad)}
+.hero-photo img{height:100%;width:auto;max-width:100%;object-fit:contain;object-position:50% 100%;box-shadow:0 -20px 60px -20px rgba(0,0,0,.8);animation:lift 1.2s .15s cubic-bezier(.2,.7,.2,1) both}
+@keyframes lift{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* story */
+.story{background:var(--ivory);padding:clamp(80px,10vw,140px) 0}
+.story-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(36px,6vw,100px);align-items:start}
+.story h2{color:var(--ink);margin-bottom:24px}
+.story .first{font-size:clamp(21px,2vw,25px);line-height:1.5;font-weight:500;margin-bottom:18px}
+.story p{max-width:52ch;margin-bottom:16px}
+.years{display:flex;align-items:center;gap:16px;margin-top:28px;font-weight:700;font-size:19px;color:var(--green)}
+.stack{position:relative;padding-bottom:clamp(60px,8vw,120px)}
+.stack figure img{width:100%;box-shadow:0 30px 60px -30px rgba(0,0,0,.55)}
+.stack figcaption{margin-top:12px;font-weight:600;font-size:15px;color:var(--gold-text)}
+.stack .mug{width:78%}
+.stack .easter{position:absolute;right:0;bottom:0;width:62%;border:8px solid var(--ivory)}
+.stack .easter figcaption{background:var(--ivory);padding:4px 0 0;margin-top:0}
+
+/* visit strip */
+.visit{background:var(--green);color:var(--on-dark);padding:clamp(60px,7vw,96px) 0}
+.visit-grid{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(28px,5vw,80px);align-items:center}
+.sign{background:var(--black);border:3px solid var(--gold);padding:22px 30px;text-align:center;min-width:240px}
+.sign p{font-size:16px;font-weight:600;color:var(--on-dark-muted)}
+.sign .t{font-size:clamp(28px,3vw,38px);font-weight:700;color:#fff;white-space:nowrap;line-height:1.2}
+.visit h2{font-size:clamp(28px,3vw,38px);margin-bottom:10px}
+.visit address{font-style:normal;font-size:19px;font-weight:600}
+.visit ul{list-style:none;margin-top:10px;color:var(--on-dark)}
+.visit li{display:inline}
+.visit li + li::before{content:" · "}
+
+/* menu */
+.menu{background:var(--coal);color:var(--on-dark);padding:clamp(90px,11vw,160px) 0 clamp(100px,12vw,180px)}
+.menu h2{text-align:center;margin-bottom:clamp(40px,5vw,70px)}
+.board{position:relative;max-width:900px;margin:0 auto}
+.card{background:var(--paper);color:var(--ink);padding:clamp(48px,6vw,76px) clamp(26px,6vw,72px) clamp(40px,5vw,60px);box-shadow:0 50px 90px -40px rgba(0,0,0,.9);position:relative}
+.card::before{content:"";position:absolute;inset:14px;border:2px solid var(--gold);pointer-events:none}
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 44px;position:relative}
+.card h3{font-family:var(--brush);font-weight:400;font-size:36px;line-height:1.1;color:var(--ink);text-align:center;padding-bottom:10px;margin-bottom:6px;border-bottom:2px solid var(--green)}
+.card ul{list-style:none}
+.card li{padding:12px 0;border-bottom:1px solid rgba(125,93,18,.25);text-align:center}
+.card li:last-child{border-bottom:0}
+.card li b{display:block;font-weight:600;font-size:19px;line-height:1.25}
+.card li span{display:block;font-size:15px;line-height:1.45;color:var(--muted);margin-top:3px}
+.card .cash{text-align:center;margin-top:26px;font-weight:700;font-size:16px;color:var(--ink)}
+.dish{position:absolute;z-index:2}
+.dish img{width:100%;object-fit:cover;box-shadow:0 30px 60px -24px rgba(0,0,0,.85)}
+.dish figcaption{margin-top:10px;font-weight:600;font-size:15px;color:var(--on-dark)}
+.d-franks{left:-230px;top:60px;width:270px} .d-franks img{aspect-ratio:4/5}
+.d-cannoli{right:-200px;bottom:-130px;width:360px} .d-cannoli img{aspect-ratio:3/2}
+.d-capp{right:-170px;top:-70px;width:220px;text-align:right} .d-capp img{aspect-ratio:954/1079}
+
+/* voices */
+.voices{background:var(--paper);color:var(--ink);padding:clamp(80px,10vw,140px) 0}
+.v-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px 30px}
+.rating{font-size:17px;color:var(--muted)}
+.rating b{font-size:24px;color:var(--ink)}
+.v-main{margin:clamp(36px,5vw,64px) auto 0;max-width:900px;text-align:center}
+.v-main p{font-size:clamp(26px,3.2vw,42px);line-height:1.3;font-weight:600}
+.v-pair{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(40px,5vw,70px);border-top:2px solid var(--gold)}
+.v-pair blockquote{padding:30px clamp(18px,3vw,44px) 0}
+.v-pair blockquote + blockquote{border-left:2px solid var(--gold)}
+.v-pair p{font-size:20px;line-height:1.5}
+cite{display:block;margin-top:14px;font-style:normal;font-weight:600;font-size:15px;color:var(--muted)}
+
+/* contact */
+.contact{background:var(--black);color:var(--on-dark);padding:clamp(80px,10vw,130px) 0;text-align:center}
+.contact h2{font-family:var(--brush);font-weight:400;font-size:clamp(48px,6vw,80px);line-height:1.1;color:#fff}
+.contact p{color:var(--on-dark-muted);margin:12px 0 28px}
+.phone{display:block;width:fit-content;margin:0 auto 26px;font-size:clamp(38px,6vw,76px);font-weight:700;text-decoration:none;white-space:nowrap;color:#fff}
+.phone:hover{color:var(--gold)}
+.c-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+
+footer{background:var(--black);border-top:1px solid #2c2723;color:var(--on-dark-muted);padding:32px 0 40px;font-size:15px}
+footer p+p{margin-top:6px}
+footer a{color:#fff}
+
+@media (max-width:1320px){ .d-franks{left:-150px;width:220px} .d-cannoli{right:-120px;width:300px} .d-capp{right:-110px;width:180px} }
+@media (max-width:1100px){
+  .board{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .card{grid-column:1 / -1}
+  .dish{position:static;width:auto;text-align:left}
+  .dish img,.d-franks img,.d-capp img{aspect-ratio:3/2}
+  .d-cannoli{grid-column:1 / -1}
+  .visit-grid{grid-template-columns:1fr 1fr}
+  .visit-grid .sign{grid-row:1 / span 2}
+}
+@media (max-width:900px){
+  .story-grid{grid-template-columns:1fr}
+  .card-grid{grid-template-columns:1fr;gap:26px}
+  .v-pair{grid-template-columns:1fr}
+  .v-pair blockquote + blockquote{border-left:0;border-top:2px solid var(--gold);margin-top:30px}
+}
+@media (max-width:820px){
+  :root{--nav-h:60px}
+  .nav-in{gap:10px}
+  .nav-links,.nav-call{display:none}
+  .brand{font-size:25px}
+  .nav-icon,.nav-menu{display:inline-flex;align-items:center;justify-content:center;flex:none;height:44px;border:0;cursor:pointer;font:inherit}
+  .nav-icon{width:44px;border-radius:50%;background:var(--red);color:#fff}
+  .nav-icon svg{width:20px;height:20px}
+  .nav-menu{padding:0 18px;border-radius:22px;background:#2a2521;color:#fff;font-weight:700;font-size:16px}
+  .panel{position:fixed;left:0;right:0;top:var(--nav-h);z-index:49;background:var(--black);color:var(--on-dark);padding:6px var(--pad) 22px;border-bottom:4px solid var(--red)}
+  .panel.open{display:block}
+  .panel a{display:flex;align-items:center;min-height:56px;border-bottom:1px solid #2f2925;text-decoration:none;font-weight:700;font-size:21px}
+  .panel a.btn{margin-top:18px;border:0;font-size:17px;min-height:54px}
+  .hero{min-height:440px;max-height:none}
+  .hero-top{flex-direction:column;align-items:flex-start;padding:16px var(--pad) 14px;gap:12px}
+  .hero h1{font-size:clamp(46px,14vw,74px)}
+  .hero .lede{font-size:17px;line-height:1.5;margin-top:2px}
+  .hero .cta{width:100%}
+  .hero .cta .btn{flex:1 1 auto;min-height:48px;padding:0 16px}
+  .hero-photo{padding:0}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+  .visit-grid{grid-template-columns:1fr}
+  .visit-grid .sign{grid-row:auto}
+  .card li{text-align:left}
+  .card ul{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+  .card h3{text-align:left}
+  .board{grid-template-columns:1fr}
+  .stack .mug{width:86%}
+  .stack .easter{width:70%}
+  .phone{font-size:min(11vw,60px)}
+}
+@media (max-width:380px){
+  .brand{font-size:21px}
+  .nav-menu{padding:0 14px}
+  .hero .btn-line{display:none}
+  .card ul{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="nav-in">
+    <a class="brand" href="#top">Caffé Calabria</a>
+    <ul class="nav-links">
+      <li><a href="#story">Our story</a></li>
+      <li><a href="#visit">Hours</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn btn-red nav-call" href="https://www.google.com/maps/search/?api=1&amp;query=Caffe%20Calabria%2C%201745%20Commercial%20Dr%2C%20Vancouver%2C%20BC%20V5N%204A4">Get directions</a>
+    <a class="nav-icon" href="tel:+16042537017" aria-label="Call Caffé Calabria"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
+    <button class="nav-menu" type="button" aria-expanded="false" aria-controls="panel">Menu</button>
+  </div>
+</nav>
+<div class="panel" id="panel">
+  <a href="#story">Our story</a>
+  <a href="#visit">Hours &amp; location</a>
+  <a href="#menu">Menu</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#contact">Contact</a>
+  <a class="btn btn-red" href="https://www.google.com/maps/search/?api=1&amp;query=Caffe%20Calabria%2C%201745%20Commercial%20Dr%2C%20Vancouver%2C%20BC%20V5N%204A4">Get directions</a>
+</div>
+
+<header class="hero" id="top">
+  <div class="hero-top">
+    <div>
+      <h1>Caffé Calabria</h1>
+      <p class="lede"><span class="tri" aria-hidden="true"><i></i><i></i><i></i></span>The heart of Little Italy on Commercial Drive, since 1976.</p>
+    </div>
+    <div class="cta">
+      <a class="btn btn-red" href="https://www.google.com/maps/search/?api=1&amp;query=Caffe%20Calabria%2C%201745%20Commercial%20Dr%2C%20Vancouver%2C%20BC%20V5N%204A4">Get directions</a>
+      <a class="btn btn-line" href="tel:+16042537017"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>604-253-7017</a>
+    </div>
+  </div>
+  <div class="hero-photo">
+    <img src="assets/own-italian-day-statue.webp" alt="Inside Caffé Calabria for Italian Days: a white statue draped in a sash between columns, with a green, white and red flag hung across the room" width="1251" height="939" fetchpriority="high">
+  </div>
+</header>
+
+<main>
+<section class="story" id="story">
+  <div class="wrap story-grid">
+    <div>
+      <h2>Our story</h2>
+      <p class="first">Francesco Murdocco came from Calabria and opened this coffee bar on Commercial Drive in 1976. His family still runs it.</p>
+      <p>Inside, it's part coffee bar, part museum: Roman statues, a Sistine Chapel ceiling, and a room that dresses up for Easter and Italian Days. Stop in for an espresso at the bar, or stay for a sandwich and a cannoli.</p>
+      <p class="years"><span class="tri" aria-hidden="true"><i></i><i></i><i></i></span>Fifty years, 1976–2026</p>
+    </div>
+    <div class="stack">
+      <figure class="mug"><img src="assets/own-50th-mug.webp" alt="A Caffé Calabria mug marking fifty years, 1976 to 2026, Famiglia Murdocco" width="1174" height="874" loading="lazy"><figcaption>The fifty-year mug</figcaption></figure>
+      <figure class="easter"><img src="assets/own-easter-statues.webp" alt="White statues with Easter garlands under a brick arch inside the café" width="1174" height="879" loading="lazy"><figcaption>Easter in the café</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap visit-grid">
+    <div class="sign">
+      <p>Open every day</p>
+      <p class="t">6 AM – 9 PM</p>
+    </div>
+    <div>
+      <h2>Hours &amp; location</h2>
+      <address>1745 Commercial Dr, Vancouver, BC V5N 4A4</address>
+      <ul><li>Cash only</li><li>Wheelchair-accessible entrance</li></ul>
+    </div>
+    <a class="btn btn-red" href="https://www.google.com/maps/search/?api=1&amp;query=Caffe%20Calabria%2C%201745%20Commercial%20Dr%2C%20Vancouver%2C%20BC%20V5N%204A4">Get directions</a>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <h2>Menu</h2>
+    <div class="board">
+      <div class="card">
+        <div class="card-grid">
+          <div>
+            <h3>Caffè</h3>
+            <ul>
+              <li><b>Espresso</b><span>Single, long or double</span></li>
+              <li><b>Cappuccino</b><span>Regular or large</span></li>
+              <li><b>Caffè latte</b><span>Or almond caffè latte</span></li>
+              <li><b>Caffè mocha</b></li>
+              <li><b>Caffè corretto</b></li>
+              <li><b>Iced Francoccino</b></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Panini</h3>
+            <ul>
+              <li><b>Frank's Special</b><span>Capicollo, mortadella, mozzarella, eggplant, lettuce and tomato</span></li>
+              <li><b>Meatball sandwich</b></li>
+              <li><b>Genoa salami</b></li>
+              <li><b>Mortadella</b></li>
+              <li><b>Vegetarian special</b></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Dolci</h3>
+            <ul>
+              <li><b>Homemade cannoli</b></li>
+              <li><b>Gelato con espresso</b></li>
+              <li><b>Tiramisù</b></li>
+              <li><b>St. Honoré</b></li>
+              <li><b>Italian cookies</b><span>Twenty kinds</span></li>
+            </ul>
+          </div>
+        </div>
+        <p class="cash">Cash only</p>
+      </div>
+      <figure class="dish d-franks"><img src="assets/gen-franks-special.webp" alt="A pressed panini with capicollo, mortadella, mozzarella, eggplant, lettuce and tomato on a granite table" width="1536" height="1024" loading="lazy"><figcaption>Frank's Special</figcaption></figure>
+      <figure class="dish d-capp"><img src="assets/own-cappuccino-dessert.webp" alt="A cappuccino and a cream dessert on a granite table by the door" width="954" height="1079" loading="lazy"><figcaption>Cappuccino</figcaption></figure>
+      <figure class="dish d-cannoli"><img src="assets/gen-cannoli-macro.webp" alt="Two cannoli filled with ricotta and pistachio on a doily on a red bar" width="1536" height="1024" loading="lazy"><figcaption>Homemade cannoli</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="voices" id="reviews">
+  <div class="wrap">
+    <div class="v-head">
+      <h2>What customers say</h2>
+      <p class="rating"><b>4.3</b> on Google from 912 reviews, as of December 2026</p>
+    </div>
+    <blockquote class="v-main"><p>“Walking into Café Calabria feels like taking a little step into Italy.”</p><cite>J L, Google review</cite></blockquote>
+    <div class="v-pair">
+      <blockquote><p>“The whole place has such a cozy, friendly community vibe. And hands down, the best sandwich I've ever had!”</p><cite>Bonnie ma, Google review</cite></blockquote>
+      <blockquote><p>“Hands down best espresso in town … Sandwiches are absolutely delicious (and huge) and service cannot be beat.”</p><cite>Selina Ma, Google review</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>Call the bar, or follow along on Instagram.</p>
+    <a class="phone" href="tel:+16042537017">604-253-7017</a>
+    <div class="c-row">
+      <a class="btn btn-red" href="tel:+16042537017"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call Caffé Calabria</a>
+      <a class="btn btn-line" href="https://www.instagram.com/caffe.calabria/" rel="noopener">@caffe.calabria</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="concept">Concept mockup by <a href="https://harrisonkeen.tech/websites/" rel="noopener">HK websites</a> · not the official site of Caffé Calabria</p>
+    <p>Some photos are AI-generated samples, to be replaced with your own.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const btn = document.querySelector('.nav-menu'), panel = document.getElementById('panel');
+  const set = (open) => { panel.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); btn.textContent = open ? 'Close' : 'Menu'; };
+  btn.addEventListener('click', () => set(!panel.classList.contains('open')));
+  panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+  matchMedia('(min-width:821px)').addEventListener('change', e => { if (e.matches) set(false); });
+})();
+</script>
+</body>
+</html>

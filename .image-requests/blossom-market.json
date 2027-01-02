@@ -32,9 +32,10 @@
     },
     {
       "name": "gen-plants",
-      "prompt": "Photograph of a white phalaenopsis orchid in a plain white ceramic pot beside a small potted pothos and a snake plant, on a plain wooden shelf. Close-up, 50mm, soft window light. Natural, unstyled, real florist photography, shallow depth of field. No people, no hands, no text, no signage, no logos, not an illustration.",
+      "prompt": "Photograph of a potted white phalaenopsis orchid with a row of six open blooms on one arching flower spike held by a thin stake, and broad glossy flat leaves at the base, in a plain white ceramic pot, next to a small potted pothos. Close-up, 50mm, soft window light, plain pale grey wall. Natural, unstyled, real florist photography, shallow depth of field. No people, no hands, no text, no signage, no logos, not an illustration.",
       "width": 1024,
-      "height": 1536
+      "height": 1536,
+      "seed": 11
     }
   ],
   "places": [
